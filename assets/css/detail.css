@@ -1,0 +1,175 @@
+/* ============================================================
+   SparkOps / 星火智运维 — 软件详情页样式
+   在 style.css 基础上加载，仅详情页使用。
+   ============================================================ */
+
+/* ---------- 面包屑 ---------- */
+.crumb { background: #edf2f8; border-bottom: 1px solid var(--line); }
+.crumb .wrap { display: flex; align-items: center; gap: 8px; min-height: 46px; font-size: 13px; color: var(--muted); }
+.crumb a:hover { color: var(--navy-600); }
+.crumb .sep { color: #5c6e80; }
+.crumb .current { color: var(--navy-800); font-weight: 650; }
+
+/* ---------- 详情 Hero ---------- */
+.dhero {
+  color: #fff; position: relative; overflow: hidden;
+  background:
+    radial-gradient(700px 420px at 85% 15%, rgba(56, 193, 232, .16), transparent 60%),
+    linear-gradient(150deg, var(--navy-900), var(--navy-800) 60%, var(--navy-700));
+}
+.dhero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding: 62px 0 66px; }
+.dhero-tag {
+  display: inline-block; margin-bottom: 16px; padding: 5px 13px; border-radius: 999px;
+  background: rgba(255, 198, 61, .12); border: 1px solid rgba(255, 198, 61, .35);
+  color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+}
+.dhero h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 46px); line-height: 1.16; letter-spacing: -.8px; }
+.dhero p { margin: 0 0 24px; color: rgba(255, 255, 255, .78); font-size: 16px; max-width: 600px; }
+.dhero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.dhero-art { display: flex; justify-content: center; }
+.dhero-art img { width: 100%; max-width: 430px; border-radius: 12px; box-shadow: 0 26px 60px rgba(0, 0, 0, .45); border: 5px solid rgba(255, 255, 255, .08); }
+.dhero-meta { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.dhero-meta div { display: flex; flex-direction: column; }
+.dhero-m dt { color: rgba(255, 255, 255, .5); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.dhero-m dd { margin: 3px 0 0; font-size: 14px; font-weight: 650; }
+
+/* ---------- 内容通用 ---------- */
+.detail-section { padding: 62px 0; }
+.detail-section.alt { background: #eef3f9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.detail-lead { font-size: 17px; color: var(--muted); max-width: 780px; margin: 0 auto 40px; text-align: center; line-height: 1.85; }
+
+/* 特性网格 */
+.fgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.fcard {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 26px 24px; box-shadow: var(--shadow);
+}
+.fcard h3 { margin: 0 0 8px; font-size: 18px; color: var(--navy-900); display: flex; align-items: center; gap: 11px; }
+.fcard .ico {
+  width: 34px; height: 34px; flex: none; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(255, 198, 61, .16); color: var(--navy-800);
+  font-size: 15px; font-weight: 800;
+}
+.farrow { color: var(--gold-dk); }
+.fcard p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+
+/* 步骤 */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 800px; margin-inline: auto; counter-reset: step; }
+.steps li {
+  position: relative; padding: 20px 24px 20px 68px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 22px; top: 20px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--navy-800); color: var(--gold);
+  font-weight: 800; font-size: 14px;
+}
+.steps h4 { margin: 0 0 4px; font-size: 16px; color: var(--navy-900); }
+.steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* 大截图 */
+.shot-wrap { max-width: 900px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #e7eef6; padding: 18px; box-shadow: var(--shadow); }
+.shot-wrap img { width: 100%; border-radius: 8px; }
+.shot-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+/* FAQ */
+.faq { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
+.faq summary {
+  padding: 18px 22px; cursor: pointer; font-weight: 650; font-size: 15px; color: var(--navy-800);
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; color: var(--gold-dk); line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: 0; padding: 0 22px 20px; color: var(--muted); font-size: 14.5px; line-height: 1.85; }
+
+/* 下载区 */
+.dl-block { max-width: 720px; margin: 0 auto; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+.dl-block h2 { margin: 0 0 10px; font-size: 26px; color: var(--navy-900); }
+.dl-block p { margin: 0 0 24px; color: var(--muted); }
+.dl-block .download-row { justify-content: center; }
+.dl-note { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+
+/* 相关工具 */
+.related { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.rel-card {
+  display: flex; align-items: center; gap: 16px; padding: 22px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.rel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-h); }
+.rel-card img { width: 52px; height: 52px; border-radius: 10px; flex: none; }
+.rel-card h4 { margin: 0 0 3px; font-size: 16px; color: var(--navy-900); }
+.rel-card span { font-size: 13px; color: var(--muted); }
+.rel-card .go { margin-left: auto; color: var(--gold-dk); font-size: 20px; }
+
+@media (max-width: 860px) {
+  .dhero .wrap { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 52px; }
+  .dhero-art img { max-width: 280px; }
+  .fgrid, .related { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .detail-section { padding: 48px 0; }
+  .dhero-actions .btn { width: 100%; }
+  .dhero-meta { gap: 18px; }
+  .steps li { padding: 18px 18px 18px 58px; }
+  .steps li::before { left: 16px; top: 18px; }
+  .dl-block { padding: 26px 20px; }
+  .dl-block .btn { width: 100%; }
+}
+
+/* --- Real interface gallery (multiple window shots) --- */
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 26px auto 0;
+}
+.shot-grid figure {
+  margin: 0;
+  padding: 14px;
+  background: #e7eef6;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.shot-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid rgba(11, 35, 64, .10);
+  background: #fff;
+}
+.shot-grid figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.shot-grid figcaption b {
+  color: var(--navy-900);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+}
+@media (max-width: 760px) {
+  .shot-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* 图组：点击查看原图 */
+.shot-link { display: block; position: relative; }
+.shot-link::after {
+  content: "View full size";
+  position: absolute; right: 8px; bottom: 8px;
+  padding: 5px 10px; border-radius: 6px; font-size: 11.5px; letter-spacing: .3px;
+  background: rgba(11, 35, 64, .78); color: #fff; opacity: 0; transition: opacity .18s ease;
+}
+.shot-link:hover::after, .shot-link:focus-visible::after { opacity: 1; }
+html[lang="zh-CN"] .shot-link::after { content: "查看原图"; }

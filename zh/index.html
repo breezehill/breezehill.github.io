@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星火智运维 SparkOps — 免费 Windows 运维工具</title>
+  <meta name="description" content="星火智运维（SparkOps）出品的三款免费 Windows 实用工具：ReboCopy.Go+ 文件复制与镜像、星火智运维自动巡检与服务告警、智运维一键装机与备份。永久免费，免安装。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="星火智运维 / SparkOps">
+  <meta name="theme-color" content="#06182b">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://breezehill.github.io/zh/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="星火智运维 SparkOps">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="星火智运维 SparkOps — 免费 Windows 运维工具">
+  <meta property="og:description" content="三款免费、免安装的 Windows 实用工具：文件复制、服务巡检告警、系统装机与备份。">
+  <meta property="og:url" content="https://breezehill.github.io/zh/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星火智运维 SparkOps — 免费免安装的 Windows 运维工具">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="星火智运维 SparkOps — 免费 Windows 运维工具">
+  <meta name="twitter:description" content="三款免费、免安装的 Windows 实用工具：文件复制、服务巡检告警、系统装机与备份。">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-cover.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://breezehill.github.io/zh/#website",
+        "url": "https://breezehill.github.io/zh/",
+        "name": "星火智运维",
+        "alternateName": "SparkOps",
+        "inLanguage": "zh-CN",
+        "description": "面向 IT 运维人员的免费 Windows 实用工具。",
+        "publisher": { "@id": "https://breezehill.github.io/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://breezehill.github.io/#org",
+        "name": "星火智运维 / SparkOps",
+        "url": "https://breezehill.github.io/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ReboCopy.Go+",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Windows 内置 Robocopy 命令的图形界面：复制、镜像、移动与同步文件夹，支持命令预览、日志与安全确认。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "星火智运维自动巡检",
+        "alternateName": "SparkOps Service Inspector",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "轻量托盘工具，定时检测服务器与网络打印机的 TCP 端口和 Ping 状态，支持企业微信、钉钉、邮件与声音告警。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "智运维一键装机与备份",
+        "alternateName": "OneKey Deploy & Backup",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "一键安装与还原系统镜像、备份当前系统、制作应急 PE U 盘，并提供用户数据与驱动程序备份中心。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============ 头部 ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="星火智运维首页">
+        <img src="../assets/img/logo.png" alt="星火智运维星形标识" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">星火智运维</span>
+          <span class="brand-sub">SparkOps · Free IT Tools</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#tools">工具</a>
+        <a href="#community">公众号</a>
+        <a href="#about">关于</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="语言切换">
+        <a href="../" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">免费 · 免安装的 Windows 实用工具</span>
+          <h1 id="hero-title">专业运维工具，<br><span class="accent">免费开放使用。</span></h1>
+          <p class="hero-lead">三款来自一线运维实践的实用程序——可靠的文件复制、主动式服务巡检、一键系统装机与备份。无订阅、无广告、免安装。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">
+              浏览全部工具
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#community">关注公众号</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <img class="hero-badge" src="../assets/img/logo.png" alt="" width="218" height="218">
+          <span class="hero-orbit o1"><span class="dot"></span> 永久免费</span>
+          <span class="hero-orbit o2"><span class="dot"></span> 为运维而生</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 数据条 ============ -->
+    <section class="facts" aria-label="产品特点">
+      <div class="wrap facts-grid">
+        <div class="fact"><span class="fact-value">完全免费</span><span class="fact-label">无收费、无注册、无广告</span></div>
+        <div class="fact"><span class="fact-value">绿色便携</span><span class="fact-label">解压即用，无需安装</span></div>
+        <div class="fact"><span class="fact-value">持续维护</span><span class="fact-label">自 2010 年起不断打磨</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 工具展示 ============ -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">工具箱</span>
+          <h2 id="tools-title">三款工具，少一份操心。</h2>
+          <p>小而专注的实用程序，把一件事做好，并且清楚地告诉你它正在做什么。</p>
+        </div>
+
+        <div class="tools">
+
+          <!-- 工具 1 -->
+          <article class="tool-card">
+            <div class="tool-copy">
+              <span class="tool-index"><span class="num">01</span> 文件管理</span>
+              <h3><a href="robocopy-go/">ReboCopy.Go+</a></h3>
+              <p class="tool-cat">Windows Robocopy 图形界面</p>
+              <p class="tool-desc">不用再手敲 Robocopy 命令。选好目录、选好模式，执行前还能预览每一条命令。它调用系统自带的 <code>robocopy.exe</code>，不内嵌、不修改。</p>
+              <ul class="feature-list">
+                <li>复制 / 镜像 / 移动 / 仅建目录四种模式，危险操作二次确认</li>
+                <li>命令预览、实时进度与可搜索的执行日志</li>
+                <li>磁盘空间预检与多线程传输</li>
+                <li>随时停止；完成后可自动关机、待机或休眠</li>
+                <li>资源管理器右键菜单与历史路径</li>
+              </ul>
+              <div class="download-row">
+                <a class="btn btn-dark btn-sm" href="https://wwdd.lanzouw.com/b03h8slnsf" target="_blank" rel="noopener noreferrer nofollow" aria-label="从蓝奏云下载 ReboCopy.Go+，提取码 e6cl">下载 · 蓝奏云（e6cl）</a>
+                <a class="btn btn-outline btn-sm" href="https://pan.baidu.com/s/12AQ-qMnQVhNgh0DNbNR1SA?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="从百度网盘下载 ReboCopy.Go+，提取码 zgzg">百度网盘（zgzg）</a>
+              </div>
+              <p class="tool-more"><a href="robocopy-go/">查看完整介绍 &rarr;</a></p>
+            </div>
+            <div class="tool-media">
+              <div class="shots">
+                <img src="../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 主界面，显示源目录、目的目录、执行模式与执行日志" width="641" height="623" loading="lazy">
+                <img src="../assets/img/robocopy-transfer.png" alt="ReboCopy.Go+ 传输与安全页，含跳过联接点、排除隐藏、安全信息与多线程选项" width="641" height="623" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <!-- 工具 2 -->
+          <article class="tool-card reverse">
+            <div class="tool-copy">
+              <span class="tool-index"><span class="num">02</span> 服务监控</span>
+              <h3><a href="service-inspector/">星火智运维自动巡检</a></h3>
+              <p class="tool-cat">服务巡检与多路告警</p>
+              <p class="tool-desc">常驻托盘的轻量工具，盯住服务器、网络打印机和业务系统——在用户发现之前，先把问题告诉你。</p>
+              <ul class="feature-list">
+                <li>定时 TCP 端口与 Ping 检测，间隔可调</li>
+                <li>企业微信、钉钉、邮件、声音四路告警</li>
+                <li>工作时段与工作日设置，网络防抖减少误报</li>
+                <li>可通过向导界面配置，也可直接编辑 INI 文件</li>
+                <li>完整日志、开机自启与可选 SNMP 巡检</li>
+              </ul>
+              <div class="download-row">
+                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="从百度网盘下载星火智运维自动巡检，提取码 zgzg">下载 · 百度网盘（zgzg）</a>
+              </div>
+              <p class="tool-more"><a href="service-inspector/">查看完整介绍 &rarr;</a></p>
+            </div>
+            <div class="tool-media">
+              <div class="shots">
+                <img src="../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页，可添加服务器 IP、域名与端口" width="794" height="671" loading="lazy">
+                <img src="../assets/img/inspector-log.png" alt="自动巡检程序运行日志页：按轮次记录巡检结果，标出掉线资源与连续异常轮数" width="794" height="671" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <!-- 工具 3 -->
+          <article class="tool-card">
+            <div class="tool-copy">
+              <span class="tool-index"><span class="num">03</span> 系统部署</span>
+              <h3><a href="onekey-deploy/">智运维一键装机与备份</a></h3>
+              <p class="tool-cat">系统镜像、部署与 PE 工具</p>
+              <p class="tool-desc">一键安装或还原系统镜像、备份当前系统、制作应急 PE U 盘——都在一个干净的窗口里完成。</p>
+              <ul class="feature-list">
+                <li>本地硬盘、U 盘、网络共享等多种来源纯净部署</li>
+                <li>一键系统镜像备份与还原</li>
+                <li>应急 PE U 盘与 ISO 镜像生成</li>
+                <li>用户数据与驱动程序备份中心</li>
+                <li>无人值守，全程自动化</li>
+              </ul>
+              <div class="download-row">
+                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/14GdA6JoX44GQm91hwxRD8w?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="从百度网盘下载智运维一键装机与备份，提取码 zgzg">下载 · 百度网盘（zgzg）</a>
+              </div>
+              <p class="tool-more"><a href="onekey-deploy/">查看完整介绍 &rarr;</a></p>
+            </div>
+            <div class="tool-media">
+              <div class="shots">
+                <img src="../assets/img/onekey-install.png" alt="一键装机与备份主界面，显示磁盘分区列表与安装选项" width="550" height="390" loading="lazy">
+                <img src="../assets/img/onekey-backup-user.png" alt="用户数据与驱动程序备份中心界面" width="820" height="740" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 公众号 ============ -->
+    <section class="section community" id="community" aria-labelledby="community-title">
+      <div class="wrap community-inner">
+        <div>
+          <span class="section-kicker">保持联系</span>
+          <h2 id="community-title">关注「星火智运维」公众号</h2>
+          <p>扫描二维码关注官方公众号，获取版本更新、实用技巧，也可直接与作者交流反馈。</p>
+          <p class="tiny">微信公众号 · 星火智运维</p>
+        </div>
+        <div class="qr-box">
+          <img src="../assets/img/wechat-qr.jpg" alt="星火智运维微信公众号二维码" width="168" height="168" loading="lazy">
+          <span>扫码关注</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 说明 ============ -->
+    <section class="section section-tight" id="about">
+      <div class="wrap">
+        <div class="note">
+          <strong>关于下载。</strong> 三款工具均免费。文件托管于蓝奏云与百度网盘；星火智运维不捆绑额外安装程序、不修改主页、不要求注册。请仅从本页链接下载。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/img/logo.png" alt="" width="30" height="30">
+        <strong>星火智运维 SparkOps</strong>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#tools">工具</a>
+        <a href="#community">公众号</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
+      <div class="footer-copy">&copy; 2026 星火智运维 SparkOps. 为让系统稳定运行的人而做。</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

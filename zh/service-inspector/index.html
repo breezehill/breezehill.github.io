@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星火智运维自动巡检 — 主动式服务监控与告警 | 星火智运维</title>
+  <meta name="description" content="轻量托盘工具，通过 TCP 端口或 Ping 巡检服务器与网络打印机，支持企业微信、钉钉、邮件与声音告警。全功能免费，无需安装。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://breezehill.github.io/zh/service-inspector/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="星火智运维 SparkOps">
+  <meta property="og:title" content="星火智运维自动巡检 — 主动式服务监控与告警">
+  <meta property="og:description" content="盯住服务器、网络打印机和业务系统，在用户投诉之前先发现问题。">
+  <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星火智运维自动巡检 — 服务监控与告警">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "星火智运维自动巡检",
+        "alternateName": "SparkOps Service Inspector",
+        "operatingSystem": "Windows",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "轻量托盘工具，定时检测服务器与网络打印机的 TCP 端口和 Ping 状态，支持企业微信、钉钉、邮件与声音告警。",
+        "url": "https://breezehill.github.io/zh/service-inspector/",
+        "image": "https://breezehill.github.io/assets/img/inspector-monitor.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": ["定时 TCP 端口与 Ping 检测", "企业微信/钉钉/邮件/声音告警", "工作时段与工作日设置", "网络防抖减少误报", "日志与运行状态查看"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://breezehill.github.io/zh/" },
+          { "@type": "ListItem", "position": 2, "name": "自动巡检", "item": "https://breezehill.github.io/zh/service-inspector/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "这个工具能监控什么？", "acceptedAnswer": { "@type": "Answer", "text": "任何能响应 TCP 端口或 Ping 的设备：ERP、PDM、数据库服务器、文件服务器、网络打印机等业务系统，数量不限。" } },
+          { "@type": "Question", "name": "告警怎么通知？", "acceptedAnswer": { "@type": "Answer", "text": "支持企业微信、钉钉、邮件和声音四种方式，掉线时通知一次，恢复上线后再通知一次，避免重复刷屏。" } },
+          { "@type": "Question", "name": "需要安装吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。它是单个绿色 exe，放到任意目录运行，常驻托盘，配置修改即时生效。" } },
+          { "@type": "Question", "name": "怎么减少误报？", "acceptedAnswer": { "@type": "Answer", "text": "设置网络防抖阈值（连续异常多少轮才告警），并可限定在工作时段和工作日巡检。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="星火智运维首页">
+        <img src="../../assets/img/logo.png" alt="星火智运维星形标识" width="36" height="36">
+        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">SparkOps · Free IT Tools</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../#about">关于</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="语言切换">
+        <a href="../../service-inspector/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="面包屑导航">
+    <div class="wrap">
+      <a href="../">首页</a><span class="sep">/</span>
+      <a href="../#tools">工具</a><span class="sep">/</span>
+      <span class="current">自动巡检</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">服务监控 · 免费</span>
+          <h1 id="dtitle">星火智运维自动巡检</h1>
+          <p>常驻托盘的轻量工具，盯住服务器、网络打印机和业务系统——在用户抱怨之前，先把问题告诉你。</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#download">免费下载</a>
+            <a class="btn btn-ghost" href="#how">使用方法</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>平台</dt><dd>Windows</dd></div>
+            <div><dt>授权</dt><dd>全功能免费</dd></div>
+            <div><dt>告警</dt><dd>4 种通道</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <img src="../../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页" width="794" height="671">
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="why-title">软件介绍</h2>
+        <p class="detail-lead">同事突然说「某某系统登录不上了」「网络打印机连不上了」，你却一头雾水：这设备 IP 是多少？在哪？是宕机了吗？随着业务发展，ERP、PDM、数据库、文件服务器和网络打印机越来越分散，等到用户投诉才发现问题，IT 就陷入了被动。这款工具胜在简单、小巧、通知到位，帮你从「被动救火」变成「主动预防」。</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> 全自动定时巡检</h3><p>可自定义巡检间隔，循环监控所有目标服务。根据端口配置智能选择 TCP 连接检查或 Ping 检测。</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> 多通道实时告警</h3><p>支持企业微信、钉钉、邮件、声音四种告警方式，可通过配置界面或记事本编辑 INI 文件设置，掉线与恢复都会通知。</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> 智能工作时间</h3><p>可设定程序运行的时间段和工作日，避免非工作时段不必要的巡检与打扰。</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> 网络防抖</h3><p>设置连续异常轮数阈值，连续多次失败才触发告警，有效减少网络瞬时抖动带来的误报。</p></div>
+          <div class="fcard"><h3><span class="ico">5</span> 详尽日志与状态</h3><p>所有巡检结果都有日志记录。「运行状态」页实时展示当前阶段、下轮时间、逐资源连续异常进度及三条告警渠道的最近发送结果，直接回答「为什么还没告警」。</p></div>
+          <div class="fcard"><h3><span class="ico">6</span> 小巧不打扰</h3><p>仅一个托盘菜单、无需安装、配置即时生效。还提供开机启动、SNMP 巡检、配置导入导出与一键自检。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">快速上手</span><h2 id="how-title">从下载到运行，几分钟搞定</h2></div>
+        <ol class="steps">
+          <li><h4>运行程序</h4><p>把单个 exe 放到任意目录，双击运行（需管理员权限）。首次运行会自动释放配置模板并打开配置窗口，按向导填写即可。</p></li>
+          <li><h4>配置监控对象与告警</h4><p>添加要监控的主机与端口，再设置企业微信、钉钉、邮件或声音告警。既可用向导界面，也可直接用记事本编辑目录下的 <code>Serviceinspection.ini</code>。</p></li>
+          <li><h4>保存并启动</h4><p>点「保存并启动巡检」，巡检立即在后台开跑，无需再点任何「重新加载」。</p></li>
+          <li><h4>托盘管理</h4><p>右下角托盘图标右键：一键自检、首次配置向导、编辑/导入/导出配置、日志、关于（开机启动、重启程序、卸载）。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="shot-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">界面预览</span><h2 id="shot-title">每个选项都能在窗口里配置</h2></div>
+        <p class="shot-cap">告警通道、判定阈值、巡检日志都在同一个窗口里，不依赖任何外部平台。</p>
+        <div class="shot-grid">
+          <figure>
+            <a class="shot-link" href="../../assets/img/inspector-alert.png" target="_blank" rel="noopener"><img src="../../assets/img/inspector-alert.png" alt="自动巡检程序告警方式页：企业微信机器人 Webhook、钉钉机器人 Token 与加签密钥、邮件告警的收件人、服务器、端口与 SSL" width="794" height="671" loading="lazy"></a>
+            <figcaption><b>告警方式</b>企业微信群机器人、钉钉机器人、邮件三种通道，可任选其一或全部启用，每种通道都带「测试」按钮当场验证。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot-link" href="../../assets/img/inspector-log.png" target="_blank" rel="noopener"><img src="../../assets/img/inspector-log.png" alt="自动巡检程序运行日志页：按轮次分组记录，列出掉线资源及其连续异常轮数" width="794" height="671" loading="lazy"></a>
+            <figcaption><b>运行日志</b>每轮巡检结果按轮分组记录，并标出「连续异常 4 轮」这样的累计次数——正是这个计数让偶发抖动不会误报警。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问</h2></div>
+        <div class="faq">
+          <details><summary>这个工具能监控什么？</summary><p>任何能响应 TCP 端口或 Ping 的设备：ERP、PDM、数据库服务器、文件服务器、网络打印机等业务系统，数量不限。</p></details>
+          <details><summary>告警怎么通知？</summary><p>支持企业微信、钉钉、邮件和声音四种方式。掉线时通知一次，恢复上线后再通知一次，避免重复刷屏。</p></details>
+          <details><summary>需要安装吗？</summary><p>不需要。单个绿色 exe 放到任意目录运行，常驻托盘，配置修改即时生效。</p></details>
+          <details><summary>怎么减少误报？</summary><p>设置网络防抖阈值（连续异常多少轮才告警），并可限定只在工作时段和工作日巡检。</p></details>
+          <details><summary>为什么还没告警？</summary><p>打开「运行状态」页：它显示当前阶段、每个资源的连续异常进度，以及各告警通道最近一次发送结果，让你清楚知道巡检进行到哪一步。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="dl-block">
+          <h2 id="dl-title">下载自动巡检 — 全功能免费</h2>
+          <p>无需注册，无授权码，所有功能开放。</p>
+          <div class="download-row">
+            <a class="btn btn-dark" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">百度网盘 · 提取码 zgzg</a>
+          </div>
+          <p class="dl-note">免费软件，不捆绑额外安装程序。请仅从本站链接下载。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../robocopy-go/"><img src="../../assets/img/logo.png" alt=""><div><h4>ReboCopy.Go+</h4><span>图形化文件复制与镜像</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../onekey-deploy/"><img src="../../assets/img/logo.png" alt=""><div><h4>智运维一键装机与备份</h4><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img src="../../assets/img/logo.png" alt="" width="30" height="30"><strong>星火智运维 SparkOps</strong></div>
+      <nav class="footer-links" aria-label="页脚导航"><a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../../service-inspector/" lang="en">English</a></nav>
+      <div class="footer-copy">&copy; 2026 星火智运维 SparkOps. 为让系统稳定运行的人而做。</div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
