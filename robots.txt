@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://breezehill.github.io/sitemap.xml
