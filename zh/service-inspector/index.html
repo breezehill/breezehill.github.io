@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星火智运维自动巡检 — 主动式服务监控与告警 | 星火智运维</title>
   <meta name="description" content="轻量托盘工具，通过 TCP 端口或 Ping 巡检服务器与网络打印机，支持企业微信、钉钉、邮件与声音告警。全功能免费，无需安装。">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
   <link rel="canonical" href="https://breezehill.github.io/zh/service-inspector/">
   <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/">
   <link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/">
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="星火智运维 SparkOps">
+  <meta property="og:site_name" content="星火智运维 Spark SmartOps">
   <meta property="og:title" content="星火智运维自动巡检 — 主动式服务监控与告警">
   <meta property="og:description" content="盯住服务器、网络打印机和业务系统，在用户投诉之前先发现问题。">
   <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/">
@@ -33,7 +34,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "星火智运维自动巡检",
-        "alternateName": "SparkOps Service Inspector",
+        "alternateName": "Spark SmartOps Service Inspector",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
         "description": "轻量托盘工具，定时检测服务器与网络打印机的 TCP 端口和 Ping 状态，支持企业微信、钉钉、邮件与声音告警。",
@@ -67,9 +68,9 @@
 
   <header class="site-header" id="top">
     <div class="wrap nav">
-      <a class="brand" href="../" aria-label="星火智运维首页">
-        <img src="../../assets/img/logo.png" alt="星火智运维星形标识" width="36" height="36">
-        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">SparkOps · Free IT Tools</span></span>
+      <a class="brand" href="../">
+        <picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">Spark SmartOps</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../#about">关于</a>
@@ -108,7 +109,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <img src="../../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页" width="794" height="671">
+          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor.webp"><img src="../../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页" width="794" height="671"></picture>
         </div>
       </div>
     </section>
@@ -122,7 +123,7 @@
           <div class="fcard"><h3><span class="ico">2</span> 多通道实时告警</h3><p>支持企业微信、钉钉、邮件、声音四种告警方式，可通过配置界面或记事本编辑 INI 文件设置，掉线与恢复都会通知。</p></div>
           <div class="fcard"><h3><span class="ico">3</span> 智能工作时间</h3><p>可设定程序运行的时间段和工作日，避免非工作时段不必要的巡检与打扰。</p></div>
           <div class="fcard"><h3><span class="ico">4</span> 网络防抖</h3><p>设置连续异常轮数阈值，连续多次失败才触发告警，有效减少网络瞬时抖动带来的误报。</p></div>
-          <div class="fcard"><h3><span class="ico">5</span> 详尽日志与状态</h3><p>所有巡检结果都有日志记录。「运行状态」页实时展示当前阶段、下轮时间、逐资源连续异常进度及三条告警渠道的最近发送结果，直接回答「为什么还没告警」。</p></div>
+          <div class="fcard"><h3><span class="ico">5</span> 详尽日志与状态</h3><p>所有巡检结果都有日志记录。「运行状态」页实时展示当前阶段、下轮时间、逐资源连续异常进度及三条网络告警渠道的最近发送结果，直接回答「为什么还没告警」。</p></div>
           <div class="fcard"><h3><span class="ico">6</span> 小巧不打扰</h3><p>仅一个托盘菜单、无需安装、配置即时生效。还提供开机启动、SNMP 巡检、配置导入导出与一键自检。</p></div>
         </div>
       </div>
@@ -132,10 +133,10 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">快速上手</span><h2 id="how-title">从下载到运行，几分钟搞定</h2></div>
         <ol class="steps">
-          <li><h4>运行程序</h4><p>把单个 exe 放到任意目录，双击运行（需管理员权限）。首次运行会自动释放配置模板并打开配置窗口，按向导填写即可。</p></li>
-          <li><h4>配置监控对象与告警</h4><p>添加要监控的主机与端口，再设置企业微信、钉钉、邮件或声音告警。既可用向导界面，也可直接用记事本编辑目录下的 <code>Serviceinspection.ini</code>。</p></li>
-          <li><h4>保存并启动</h4><p>点「保存并启动巡检」，巡检立即在后台开跑，无需再点任何「重新加载」。</p></li>
-          <li><h4>托盘管理</h4><p>右下角托盘图标右键：一键自检、首次配置向导、编辑/导入/导出配置、日志、关于（开机启动、重启程序、卸载）。</p></li>
+          <li><h3>运行程序</h3><p>把单个 exe 放到任意目录，双击运行（需管理员权限）。首次运行会自动释放配置模板并打开配置窗口，按向导填写即可。</p></li>
+          <li><h3>配置监控对象与告警</h3><p>添加要监控的主机与端口，再设置企业微信、钉钉、邮件或声音告警。既可用向导界面，也可直接用记事本编辑目录下的 <code>Serviceinspection.ini</code>。</p></li>
+          <li><h3>保存并启动</h3><p>点「保存并启动巡检」，巡检立即在后台开跑，无需再点任何「重新加载」。</p></li>
+          <li><h3>托盘管理</h3><p>右下角托盘图标右键：一键自检、首次配置向导、编辑/导入/导出配置、日志、关于（开机启动、重启程序、卸载）。</p></li>
         </ol>
       </div>
     </section>
@@ -146,11 +147,11 @@
         <p class="shot-cap">告警通道、判定阈值、巡检日志都在同一个窗口里，不依赖任何外部平台。</p>
         <div class="shot-grid">
           <figure>
-            <a class="shot-link" href="../../assets/img/inspector-alert.png" target="_blank" rel="noopener"><img src="../../assets/img/inspector-alert.png" alt="自动巡检程序告警方式页：企业微信机器人 Webhook、钉钉机器人 Token 与加签密钥、邮件告警的收件人、服务器、端口与 SSL" width="794" height="671" loading="lazy"></a>
+            <a class="shot-link" href="../../assets/img/inspector-alert.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/inspector-alert.webp"><img src="../../assets/img/inspector-alert.png" alt="自动巡检程序告警方式页：企业微信机器人 Webhook、钉钉机器人 Token 与加签密钥、邮件告警的收件人、服务器、端口与 SSL" width="794" height="671" loading="lazy"></picture></a>
             <figcaption><b>告警方式</b>企业微信群机器人、钉钉机器人、邮件三种通道，可任选其一或全部启用，每种通道都带「测试」按钮当场验证。</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../../assets/img/inspector-log.png" target="_blank" rel="noopener"><img src="../../assets/img/inspector-log.png" alt="自动巡检程序运行日志页：按轮次分组记录，列出掉线资源及其连续异常轮数" width="794" height="671" loading="lazy"></a>
+            <a class="shot-link" href="../../assets/img/inspector-log.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/inspector-log.webp"><img src="../../assets/img/inspector-log.png" alt="自动巡检程序运行日志页：按轮次分组记录，列出掉线资源及其连续异常轮数" width="794" height="671" loading="lazy"></picture></a>
             <figcaption><b>运行日志</b>每轮巡检结果按轮分组记录，并标出「连续异常 4 轮」这样的累计次数——正是这个计数让偶发抖动不会误报警。</figcaption>
           </figure>
         </div>
@@ -187,8 +188,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
-          <a class="rel-card" href="../robocopy-go/"><img src="../../assets/img/logo.png" alt=""><div><h4>ReboCopy.Go+</h4><span>图形化文件复制与镜像</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../onekey-deploy/"><img src="../../assets/img/logo.png" alt=""><div><h4>智运维一键装机与备份</h4><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../robocopy-go/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>图形化文件复制与镜像</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../onekey-deploy/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>智运维一键装机与备份</h3><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -196,9 +197,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand"><img src="../../assets/img/logo.png" alt="" width="30" height="30"><strong>星火智运维 SparkOps</strong></div>
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>星火智运维 Spark SmartOps</strong></div>
       <nav class="footer-links" aria-label="页脚导航"><a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../../service-inspector/" lang="en">English</a></nav>
-      <div class="footer-copy">&copy; 2026 星火智运维 SparkOps. 为让系统稳定运行的人而做。</div>
+      <div class="footer-copy">&copy; 2026 星火智运维 Spark SmartOps. 为让系统稳定运行的人而做。</div>
     </div>
   </footer>
   <script src="../../assets/js/main.js" defer></script>

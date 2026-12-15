@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReboCopy.Go+ — Graphical Robocopy Front-end | SparkOps</title>
-  <meta name="description" content="A graphical front-end for Windows Robocopy. Copy, mirror, move and sync folders with a visible command preview, live progress, safety checks and detailed logs. Free from SparkOps.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>ReboCopy.Go+ — Robocopy GUI for Windows (Free) | Spark SmartOps</title>
+  <meta name="description" content="A free Robocopy GUI for Windows: copy, mirror, move and sync folders with command preview, live progress and readable logs. Built on robocopy.exe — no installation.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
   <link rel="canonical" href="https://breezehill.github.io/robocopy-go/">
   <link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/">
   <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/">
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SparkOps">
-  <meta property="og:title" content="ReboCopy.Go+ — Graphical Robocopy Front-end">
-  <meta property="og:description" content="Pick folders, choose a mode, see every command before it runs. Built on the Windows built-in robocopy.exe.">
+  <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:title" content="ReboCopy.Go+ — Free Robocopy GUI for Windows">
+  <meta property="og:description" content="A free Robocopy GUI: pick folders, choose a mode, preview every command. Built on Windows' built-in robocopy.exe.">
   <meta property="og:url" content="https://breezehill.github.io/robocopy-go/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ReboCopy.Go+ — graphical Robocopy front-end">
+  <meta property="og:image:alt" content="ReboCopy.Go+ — free Robocopy GUI for Windows">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -35,9 +36,9 @@
         "name": "ReboCopy.Go+",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
-        "description": "Graphical front-end for Windows Robocopy with copy, mirror, move and folder-only modes, command preview, live progress and execution logs.",
+        "description": "A free Robocopy GUI (graphical front-end) for Windows Robocopy with copy, mirror, move and folder-only modes, command preview, live progress and execution logs.",
         "url": "https://breezehill.github.io/robocopy-go/",
-        "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
+        "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": ["Copy / Mirror / Move / Folder-only modes", "Command preview", "Searchable execution logs", "Disk space pre-check", "Multi-threaded transfer", "Auto shutdown after job"]
       },
@@ -51,6 +52,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          { "@type": "Question", "name": "Is there a graphical interface (GUI) for Robocopy on Windows?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. ReboCopy.Go+ is a free Robocopy GUI — a graphical front-end for the robocopy.exe already built into Windows, with folder pickers, four copy modes and a command preview." } },
           { "@type": "Question", "name": "What if a copy is interrupted halfway?", "acceptedAnswer": { "@type": "Answer", "text": "Just run it again. Robocopy copies only the differences and skips files that already match." } },
           { "@type": "Question", "name": "Can I run two copies at the same time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use File > Run another instance." } },
           { "@type": "Question", "name": "Can the PC shut down after the copy finishes?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Tools menu offers shutdown, standby or sleep after the job completes." } },
@@ -66,9 +68,9 @@
 
   <header class="site-header" id="top">
     <div class="wrap nav">
-      <a class="brand" href="../" aria-label="SparkOps home">
-        <img src="../assets/img/logo.png" alt="SparkOps star logo" width="36" height="36">
-        <span class="brand-text"><span class="brand-name">SparkOps</span><span class="brand-sub">Free IT Tools</span></span>
+      <a class="brand" href="../">
+        <picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">Spark SmartOps</span><span class="brand-sub">Free IT Tools</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="../#tools">Tools</a><a href="../#community">WeChat</a><a href="../#about">About</a>
@@ -95,7 +97,7 @@
         <div>
           <span class="dhero-tag">File Management · Free</span>
           <h1 id="dtitle">ReboCopy.Go+</h1>
-          <p>Stop typing Robocopy commands by hand. Pick your folders, choose a mode, and see every command before it runs — a graphical front-end for the Robocopy tool already built into Windows.</p>
+          <p class="dhero-sub">A free Robocopy GUI for Windows. Stop typing commands by hand — pick your folders, choose a mode, and see every command before it runs. It drives the robocopy.exe already built into Windows.</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#download">Download free</a>
             <a class="btn btn-ghost" href="#how">How it works</a>
@@ -107,7 +109,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <img src="../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ main window: source and destination folders filled in, Mirror mode selected, execution log at the bottom" width="641" height="623">
+          <picture><source type="image/webp" srcset="../assets/img/robocopy-exec-en.webp"><img src="../assets/img/robocopy-exec-en.png" alt="ReboCopy.Go+ free Robocopy GUI — main window with source and destination folders, Mirror mode selected and execution log at the bottom" width="640" height="622"></picture>
         </div>
       </div>
     </section>
@@ -115,7 +117,7 @@
     <section class="detail-section" aria-labelledby="why-title">
       <div class="wrap">
         <h2 class="sr-only" id="why-title">Overview</h2>
-        <p class="detail-lead">Copying files is easy — until it breaks halfway, you don't know which file failed, or you discover the next day that a batch was missed. ReboCopy.Go+ turns Windows' industrial-strength Robocopy into a few clear checkboxes. It does not embed or modify Robocopy: it calls the <code>robocopy.exe</code> already on your system, and you can preview every command line it will run.</p>
+        <p class="detail-lead">Copying files is easy — until it breaks halfway, you don't know which file failed, or you discover the next day that a batch was missed. ReboCopy.Go+ is a free Robocopy GUI that turns Windows' industrial-strength Robocopy into a few clear checkboxes. It does not embed or modify Robocopy: it calls the <code>robocopy.exe</code> already on your system, and you can preview every command line it will run.</p>
         <div class="fgrid">
           <div class="fcard"><h3><span class="ico">1</span> Four operation modes</h3><p><strong>Copy</strong> adds files without deleting anything in the destination. <strong>Mirror</strong> makes the destination identical (deleting files absent at the source). <strong>Move</strong> deletes source files only after a verified copy. <strong>Folder-only</strong> builds the directory structure and empty files without content.</p></div>
           <div class="fcard"><h3><span class="ico">2</span> Safety confirmation</h3><p>Mirror and Move prompt for a second confirmation before starting, with the default button on <em>Cancel</em>. You can disable this prompt in the Tools menu if you understand the risk.</p></div>
@@ -131,9 +133,9 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">Getting started</span><h2 id="how-title">Three steps to a safe copy</h2><p>No command-line knowledge required.</p></div>
         <ol class="steps">
-          <li><h4>Choose the folders</h4><p>Type or paste the source and destination paths, or drag folders straight into the window. Recently used paths stay in the drop-down.</p></li>
-          <li><h4>Choose the mode</h4><p>Decide whether files may be deleted in the destination. Mirror and Move ask for confirmation before starting — read it carefully.</p></li>
-          <li><h4>Preview, then start</h4><p>Click "Preview command" to see exactly what will run, then press ▶ Start (or F5). You can stop any time with the Stop button.</p></li>
+          <li><h3>Choose the folders</h3><p>Type or paste the source and destination paths, or drag folders straight into the window. Recently used paths stay in the drop-down.</p></li>
+          <li><h3>Choose the mode</h3><p>Decide whether files may be deleted in the destination. Mirror and Move ask for confirmation before starting — read it carefully.</p></li>
+          <li><h3>Preview, then start</h3><p>Click "Preview command" to see exactly what will run, then press ▶ Start (or F5). You can stop any time with the Stop button.</p></li>
         </ol>
       </div>
     </section>
@@ -144,15 +146,19 @@
         <p class="shot-cap">Four tabs hold every option the tool exposes — the command line is always one click away via <em>Preview command</em>.</p>
         <div class="shot-grid">
           <figure>
-            <a class="shot-link" href="../assets/img/robocopy-transfer.png" target="_blank" rel="noopener"><img src="../assets/img/robocopy-transfer.png" alt="ReboCopy.Go+ Transfer and Security tab: /XJ skip junctions, /XA:H exclude hidden, /COPYALL, and multi-thread transfer with 8 threads" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../assets/img/robocopy-exec-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/robocopy-exec-en.webp"><img src="../assets/img/robocopy-exec-en.png" alt="ReboCopy.Go+ Execute tab: source and destination folders, the four copy modes, the Preview command button and the execution log below" width="640" height="622" loading="lazy"></picture></a>
+            <figcaption><b>Execute</b>Type, paste or drag the two folders in, and reuse any path from the history list. The four modes are chosen here; hit <em>Preview command</em> before starting and the log fills in line by line underneath.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot-link" href="../assets/img/robocopy-transfer-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/robocopy-transfer-en.webp"><img src="../assets/img/robocopy-transfer-en.png" alt="ReboCopy.Go+ Transfer and Security tab: /XJ skip junctions, /XA:H exclude hidden, /COPYALL, and multi-thread transfer with 8 threads" width="640" height="622" loading="lazy"></picture></a>
             <figcaption><b>Transfer &amp; Security</b>Skip junction points, exclude hidden files, pick the security-information level (/SEC, /COPYALL) and run multi-threaded — 8 threads by default.</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../assets/img/robocopy-filter.png" target="_blank" rel="noopener"><img src="../assets/img/robocopy-filter.png" alt="ReboCopy.Go+ Filter and Limits tab with exclusion patterns plus min/max size and age filters" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../assets/img/robocopy-filter-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/robocopy-filter-en.webp"><img src="../assets/img/robocopy-filter-en.png" alt="ReboCopy.Go+ Filter and Limits tab with exclusion patterns plus min/max size and age filters" width="640" height="622" loading="lazy"></picture></a>
             <figcaption><b>Filter &amp; Limits</b>Exclude file names and whole folders, or copy only the files that fall inside a size or date window.</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../assets/img/robocopy-advanced.png" target="_blank" rel="noopener"><img src="../assets/img/robocopy-advanced.png" alt="ReboCopy.Go+ Advanced tab with /LEV folder depth and retry count and wait time" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../assets/img/robocopy-advanced-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/robocopy-advanced-en.webp"><img src="../assets/img/robocopy-advanced-en.png" alt="ReboCopy.Go+ Advanced tab with /LEV folder depth and retry count and wait time" width="640" height="622" loading="lazy"></picture></a>
             <figcaption><b>Advanced</b>Limit folder depth with /LEV and set how many times to retry a locked or busy file, and how long to wait between tries.</figcaption>
           </figure>
         </div>
@@ -163,6 +169,7 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
         <div class="faq">
+          <details><summary>Is there a graphical interface (GUI) for Robocopy on Windows?</summary><p>Yes. ReboCopy.Go+ is a free Robocopy GUI — a graphical front-end for the robocopy.exe already built into Windows, with folder pickers, four copy modes and a command preview. No command line needed.</p></details>
           <details><summary>What if a copy is interrupted halfway?</summary><p>Run it again. Robocopy copies only the differences and skips files that already match, so it resumes where it left off instead of starting over.</p></details>
           <details><summary>Can I run two copies at the same time?</summary><p>Yes. Use "File → Run another instance" to open a second independent job.</p></details>
           <details><summary>Can the PC shut down after the copy finishes?</summary><p>Yes. The Tools menu offers shutdown, standby or sleep after the job completes — handy for overnight runs.</p></details>
@@ -191,8 +198,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">
-          <a class="rel-card" href="../service-inspector/"><img src="../assets/img/logo.png" alt=""><div><h4>SparkOps Service Inspector</h4><span>Proactive monitoring &amp; alerts</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../onekey-deploy/"><img src="../assets/img/logo.png" alt=""><div><h4>OneKey Deploy &amp; Backup</h4><span>System imaging &amp; deployment</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt=""></picture><div><h3>Spark SmartOps Service Inspector</h3><span>Proactive monitoring &amp; alerts</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../onekey-deploy/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt=""></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>System imaging &amp; deployment</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -200,9 +207,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand"><img src="../assets/img/logo.png" alt="" width="30" height="30"><strong>SparkOps</strong></div>
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>Spark SmartOps</strong></div>
       <nav class="footer-links" aria-label="Footer navigation"><a href="../#tools">Tools</a><a href="../#community">WeChat</a><a href="../zh/robocopy-go/" lang="zh-CN">中文版</a></nav>
-      <div class="footer-copy">&copy; 2026 SparkOps / 星火智运维. Practical tools for people who keep systems running.</div>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps / 星火智运维. Practical tools for people who keep systems running.</div>
     </div>
   </footer>
   <script src="../assets/js/main.js" defer></script>

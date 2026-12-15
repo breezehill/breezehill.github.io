@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReboCopy.Go+ — Robocopy 图形界面 | 星火智运维</title>
-  <meta name="description" content="Robocopy 的图形界面：复制、镜像、移动与同步文件夹，执行前可预览命令，运行中可查看实时进度与安全日志。星火智运维出品，永久免费。">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>ReboCopy.Go+ — Robocopy GUI 图形界面（免费） | 星火智运维</title>
+  <meta name="description" content="免费 Robocopy GUI（Robocopy 图形界面）：复制、镜像、移动与同步文件夹，执行前预览命令，运行中查看实时进度与安全日志。基于系统自带 robocopy.exe，永久免费。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
   <link rel="canonical" href="https://breezehill.github.io/zh/robocopy-go/">
   <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/">
   <link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/">
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="星火智运维 SparkOps">
-  <meta property="og:title" content="ReboCopy.Go+ — Robocopy 图形界面">
-  <meta property="og:description" content="选好目录、选好模式，执行前预览每一条命令。基于系统自带的 robocopy.exe。">
+  <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:title" content="ReboCopy.Go+ — 免费 Robocopy GUI 图形界面">
+  <meta property="og:description" content="免费 Robocopy GUI：选好目录、选好模式，执行前预览每一条命令，基于系统自带的 robocopy.exe。">
   <meta property="og:url" content="https://breezehill.github.io/zh/robocopy-go/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ReboCopy.Go+ — Robocopy 图形界面">
+  <meta property="og:image:alt" content="ReboCopy.Go+ — 免费 Robocopy GUI 图形界面">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
@@ -35,7 +36,7 @@
         "name": "ReboCopy.Go+",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
-        "description": "Windows Robocopy 图形界面，支持复制、镜像、移动与仅建目录，命令预览、实时进度与执行日志。",
+        "description": "免费 Robocopy GUI（Robocopy 图形界面），基于 Windows 自带 robocopy.exe，支持复制、镜像、移动与仅建目录，命令预览、实时进度与执行日志。",
         "url": "https://breezehill.github.io/zh/robocopy-go/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
@@ -51,6 +52,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          { "@type": "Question", "name": "Windows 上的 Robocopy 有图形界面（GUI）吗？", "acceptedAnswer": { "@type": "Answer", "text": "有。ReboCopy.Go+ 就是一款免费的 Robocopy GUI：给 Windows 自带的 robocopy.exe 加上图形界面，可选目录、四种复制模式并预览命令，不用记命令行。" } },
           { "@type": "Question", "name": "复制到一半断了怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "再跑一次即可。Robocopy 只补有差异的部分，已经一致的文件会跳过。" } },
           { "@type": "Question", "name": "能同时开两个吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以，通过「文件 → 再运行一个」开启另一个独立任务。" } },
           { "@type": "Question", "name": "拷贝完能自动关机吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。工具菜单里提供作业完成后关机、待机或休眠选项，适合夜间挂机。" } },
@@ -66,9 +68,9 @@
 
   <header class="site-header" id="top">
     <div class="wrap nav">
-      <a class="brand" href="../" aria-label="星火智运维首页">
-        <img src="../../assets/img/logo.png" alt="星火智运维星形标识" width="36" height="36">
-        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">SparkOps · Free IT Tools</span></span>
+      <a class="brand" href="../">
+        <picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">Spark SmartOps</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../#about">关于</a>
@@ -95,7 +97,7 @@
         <div>
           <span class="dhero-tag">文件管理 · 免费</span>
           <h1 id="dtitle">ReboCopy.Go+</h1>
-          <p>别再手敲 Robocopy 命令了。选好目录、选好模式，执行前还能预览每一条命令——它给 Windows 自带的 Robocopy 画了一个清晰的窗口。</p>
+          <p class="dhero-sub">免费的 Robocopy GUI（Robocopy 图形界面）。别再手敲命令了——选好目录、选好模式，执行前预览每一条命令，由 Windows 自带的 robocopy.exe 驱动。</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#download">免费下载</a>
             <a class="btn btn-ghost" href="#how">使用方法</a>
@@ -107,7 +109,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <img src="../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 主界面：源目录与目的目录已填好，选中「镜像」模式，底部为执行日志" width="641" height="623">
+          <picture><source type="image/webp" srcset="../../assets/img/robocopy-exec.webp"><img src="../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 免费 Robocopy GUI 主界面：源目录与目的目录、镜像模式与底部执行日志" width="641" height="623"></picture>
         </div>
       </div>
     </section>
@@ -115,7 +117,7 @@
     <section class="detail-section" aria-labelledby="why-title">
       <div class="wrap">
         <h2 class="sr-only" id="why-title">软件介绍</h2>
-        <p class="detail-lead">复制粘贴本身不难，难的是复制到一半断了、不知道错在哪个文件，或者第二天发现漏了一批。ReboCopy.Go+ 把 Windows 自带、专业却难用的 Robocopy 变成几个可勾选的选项。它不内嵌、也不修改 Robocopy，调用的就是系统里的 <code>robocopy.exe</code>，每一行命令你都能提前看到。</p>
+        <p class="detail-lead">复制粘贴本身不难，难的是复制到一半断了、不知道错在哪个文件，或者第二天发现漏了一批。ReboCopy.Go+ 是一款免费的 Robocopy GUI，把 Windows 自带、专业却难用的 Robocopy 变成几个可勾选的选项。它不内嵌、也不修改 Robocopy，调用的就是系统里的 <code>robocopy.exe</code>，每一行命令你都能提前看到。</p>
         <div class="fgrid">
           <div class="fcard"><h3><span class="ico">1</span> 四种操作模式</h3><p><strong>复制</strong>只增不减，目标里原有文件不会删；<strong>镜像</strong>让目标与源完全一致（源里没有的会被删）；<strong>移动</strong>在校验一致后才删源文件；<strong>仅建目录</strong>只搭目录结构和空文件，不搬内容。</p></div>
           <div class="fcard"><h3><span class="ico">2</span> 安全确认</h3><p>镜像与移动启动前会二次确认，默认按钮停在「取消」上。若你了解风险，可在工具菜单里关闭这个提示。</p></div>
@@ -131,9 +133,9 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">快速上手</span><h2 id="how-title">三步完成一次安全复制</h2><p>无需任何命令行基础。</p></div>
         <ol class="steps">
-          <li><h4>选目录</h4><p>源目录和目的地都能手动输入、Ctrl+V 粘贴，也能直接把文件夹拖进窗口；最近用过的路径会留在下拉框里。</p></li>
-          <li><h4>选模式</h4><p>决定「会不会删东西」。镜像和移动会二次确认，看清再点。</p></li>
-          <li><h4>预览，再开始</h4><p>点「预览命令」看这次到底要执行什么，然后按 ▶ 开始（或 F5）。过程中随时可用「停止」按钮中止。</p></li>
+          <li><h3>选目录</h3><p>源目录和目的地都能手动输入、Ctrl+V 粘贴，也能直接把文件夹拖进窗口；最近用过的路径会留在下拉框里。</p></li>
+          <li><h3>选模式</h3><p>决定「会不会删东西」。镜像和移动会二次确认，看清再点。</p></li>
+          <li><h3>预览，再开始</h3><p>点「预览命令」看这次到底要执行什么，然后按 ▶ 开始（或 F5）。过程中随时可用「停止」按钮中止。</p></li>
         </ol>
       </div>
     </section>
@@ -144,15 +146,19 @@
         <p class="shot-cap">四个标签页装下了全部可调项，点「预览命令」随时能看到它要执行的完整命令行。</p>
         <div class="shot-grid">
           <figure>
-            <a class="shot-link" href="../../assets/img/robocopy-transfer.png" target="_blank" rel="noopener"><img src="../../assets/img/robocopy-transfer.png" alt="ReboCopy.Go+ 传输与安全页：/XJ 跳过联接点、/XA:H 排除隐藏、/COPYALL 全部信息、/MT 多线程 8 线程" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../../assets/img/robocopy-exec.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/robocopy-exec.webp"><img src="../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 执行页：源目录与目的目录、复制/镜像/移动/仅建目录四种模式、预览命令按钮与底部执行日志" width="641" height="623" loading="lazy"></picture></a>
+            <figcaption><b>执行</b>源与目的地都能直接输入、Ctrl+V 粘贴，或把文件夹拖进窗口，用过的路径留在下拉框里；四种操作模式在这里定，点「预览命令」再开跑，底部日志逐行给结果。</figcaption>
+          </figure>
+          <figure>
+            <a class="shot-link" href="../../assets/img/robocopy-transfer.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/robocopy-transfer.webp"><img src="../../assets/img/robocopy-transfer.png" alt="ReboCopy.Go+ 传输与安全页：/XJ 跳过联接点、/XA:H 排除隐藏、/COPYALL 全部信息、/MT 多线程 8 线程" width="641" height="623" loading="lazy"></picture></a>
             <figcaption><b>传输与安全</b>跳过联接点、排除隐藏文件、选择安全信息级别（/SEC、/COPYALL），并可开启多线程传输，默认 8 线程。</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../../assets/img/robocopy-filter.png" target="_blank" rel="noopener"><img src="../../assets/img/robocopy-filter.png" alt="ReboCopy.Go+ 过滤与限制页：排除文件名与目录，按大小和天数限制" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../../assets/img/robocopy-filter.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/robocopy-filter.webp"><img src="../../assets/img/robocopy-filter.png" alt="ReboCopy.Go+ 过滤与限制页：排除文件名与目录，按大小和天数限制" width="641" height="623" loading="lazy"></picture></a>
             <figcaption><b>过滤与限制</b>按文件名或整目录排除，也可以只复制落在指定大小区间或时间区间内的文件。</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../../assets/img/robocopy-advanced.png" target="_blank" rel="noopener"><img src="../../assets/img/robocopy-advanced.png" alt="ReboCopy.Go+ 高级页：/LEV 层级、重试次数与等待时间" width="641" height="623" loading="lazy"></a>
+            <a class="shot-link" href="../../assets/img/robocopy-advanced.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/robocopy-advanced.webp"><img src="../../assets/img/robocopy-advanced.png" alt="ReboCopy.Go+ 高级页：/LEV 层级、重试次数与等待时间" width="641" height="623" loading="lazy"></picture></a>
             <figcaption><b>高级</b>用 /LEV 限制复制的目录层级，并设置文件被占用时的重试次数与每次等待秒数。</figcaption>
           </figure>
         </div>
@@ -163,6 +169,7 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问</h2></div>
         <div class="faq">
+          <details><summary>Windows 上的 Robocopy 有图形界面（GUI）吗？</summary><p>有。ReboCopy.Go+ 就是一款免费的 Robocopy GUI：给 Windows 自带的 robocopy.exe 加上图形界面，可选目录、四种复制模式并预览命令，不用记命令行。</p></details>
           <details><summary>复制到一半断了怎么办？</summary><p>再跑一次即可。Robocopy 只补有差异的部分，已经一致的文件会跳过，不会从头重来。</p></details>
           <details><summary>能同时开两个吗？</summary><p>可以。通过「文件 → 再运行一个」开启另一个独立任务。</p></details>
           <details><summary>拷贝完能自动关机吗？</summary><p>可以。工具菜单提供作业完成后关机、待机或休眠选项，适合晚上挂机、白天收。</p></details>
@@ -191,8 +198,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
-          <a class="rel-card" href="../service-inspector/"><img src="../../assets/img/logo.png" alt=""><div><h4>星火智运维自动巡检</h4><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../onekey-deploy/"><img src="../../assets/img/logo.png" alt=""><div><h4>智运维一键装机与备份</h4><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>星火智运维自动巡检</h3><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../onekey-deploy/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>智运维一键装机与备份</h3><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -200,9 +207,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand"><img src="../../assets/img/logo.png" alt="" width="30" height="30"><strong>星火智运维 SparkOps</strong></div>
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>星火智运维 Spark SmartOps</strong></div>
       <nav class="footer-links" aria-label="页脚导航"><a href="../#tools">工具</a><a href="../#community">公众号</a><a href="../../robocopy-go/" lang="en">English</a></nav>
-      <div class="footer-copy">&copy; 2026 星火智运维 SparkOps. 为让系统稳定运行的人而做。</div>
+      <div class="footer-copy">&copy; 2026 星火智运维 Spark SmartOps. 为让系统稳定运行的人而做。</div>
     </div>
   </footer>
   <script src="../../assets/js/main.js" defer></script>

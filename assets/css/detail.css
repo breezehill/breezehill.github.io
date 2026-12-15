@@ -1,5 +1,5 @@
 /* ============================================================
-   SparkOps / 星火智运维 — 软件详情页样式
+   Spark SmartOps / 星火智运维 — 软件详情页样式
    在 style.css 基础上加载，仅详情页使用。
    ============================================================ */
 
@@ -8,7 +8,7 @@
 .crumb .wrap { display: flex; align-items: center; gap: 8px; min-height: 46px; font-size: 13px; color: var(--muted); }
 .crumb a:hover { color: var(--navy-600); }
 .crumb .sep { color: #5c6e80; }
-.crumb .current { color: var(--navy-800); font-weight: 650; }
+.crumb .current { color: var(--navy-800); font-weight: 600; }
 
 /* ---------- 详情 Hero ---------- */
 .dhero {
@@ -25,13 +25,14 @@
 }
 .dhero h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 46px); line-height: 1.16; letter-spacing: -.8px; }
 .dhero p { margin: 0 0 24px; color: rgba(255, 255, 255, .78); font-size: 16px; max-width: 600px; }
+.dhero p.dhero-sub { color: rgba(255, 255, 255, .9); }
 .dhero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .dhero-art { display: flex; justify-content: center; }
 .dhero-art img { width: 100%; max-width: 430px; border-radius: 12px; box-shadow: 0 26px 60px rgba(0, 0, 0, .45); border: 5px solid rgba(255, 255, 255, .08); }
 .dhero-meta { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .dhero-meta div { display: flex; flex-direction: column; }
-.dhero-m dt { color: rgba(255, 255, 255, .5); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
-.dhero-m dd { margin: 3px 0 0; font-size: 14px; font-weight: 650; }
+.dhero-meta dt { color: rgba(255, 255, 255, .5); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.dhero-meta dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; }
 
 /* ---------- 内容通用 ---------- */
 .detail-section { padding: 62px 0; }
@@ -50,7 +51,6 @@
   background: rgba(255, 198, 61, .16); color: var(--navy-800);
   font-size: 15px; font-weight: 800;
 }
-.farrow { color: var(--gold-dk); }
 .fcard p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.8; }
 
 /* 步骤 */
@@ -65,23 +65,21 @@
   display: grid; place-items: center; background: var(--navy-800); color: var(--gold);
   font-weight: 800; font-size: 14px;
 }
-.steps h4 { margin: 0 0 4px; font-size: 16px; color: var(--navy-900); }
+.steps h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy-900); }
 .steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
 /* 大截图 */
-.shot-wrap { max-width: 900px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #e7eef6; padding: 18px; box-shadow: var(--shadow); }
-.shot-wrap img { width: 100%; border-radius: 8px; }
 .shot-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
 
 /* FAQ */
 .faq { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
 .faq summary {
-  padding: 18px 22px; cursor: pointer; font-weight: 650; font-size: 15px; color: var(--navy-800);
+  padding: 18px 22px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--navy-800);
   list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 22px; color: var(--gold-dk); line-height: 1; flex: none; }
+.faq summary::after { content: "+"; font-size: 22px; color: var(--gold-ink); line-height: 1; flex: none; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details p { margin: 0; padding: 0 22px 20px; color: var(--muted); font-size: 14.5px; line-height: 1.85; }
 
@@ -101,9 +99,9 @@
 }
 .rel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-h); }
 .rel-card img { width: 52px; height: 52px; border-radius: 10px; flex: none; }
-.rel-card h4 { margin: 0 0 3px; font-size: 16px; color: var(--navy-900); }
+.rel-card h3 { margin: 0 0 3px; font-size: 16px; color: var(--navy-900); }
 .rel-card span { font-size: 13px; color: var(--muted); }
-.rel-card .go { margin-left: auto; color: var(--gold-dk); font-size: 20px; }
+.rel-card .go { margin-left: auto; color: var(--gold-ink); font-size: 20px; }
 
 @media (max-width: 860px) {
   .dhero .wrap { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 52px; }
@@ -150,7 +148,7 @@
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.65;
-  color: var(--muted);
+  color: #556677; /* 5.05:1 on #e7eef6 */
 }
 .shot-grid figcaption b {
   color: var(--navy-900);
@@ -163,13 +161,3 @@
   .shot-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 
-/* 图组：点击查看原图 */
-.shot-link { display: block; position: relative; }
-.shot-link::after {
-  content: "View full size";
-  position: absolute; right: 8px; bottom: 8px;
-  padding: 5px 10px; border-radius: 6px; font-size: 11.5px; letter-spacing: .3px;
-  background: rgba(11, 35, 64, .78); color: #fff; opacity: 0; transition: opacity .18s ease;
-}
-.shot-link:hover::after, .shot-link:focus-visible::after { opacity: 1; }
-html[lang="zh-CN"] .shot-link::after { content: "查看原图"; }

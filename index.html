@@ -3,49 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- 语言自适应：仅首页执行。手动选择存于 localStorage，永久优先；
-       无手动选择时按浏览器首选语言（中文→中文版，其余→英文版）。
-       用 replace 避免后退键在两语间来回弹。 -->
-  <script>
-  (function () {
-    'use strict';
-    try {
-      var saved = localStorage.getItem('sparkops-lang');
-      if (saved === 'en') return;
-      if (saved !== 'zh') {
-        var langs = navigator.languages || [navigator.language || ''];
-        if (String(langs[0] || '').toLowerCase().indexOf('zh') !== 0) return;
-      }
-      location.replace('zh/');
-    } catch (e) {}
-  })();
-  </script>
-  <title>SparkOps — Free Windows Tools for IT Professionals</title>
-  <meta name="description" content="Three free, portable Windows utilities from SparkOps (星火智运维): ReboCopy.Go+ for reliable file copying, Service Inspector for monitoring and alerts, and OneKey Deploy & Backup for system imaging.">
+  <!-- 默认英文首页；语言由 hreflang 标注给搜索引擎，界面语言仅由访客点击导航链接切换。 -->
+  <title>Spark SmartOps — Free Windows tools for everyday work</title>
+  <meta name="description" content="Three free, portable Windows utilities from Spark SmartOps (星火智运维): ReboCopy.Go+ for reliable file copying, Service Inspector for monitoring and alerts, and OneKey Deploy &amp; Backup for system imaging.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="author" content="SparkOps / 星火智运维">
+  <meta name="author" content="Spark SmartOps / 星火智运维">
   <meta name="theme-color" content="#06182b">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
   <link rel="canonical" href="https://breezehill.github.io/">
   <link rel="alternate" hreflang="en" href="https://breezehill.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SparkOps">
+  <meta property="og:site_name" content="Spark SmartOps">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="SparkOps — Free Windows Tools for IT Professionals">
+  <meta property="og:title" content="Spark SmartOps — Free Windows tools for everyday work">
   <meta property="og:description" content="Three free, portable Windows utilities for file replication, service monitoring and system deployment. No subscriptions, no ads.">
   <meta property="og:url" content="https://breezehill.github.io/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-cover.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SparkOps — free and portable Windows utilities for IT professionals">
+  <meta property="og:image:alt" content="Spark SmartOps — free, portable Windows utilities for everyday work">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SparkOps — Free Windows Tools for IT Professionals">
+  <meta name="twitter:title" content="Spark SmartOps — Free Windows tools for everyday work">
   <meta name="twitter:description" content="Three free, portable Windows utilities for file replication, service monitoring and system deployment.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-cover.png">
 
@@ -60,21 +45,25 @@
         "@type": "WebSite",
         "@id": "https://breezehill.github.io/#website",
         "url": "https://breezehill.github.io/",
-        "name": "SparkOps",
+        "name": "Spark SmartOps",
         "alternateName": "星火智运维",
         "inLanguage": "en",
-        "description": "Free Windows utilities for IT administrators and power users.",
+        "description": "Free Windows utilities for everyday work, from copying files to reinstalling the system.",
         "publisher": { "@id": "https://breezehill.github.io/#org" }
       },
       {
         "@type": "Organization",
         "@id": "https://breezehill.github.io/#org",
-        "name": "SparkOps / 星火智运维",
-        "url": "https://breezehill.github.io/"
+        "name": "Spark SmartOps / 星火智运维",
+        "url": "https://breezehill.github.io/",
+        "logo": "https://breezehill.github.io/assets/img/logo.png",
+        "image": "https://breezehill.github.io/assets/img/og-cover.png"
       },
       {
         "@type": "SoftwareApplication",
         "name": "ReboCopy.Go+",
+        "url": "https://breezehill.github.io/robocopy-go/",
+        "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
         "description": "Graphical front-end for the built-in Windows Robocopy command. Copy, mirror, move and sync folders with a visible command preview, logs and safety checks.",
@@ -82,8 +71,10 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "SparkOps Service Inspector",
+        "name": "Spark SmartOps Service Inspector",
         "alternateName": "星火智运维自动巡检",
+        "url": "https://breezehill.github.io/service-inspector/",
+        "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
         "description": "Lightweight tray utility for scheduled TCP port and ping monitoring of servers and network printers, with WeCom, DingTalk, email and sound alerts.",
@@ -93,6 +84,8 @@
         "@type": "SoftwareApplication",
         "name": "OneKey Deploy & Backup",
         "alternateName": "智运维一键装机与备份",
+        "url": "https://breezehill.github.io/onekey-deploy/",
+        "image": "https://breezehill.github.io/assets/img/onekey-install-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
         "description": "One-click Windows deployment, system image backup and restore, emergency PE USB creation and user data backup.",
@@ -108,10 +101,10 @@
   <!-- ============ 头部 ============ -->
   <header class="site-header" id="top">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="SparkOps home">
-        <img src="assets/img/logo.png" alt="SparkOps star logo" width="36" height="36">
+      <a class="brand" href="#top">
+        <picture><source type="image/webp" srcset="assets/img/logo.webp"><img src="assets/img/logo.png" alt="" width="36" height="36"></picture>
         <span class="brand-text">
-          <span class="brand-name">SparkOps</span>
+          <span class="brand-name">Spark SmartOps</span>
           <span class="brand-sub">Free IT Tools</span>
         </span>
       </a>
@@ -138,9 +131,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">Free &amp; Portable Windows Utilities</span>
-          <h1 id="hero-title">Serious IT tools,<br><span class="accent">without the price tag.</span></h1>
-          <p class="hero-lead">Three practical utilities built from real operations work — reliable file copying, proactive service monitoring, and one-click system deployment. No subscription, no ads, no installation.</p>
+          <span class="eyebrow">Portable Desktop Utilities</span>
+          <h1 id="hero-title">Tools that get work done,<br><span class="accent">free and always improving.</span></h1>
+          <p class="hero-lead">Copy and back up files, watch the services you rely on, reinstall Windows without a command line.<span class="hero-lead-note">Three small tools — no ads, no account.</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tools">
               Explore the tools
@@ -151,9 +144,9 @@
         </div>
 
         <div class="hero-art" aria-hidden="true">
-          <img class="hero-badge" src="assets/img/logo.png" alt="" width="218" height="218">
+          <picture><source type="image/webp" srcset="assets/img/logo.webp"><img class="hero-badge" src="assets/img/logo.png" alt="" width="218" height="218"></picture>
           <span class="hero-orbit o1"><span class="dot"></span> FREE FOREVER</span>
-          <span class="hero-orbit o2"><span class="dot"></span> BUILT FOR IT ADMINS</span>
+          <span class="hero-orbit o2"><span class="dot"></span> WINDOWS 7–11</span>
         </div>
       </div>
     </section>
@@ -173,7 +166,7 @@
         <div class="section-head">
           <span class="section-kicker">The Toolkit</span>
           <h2 id="tools-title">Three tools. Fewer headaches.</h2>
-          <p>Small, focused utilities that do one job well — and tell you exactly what they are doing.</p>
+          <p>Each one does a single job well, and shows you exactly what it is doing while it runs.</p>
         </div>
 
         <div class="tools">
@@ -183,25 +176,25 @@
             <div class="tool-copy">
               <span class="tool-index"><span class="num">01</span> File Management</span>
               <h3><a href="robocopy-go/">ReboCopy.Go+</a></h3>
-              <p class="tool-cat">Graphical Robocopy front-end for Windows</p>
-              <p class="tool-desc">Stop typing Robocopy commands by hand. Pick your folders, choose a mode, and watch the command before it runs. It uses the built-in <code>robocopy.exe</code> — nothing is embedded or modified.</p>
+              <p class="tool-cat">Robocopy GUI — copy, mirror and back up files, no command line</p>
+              <p class="tool-desc">Pick a source folder, pick a destination, choose what should happen — then look at the exact operation before a single file moves. It uses the copy engine already built into Windows, so nothing extra gets installed or modified.</p>
               <ul class="feature-list">
-                <li>Copy, Mirror, Move and Folder-only modes with safety confirmation</li>
-                <li>Command preview, live progress and searchable execution logs</li>
-                <li>Pre-flight disk space check and multi-threaded transfer</li>
-                <li>Stop anytime; auto shutdown, standby or sleep when finished</li>
-                <li>Explorer right-click integration and path history</li>
+                <li>Copy, mirror, move or create folders only — risky actions ask first</li>
+                <li>See the command first, then watch live progress and searchable logs</li>
+                <li>Checks free space before starting, and copies several files at once</li>
+                <li>Stop whenever you like; shut down or sleep the PC when it finishes</li>
+                <li>Right-click menu in Explorer, plus a history of folders you used</li>
               </ul>
               <div class="download-row">
-                <a class="btn btn-dark btn-sm" href="https://wwdd.lanzouw.com/b03h8slnsf" target="_blank" rel="noopener noreferrer nofollow" aria-label="Download ReboCopy.Go+ from Lanzou Cloud, access code e6cl">Download · Lanzou (e6cl)</a>
-                <a class="btn btn-outline btn-sm" href="https://pan.baidu.com/s/12AQ-qMnQVhNgh0DNbNR1SA?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Download ReboCopy.Go+ from Baidu Netdisk, code zgzg">Baidu Netdisk (zgzg)</a>
+                <a class="btn btn-dark btn-sm" href="https://wwdd.lanzouw.com/b03h8slnsf" target="_blank" rel="noopener noreferrer nofollow">Download · Lanzou (e6cl)<span class="sr-only"> — ReboCopy.Go+</span></a>
+                <a class="btn btn-outline btn-sm" href="https://pan.baidu.com/s/12AQ-qMnQVhNgh0DNbNR1SA?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">Baidu Netdisk (zgzg)<span class="sr-only"> — ReboCopy.Go+</span></a>
               </div>
               <p class="tool-more"><a href="robocopy-go/">View full details &rarr;</a></p>
             </div>
             <div class="tool-media">
               <div class="shots">
-                <img src="assets/img/robocopy-exec.png" alt="ReboCopy.Go+ main window showing source and destination folders, copy modes and execution log" width="641" height="623" loading="lazy">
-                <img src="assets/img/robocopy-transfer.png" alt="ReboCopy.Go+ Transfer and Security tab with junction, hidden-file, security-info and multi-thread options" width="641" height="623" loading="lazy">
+                <a class="shot-link" href="assets/img/robocopy-exec-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/robocopy-exec-en.webp"><img src="assets/img/robocopy-exec-en.png" alt="ReboCopy.Go+ main window showing source and destination folders, copy modes and execution log" width="640" height="622" loading="lazy"></picture></a>
+                <a class="shot-link" href="assets/img/robocopy-transfer-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/robocopy-transfer-en.webp"><img src="assets/img/robocopy-transfer-en.png" alt="ReboCopy.Go+ Transfer and Security tab with junction, hidden-file, security-info and multi-thread options" width="640" height="622" loading="lazy"></picture></a>
               </div>
             </div>
           </article>
@@ -210,25 +203,25 @@
           <article class="tool-card reverse">
             <div class="tool-copy">
               <span class="tool-index"><span class="num">02</span> Monitoring</span>
-              <h3><a href="service-inspector/">SparkOps Service Inspector</a></h3>
-              <p class="tool-cat">Service monitoring &amp; multi-channel alerting</p>
-              <p class="tool-desc">A lightweight tray utility that watches your servers, network printers and business systems — and tells you when something breaks, before your users do.</p>
+              <h3><a href="service-inspector/">Spark SmartOps Service Inspector</a></h3>
+              <p class="tool-cat">Watches servers, printers and websites, and alerts you</p>
+              <p class="tool-desc">Runs quietly in the tray and keeps checking the servers, printers and websites you depend on. When one stops answering, you get a message — usually before anyone else notices.</p>
               <ul class="feature-list">
-                <li>Scheduled TCP port and ping checks with adjustable intervals</li>
-                <li>Alerts via WeCom, DingTalk, email and sound</li>
-                <li>Work-hour and weekday schedules; anti-flapping to reduce false alarms</li>
-                <li>Configure through a guided UI or edit the INI file directly</li>
-                <li>Detailed logs, startup-on-boot and optional SNMP checks</li>
+                <li>Checks ports and ping on a schedule you set</li>
+                <li>Tells you by WeCom, DingTalk, email or sound</li>
+                <li>Can stay quiet outside work hours, and ignores one-off blips</li>
+                <li>Set it up in a guided window, or edit the INI file directly</li>
+                <li>Keeps detailed logs, starts with Windows, optional SNMP checks</li>
               </ul>
               <div class="download-row">
-                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Download SparkOps Service Inspector from Baidu Netdisk, code zgzg">Download · Baidu Netdisk (zgzg)</a>
+                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">Download · Baidu Netdisk (zgzg)<span class="sr-only"> — Service Inspector</span></a>
               </div>
               <p class="tool-more"><a href="service-inspector/">View full details &rarr;</a></p>
             </div>
             <div class="tool-media">
               <div class="shots">
-                <img src="assets/img/inspector-monitor.png" alt="Service Inspector monitoring tab listing watched hosts, ports and check intervals" width="794" height="671" loading="lazy">
-                <img src="assets/img/inspector-log.png" alt="Service Inspector patrol log showing four rounds of results with unreachable hosts and consecutive failure counts" width="794" height="671" loading="lazy">
+                <a class="shot-link" href="assets/img/inspector-monitor-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/inspector-monitor-en.webp"><img src="assets/img/inspector-monitor-en.png" alt="Service Inspector monitoring tab listing watched hosts, ports and check intervals" width="794" height="671" loading="lazy"></picture></a>
+                <a class="shot-link" href="assets/img/inspector-log-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/inspector-log-en.webp"><img src="assets/img/inspector-log-en.png" alt="Service Inspector patrol log showing four rounds of results with unreachable hosts and consecutive failure counts" width="794" height="671" loading="lazy"></picture></a>
               </div>
             </div>
           </article>
@@ -238,24 +231,24 @@
             <div class="tool-copy">
               <span class="tool-index"><span class="num">03</span> Deployment</span>
               <h3><a href="onekey-deploy/">OneKey Deploy &amp; Backup</a></h3>
-              <p class="tool-cat">System imaging, deployment and PE tooling</p>
-              <p class="tool-desc">Install or restore a Windows image, back up your current system, and create an emergency PE USB — all from one clean, portable window.</p>
+              <p class="tool-cat">Reinstall or clone Windows, with a backup first</p>
+              <p class="tool-desc">Install or restore a Windows image, back up the system you have right now, and build an emergency USB stick — all from one window, no command line anywhere.</p>
               <ul class="feature-list">
-                <li>Clean deployment from local disk, USB or network share</li>
-                <li>One-click system image backup and restore</li>
-                <li>Emergency PE USB and ISO image generation</li>
-                <li>User data and driver backup centre</li>
-                <li>Unattended mode for hands-free installation</li>
+                <li>Install from a local disk, USB stick or network share</li>
+                <li>Back up the whole system in one click, restore it the same way</li>
+                <li>Build a rescue USB or ISO for the day Windows will not start</li>
+                <li>Backs up your files and drivers before a reinstall</li>
+                <li>Unattended mode if you want it to run on its own</li>
               </ul>
               <div class="download-row">
-                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/14GdA6JoX44GQm91hwxRD8w?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow" aria-label="Download OneKey Deploy and Backup from Baidu Netdisk, code zgzg">Download · Baidu Netdisk (zgzg)</a>
+                <a class="btn btn-dark btn-sm" href="https://pan.baidu.com/s/14GdA6JoX44GQm91hwxRD8w?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">Download · Baidu Netdisk (zgzg)<span class="sr-only"> — OneKey Deploy &amp; Backup</span></a>
               </div>
               <p class="tool-more"><a href="onekey-deploy/">View full details &rarr;</a></p>
             </div>
             <div class="tool-media">
               <div class="shots">
-                <img src="assets/img/onekey-install.png" alt="OneKey Deploy and Backup main window showing partition selection and installation options" width="550" height="390" loading="lazy">
-                <img src="assets/img/onekey-backup-user.png" alt="OneKey user data and driver backup centre" width="820" height="740" loading="lazy">
+                <a class="shot-link" href="assets/img/onekey-install-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-install-en.webp"><img src="assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window showing partition selection and installation options" width="560" height="400" loading="lazy"></picture></a>
+                <a class="shot-link" href="assets/img/onekey-systembackup-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-systembackup-en.webp"><img src="assets/img/onekey-systembackup-en.png" alt="OneKey system backup tab showing the image file path, image type, compression level and the detected partition table" width="560" height="400" loading="lazy"></picture></a>
               </div>
             </div>
           </article>
@@ -269,12 +262,12 @@
       <div class="wrap community-inner">
         <div>
           <span class="section-kicker">Stay in the loop</span>
-          <h2 id="community-title">Follow SparkOps on WeChat</h2>
+          <h2 id="community-title">Follow Spark SmartOps on WeChat</h2>
           <p>Scan the QR code to follow the official account 星火智运维 for release notes, practical tips and direct feedback from the author.</p>
           <p class="tiny">WeChat Official Account &middot; 星火智运维</p>
         </div>
         <div class="qr-box">
-          <img src="assets/img/wechat-qr.jpg" alt="WeChat QR code for the SparkOps official account" width="168" height="168" loading="lazy">
+          <picture><source type="image/webp" srcset="assets/img/wechat-qr.webp"><img src="assets/img/wechat-qr.jpg" alt="WeChat QR code for the Spark SmartOps official account" width="168" height="168" loading="lazy"></picture>
           <span>Scan to follow</span>
         </div>
       </div>
@@ -284,7 +277,7 @@
     <section class="section section-tight" id="about">
       <div class="wrap">
         <div class="note">
-          <strong>About downloads.</strong> All three tools are free. Files are hosted on Lanzou Cloud and Baidu Netdisk; SparkOps does not bundle extra installers, change your homepage, or ask for registration. Please download only from the links on this page.
+          <strong>About downloads.</strong> All three tools are free. Files are hosted on Baidu Netdisk; ReboCopy.Go+ is also mirrored on Lanzou Cloud. Spark SmartOps does not bundle extra installers, change your homepage, or ask for registration. Please download only from the links on this page.
         </div>
       </div>
     </section>
@@ -294,17 +287,18 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="" width="30" height="30">
-        <strong>SparkOps</strong>
+        <picture><source type="image/webp" srcset="assets/img/logo.webp"><img src="assets/img/logo.png" alt="" width="30" height="30"></picture>
+        <strong>Spark SmartOps</strong>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#tools">Tools</a>
         <a href="#community">WeChat</a>
         <a href="zh/" lang="zh-CN" hreflang="zh-CN">中文版</a>
       </nav>
-      <div class="footer-copy">&copy; 2026 SparkOps / 星火智运维. Practical tools for people who keep systems running.</div>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps / 星火智运维. Free, practical tools for everyday Windows work.</div>
     </div>
   </footer>
+
 
   <script src="assets/js/main.js" defer></script>
 </body>
