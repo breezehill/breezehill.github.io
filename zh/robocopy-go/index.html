@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReboCopy.Go+ — Robocopy GUI 图形界面（免费） | 星火智运维</title>
-  <meta name="description" content="免费 Robocopy GUI（Robocopy 图形界面）：复制、镜像、移动与同步文件夹，执行前预览命令，运行中查看实时进度与安全日志。基于系统自带 robocopy.exe，永久免费。">
+  <meta name="description" content="免费 Robocopy GUI（Robocopy 图形界面）：复制、镜像、移动与同步文件夹，执行前预览命令，运行中看实时进度与日志，还能设定时计划无人值守执行。基于系统自带 robocopy.exe，永久免费。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
         "url": "https://breezehill.github.io/zh/robocopy-go/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "featureList": ["复制/镜像/移动/仅建目录四种模式", "命令预览", "可搜索执行日志", "磁盘空间预检", "多线程传输", "完成后自动关机"]
+        "featureList": ["复制/镜像/移动/仅建目录四种模式", "命令预览", "可搜索执行日志", "磁盘空间预检", "多线程传输", "完成后自动关机", "定时计划任务（一次性/每天/每周）", "失败重试与 Webhook 通知"]
       },
       {
         "@type": "BreadcrumbList",
@@ -56,6 +56,8 @@
           { "@type": "Question", "name": "复制到一半断了怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "再跑一次即可。Robocopy 只补有差异的部分，已经一致的文件会跳过。" } },
           { "@type": "Question", "name": "能同时开两个吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以，通过「文件 → 再运行一个」开启另一个独立任务。" } },
           { "@type": "Question", "name": "拷贝完能自动关机吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。工具菜单里提供作业完成后关机、待机或休眠选项，适合夜间挂机。" } },
+          { "@type": "Question", "name": "能设成每天自动备份吗？", "acceptedAnswer": { "@type": "Answer", "text": "能。工具菜单 →「计划任务…」点「新建」，选「每天」并填时间（如 02:30），再点「使用当前作业配置」把源、目的、模式存成快照。计划到点自己跑，失败可按设置重试，结果通过托盘气泡或 Webhook 告诉你。" } },
+          { "@type": "Question", "name": "无人值守跑镜像会不会误删？", "acceptedAnswer": { "@type": "Answer", "text": "不会悄悄发生。镜像和移动属于破坏性操作，默认禁止无人值守执行，必须在计划里勾选并二次确认。此外错过策略里超过 24 小时的不补跑，避免开机突然全盘镜像。" } },
           { "@type": "Question", "name": "支持多线程复制吗？", "acceptedAnswer": { "@type": "Answer", "text": "支持。默认 8 线程（/MT:8），在多数磁盘上比较均衡，可按硬件情况调整。" } }
         ]
       }
@@ -165,7 +167,21 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="faq-title">
+    <section class="detail-section alt" id="schedule" aria-labelledby="sched-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">无人值守</span><h2 id="sched-title">到点自己跑，跑完告诉你</h2><p>工具菜单 →「计划任务…」，一个窗口管住所有定时作业。</p></div>
+        <p class="detail-lead">一次性的整盘迁移、每天夜里的增量备份——不用每天手动点开始。计划到点复用的是同一条执行链：空间预检、实时进度、日志文件、退出码，和手动跑完全一样，只是没人坐在前面。所以它默认把「会删东西」的动作挡在外面。</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> 三种触发方式</h3><p>一次性（填到日、时、分）、每天、每周（1=周一…7=周日，可多选）。时间精确到 <code>HH:MM</code>，保存即刻重新排期。</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> 错过和失败都有交代</h3><p>错过时选「立即补跑 / 跳过 / 当天只补一次」；失败可自动重试 0–5 次、间隔 1–120 分钟，你手动按停的算中止、不重试。</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> 镜像和移动要单独放行</h3><p>破坏性模式默认禁止无人值守执行。想在计划里跑镜像，必须勾「允许破坏性操作（镜像/移动）」并再过一次确认。</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> 跑完有回音</h3><p>托盘气泡告诉你成功、失败、已跳过还是已阻止。每条计划可另填 Webhook（企业微信机器人，或你自己的接口），后台线程发送、超时 8 秒，日志里的地址自动打码。</p></div>
+        </div>
+        <p class="ec-note">有启用中的计划时，关窗口只是最小化到托盘；托盘右键可「立即运行」某一条，或「暂停全部计划」。启用计划时它会问一次要不要开机自启。计划存在 exe 旁边的 <code>schedules.ini</code>（一节一条，UTF-16），记事本就能改；命令行 <code>/sched:编号</code> 可以立刻静默跑一次。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问</h2></div>
         <div class="faq">
@@ -173,6 +189,8 @@
           <details><summary>复制到一半断了怎么办？</summary><p>再跑一次即可。Robocopy 只补有差异的部分，已经一致的文件会跳过，不会从头重来。</p></details>
           <details><summary>能同时开两个吗？</summary><p>可以。通过「文件 → 再运行一个」开启另一个独立任务。</p></details>
           <details><summary>拷贝完能自动关机吗？</summary><p>可以。工具菜单提供作业完成后关机、待机或休眠选项，适合晚上挂机、白天收。</p></details>
+          <details><summary>能设成每天自动备份吗？</summary><p>能。工具菜单 →「计划任务…」点「新建」，选「每天」并填时间（如 02:30），再点「使用当前作业配置」把当前的源、目的、模式存成快照即可。计划到点会自己跑，失败可按设置重试，结果通过托盘气泡或 Webhook 告诉你。</p></details>
+          <details><summary>无人值守跑镜像会不会误删？</summary><p>不会悄悄发生。镜像和移动属于破坏性操作，默认禁止无人值守执行，必须在计划里勾选并二次确认才会跑。此外「错过策略」里超过 24 小时的不补跑，避免你一开机就被全盘镜像。</p></details>
           <details><summary>支持多线程复制吗？</summary><p>支持。默认 8 线程（/MT:8），在多数磁盘上比较均衡，可按硬件情况在选项里调整。</p></details>
           <details><summary>功能参数被调乱了怎么办？</summary><p>点工具菜单里的「恢复初始化默认功能选项」，即可还原默认参数。</p></details>
           <details><summary>为什么镜像／移动会弹确认？</summary><p>因为这两种模式会删除目标里的文件。电脑有价、数据无价，多一次保护总是好的。若你接受风险，可在工具菜单里关闭提示。</p></details>
@@ -180,7 +198,7 @@
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">下载 ReboCopy.Go+ — 免费</h2>
@@ -195,7 +213,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">

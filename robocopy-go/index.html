@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReboCopy.Go+ — Robocopy GUI for Windows (Free) | Spark SmartOps</title>
-  <meta name="description" content="A free Robocopy GUI for Windows: copy, mirror, move and sync folders with command preview, live progress and readable logs. Built on robocopy.exe — no installation.">
+  <meta name="description" content="A free Robocopy GUI for Windows: copy, mirror, move and sync folders with command preview, readable logs and scheduled unattended jobs. Built on robocopy.exe.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
         "url": "https://breezehill.github.io/robocopy-go/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "featureList": ["Copy / Mirror / Move / Folder-only modes", "Command preview", "Searchable execution logs", "Disk space pre-check", "Multi-threaded transfer", "Auto shutdown after job"]
+        "featureList": ["Copy / Mirror / Move / Folder-only modes", "Command preview", "Searchable execution logs", "Disk space pre-check", "Multi-threaded transfer", "Auto shutdown after job", "Scheduled jobs (once / daily / weekly)", "Retry and webhook notifications"]
       },
       {
         "@type": "BreadcrumbList",
@@ -56,6 +56,8 @@
           { "@type": "Question", "name": "What if a copy is interrupted halfway?", "acceptedAnswer": { "@type": "Answer", "text": "Just run it again. Robocopy copies only the differences and skips files that already match." } },
           { "@type": "Question", "name": "Can I run two copies at the same time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use File > Run another instance." } },
           { "@type": "Question", "name": "Can the PC shut down after the copy finishes?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Tools menu offers shutdown, standby or sleep after the job completes." } },
+          { "@type": "Question", "name": "Can I schedule a nightly backup?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open Tools → Scheduled Tasks, click New, choose Daily and a time such as 02:30, then use current job settings to snapshot the source, destination and mode. The job then runs on its own, retries if configured, and reports through a tray balloon or webhook." } },
+          { "@type": "Question", "name": "Is it safe to run a mirror unattended?", "acceptedAnswer": { "@type": "Answer", "text": "Mirror and Move are destructive, so they are blocked from unattended runs unless you tick the permission box and confirm. Anything more than 24 hours late is also skipped, so a reboot never triggers a surprise full mirror." } },
           { "@type": "Question", "name": "Is multi-threaded copying supported?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. An 8-thread default (/MT:8) is balanced for most disks and can be changed in the options." } }
         ]
       }
@@ -165,7 +167,21 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="faq-title">
+    <section class="detail-section alt" id="schedule" aria-labelledby="sched-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Unattended</span><h2 id="sched-title">Runs on schedule, reports back</h2><p>Tools → "Scheduled Tasks…" keeps every timed job in one window.</p></div>
+        <p class="detail-lead">A one-off disk migration, a nightly incremental backup — you should not have to press Start every day. A scheduled run reuses the same pipeline as a manual one: space pre-check, live progress, log file, exit code. The only difference is that nobody is sitting in front of it, so destructive modes are held back by default.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> Three ways to trigger</h3><p>Once (pick the date and time), daily, or weekly (1=Mon … 7=Sun, multi-select). Time is exact to <code>HH:MM</code>, and saving re-arms the timer immediately.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> Missed and failed runs are handled</h3><p>For a missed run choose "Run immediately (catch up)", "Skip" or "Once per day". Failures retry 0–5 times, 1–120 minutes apart; a run you stop yourself counts as aborted and is not retried.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Mirror and Move need explicit permission</h3><p>Destructive modes are blocked from unattended runs by default. To run a mirror on a schedule, tick "Allow destructive actions (mirror/move)" and confirm once more.</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> You hear about the result</h3><p>A tray balloon reports success, failure, skipped or blocked. Each job can also post to a webhook (a WeCom robot, or your own endpoint) from a background thread with an 8-second timeout; URLs are redacted in the log.</p></div>
+        </div>
+        <p class="ec-note">While any job is enabled, closing the window only minimises it to the tray; right-click the tray icon to run one now or pause all schedules. Enabling a job asks once whether to start with Windows. Schedules live in <code>schedules.ini</code> next to the exe (one section per job, UTF-16), so Notepad can edit them; <code>/sched:&lt;id&gt;</code> on the command line runs one silently.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
         <div class="faq">
@@ -173,6 +189,8 @@
           <details><summary>What if a copy is interrupted halfway?</summary><p>Run it again. Robocopy copies only the differences and skips files that already match, so it resumes where it left off instead of starting over.</p></details>
           <details><summary>Can I run two copies at the same time?</summary><p>Yes. Use "File → Run another instance" to open a second independent job.</p></details>
           <details><summary>Can the PC shut down after the copy finishes?</summary><p>Yes. The Tools menu offers shutdown, standby or sleep after the job completes — handy for overnight runs.</p></details>
+          <details><summary>Can I schedule a nightly backup?</summary><p>Yes. Open Tools → "Scheduled Tasks…", click "New", choose "Daily" and a time such as 02:30, then click "Use current job settings" to snapshot the source, destination and mode. The job then runs on its own, retries if configured, and reports through a tray balloon or webhook.</p></details>
+          <details><summary>Is it safe to run a mirror unattended?</summary><p>It will not happen quietly. Mirror and Move are destructive, so they are blocked from unattended runs unless you tick the permission box and confirm. The missed-run policy adds a second guard: anything more than 24 hours late is skipped, so a reboot never triggers a surprise full mirror.</p></details>
           <details><summary>Is multi-threaded copying supported?</summary><p>Yes. An 8-thread default (/MT:8) is balanced for most disks; you can change the value in the options to suit your hardware.</p></details>
           <details><summary>What if I have scrambled the option checkboxes?</summary><p>Use "Restore default options" in the Tools menu to reset the function parameters.</p></details>
           <details><summary>Why does Mirror / Move ask for confirmation?</summary><p>Because those modes can delete data in the destination. Your data is irreplaceable — the extra prompt is deliberate. You can turn it off in the Tools menu if you accept the risk.</p></details>
@@ -180,7 +198,7 @@
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">Download ReboCopy.Go+ — free</h2>
@@ -195,7 +213,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">
