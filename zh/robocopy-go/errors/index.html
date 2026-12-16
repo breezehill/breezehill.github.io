@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robocopy 退出码对照表 — 0 到 16 与错误 112 是什么意思</title>
+  <meta name="description" content="Robocopy 退出码怎么读：0、1、2、4、8、16 各代表什么，错误 112（磁盘空间不足）时已复制的文件还在不在，以及怎么排查。附速查表。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/zh/robocopy-go/errors/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/errors/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/errors/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:title" content="Robocopy 退出码对照表 — 0 到 16 与错误 112">
+  <meta property="og:description" content="0、1、2、4、8、16 各代表什么，错误 112（磁盘空间不足）时已复制的文件还在不在。">
+  <meta property="og:url" content="https://breezehill.github.io/zh/robocopy-go/errors/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReboCopy.Go+ — 免费的 Robocopy GUI 图形界面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Robocopy 退出码对照表：0 到 16 与错误 112",
+        "description": "Robocopy 退出码按位标志怎么读，每个值的含义，以及错误 112（磁盘空间不足）对已复制文件的影响。",
+        "url": "https://breezehill.github.io/zh/robocopy-go/errors/",
+        "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "zh-CN",
+        "author": { "@type": "Organization", "name": "星火智运维 Spark SmartOps", "url": "https://breezehill.github.io/zh/" },
+        "publisher": { "@type": "Organization", "name": "星火智运维 Spark SmartOps", "url": "https://breezehill.github.io/zh/" },
+        "about": { "@type": "SoftwareApplication", "name": "ReboCopy.Go+", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/zh/robocopy-go/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://breezehill.github.io/zh/" },
+          { "@type": "ListItem", "position": 2, "name": "ReboCopy.Go+", "item": "https://breezehill.github.io/zh/robocopy-go/" },
+          { "@type": "ListItem", "position": 3, "name": "Robocopy 退出码", "item": "https://breezehill.github.io/zh/robocopy-go/errors/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "为什么镜像模式每次跑完都是退出码 2？", "acceptedAnswer": { "@type": "Answer", "text": "退出码 2 表示目标里有多余的文件。镜像模式下 Robocopy 会尝试清掉它们，但像 System Volume Information 这样的系统目录，即使加了 /MIR 和 /XD 也删不掉，所以每次都会留下 2。" } },
+          { "@type": "Question", "name": "退出码 16 是什么意思？", "acceptedAnswer": { "@type": "Answer", "text": "16 及以上表示严重错误、作业没有完成。但光看数字不知道原因，要打开执行日志，里面写了是哪个文件失败、失败原因是什么。" } },
+          { "@type": "Question", "name": "错误 112 之后，已经复制好的文件还在吗？", "acceptedAnswer": { "@type": "Answer", "text": "在。磁盘写满之前已经复制过去的文件会保留在目标里。但那个目标目录是残缺的，不是空的，也不是完整的。" } },
+          { "@type": "Question", "name": "被占用、被锁住的文件会自动重试吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。Robocopy 对占用中的文件会按设定的次数重试，每次之间等待固定秒数，这两个值都可以调整。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../../../">
+        <picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">Spark SmartOps</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="../../../#tools">工具</a><a href="../../../#community">公众号</a><a href="../../../#about">关于</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="语言">
+        <a href="../../../robocopy-go/errors/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="面包屑导航">
+    <div class="wrap">
+      <a href="../../../">首页</a><span class="sep">/</span>
+      <a href="../">ReboCopy.Go+</a><span class="sep">/</span>
+      <span class="current">Robocopy 退出码</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">速查 · Robocopy</span>
+          <h1 id="dtitle">Robocopy 退出码怎么读</h1>
+          <p class="dhero-sub">Robocopy 跑完会返回一个数字。它不是一个"错误码"，而是一组位标志——同一个数字可以同时说明好几件事。下面这张表说清每个值的含义，以及错误 112（磁盘空间不足）时已经复制好的文件到底还在不在。</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#codes">看对照表</a>
+            <a class="btn btn-ghost" href="#error112">错误 112</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>适用</dt><dd>Windows 自带的 robocopy.exe</dd></div>
+            <div><dt>算成功</dt><dd>0 到 7</dd></div>
+            <div><dt>算失败</dt><dd>8 及以上</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../../../assets/img/robocopy-exec.webp"><img src="../../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ Robocopy GUI 执行日志，逐行显示复制结果" width="641" height="623"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="codes" aria-labelledby="codes-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">速查</span><h2 id="codes-title">每个退出码是什么意思</h2><p>按位标志来读，别当成一个单一状态。</p></div>
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <caption class="sr-only">Robocopy 退出码取值与含义</caption>
+            <thead>
+              <tr><th scope="col">退出码</th><th scope="col">对应位</th><th scope="col">含义</th><th scope="col">结论</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td>—</td><td>源和目标已经一致，没有需要复制的</td><td><span class="ec-ok">成功</span></td></tr>
+              <tr><td><code>1</code></td><td>1</td><td>已经复制了文件</td><td><span class="ec-ok">成功</span></td></tr>
+              <tr><td><code>2</code></td><td>2</td><td>目标里有多余的文件</td><td><span class="ec-ok">成功</span></td></tr>
+              <tr><td><code>4</code></td><td>4</td><td>发现了不匹配的项目</td><td><span class="ec-ok">成功</span></td></tr>
+              <tr><td><code>8</code></td><td>8</td><td>部分文件复制失败</td><td><span class="ec-bad">失败</span></td></tr>
+              <tr><td><code>16</code> 及以上</td><td>—</td><td>严重错误，作业没有完成</td><td><span class="ec-bad">失败</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">因为是位标志，这些值会叠加。<code>3</code> 就是 1 + 2：既复制了文件，目标里又有额外内容。<code>11</code> 是 1 + 2 + 8：复制了文件、目标有多余项、同时还有文件复制失败。</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="error112" aria-labelledby="error112-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">最常见的一个</span><h2 id="error112-title">错误 112 —— 磁盘空间不足</h2></div>
+        <p class="detail-lead">目标盘写满时，Robocopy 会报 <code>错误 112 (0x00000070) 磁盘空间不足</code>。实际表现是作业以退出码 16 结束——光看这个 16 什么也看不出来，原因只在日志里。关于这个错，有三件事值得先弄清楚。</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> 已复制的文件会保留</h3><p>磁盘写满之前复制过去的文件，都留在目标里。你得到的是一个<strong>残缺的</strong>目标目录——不是空的，也不是完整的。</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> 残缺的镜像最危险</h3><p>它看起来像是一次完成的复制，实际上缺了一批文件。将来从这个目录恢复数据，可能在不知不觉中丢东西。腾出空间重跑一次，别直接信任它。</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> 重跑是安全的</h3><p>Robocopy 只补有差异的部分。腾出空间后再跑一次，它会从上次停下的地方接着做，不会从头再来。</p></div>
+        </div>
+        <p class="ec-note"><b>ReboCopy.Go+ 怎么处理。</b>工具会盯住日志里的 112 特征，直接给你一句人话——目的地空间不足——而不是留个"退出码 16"让你猜。它还会在开跑前检查可用空间，运行中目的地低于 256 MB 时提前警告一次。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="perm-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">另一个常见情况</span><h2 id="perm-title">看着像复制失败，其实是权限问题</h2></div>
+        <p class="detail-lead">文件失败但看不出原因时，问题往往出在访问权限，而不是复制本身——受保护的系统目录、别的用户的配置文件夹，或者被某个服务占用的文件。先试着用管理员身份运行，再下结论说磁盘有问题。</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">→</span> 先试这个</h3><p>以管理员身份重新启动工具，再跑同一个作业。权限导致的失败通常会消失；真正的磁盘或路径错误不会。</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> 还失败的话</h3><p>打开执行日志，看失败的具体路径。日志里会写明是哪个文件、什么原因，这比退出码具体得多。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问</h2></div>
+        <div class="faq">
+          <details><summary>为什么镜像模式每次跑完都是退出码 2？</summary><p>退出码 2 表示目标里有多余的文件。镜像模式下 Robocopy 会尝试清掉它们，但像 <em>System Volume Information</em> 这类系统目录，即使加了 /MIR 和 /XD 也删不掉，所以每次跑完都会留下 2。</p></details>
+          <details><summary>退出码 16 是什么意思？</summary><p>16 及以上表示严重错误，作业没有完成。但数字本身不说明原因，得打开执行日志——里面写了是哪个文件失败、原因是什么。</p></details>
+          <details><summary>错误 112 之后，已经复制好的文件还在吗？</summary><p>在。磁盘写满之前复制过去的文件都保留在目标里。不过那个目录是残缺的，腾出空间后重跑一次即可。</p></details>
+          <details><summary>被占用、被锁住的文件会自动重试吗？</summary><p>会。Robocopy 对占用中的文件按设定的次数重试，每次之间等待固定秒数。这两个值都能改，ReboCopy.Go+ 把它们放在「高级」页。</p></details>
+          <details><summary>退出码 1 是有问题吗？</summary><p>不是。1 表示已经复制了文件，这正是正常作业的结果。0 到 7 都算成功，只有 8 及以上才是失败。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>免费的 Robocopy GUI 图形界面</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../onekey-deploy/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>智运维一键装机与备份</h3><span>系统镜像与批量装机</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>星火智运维</strong></div>
+      <nav class="footer-links" aria-label="页脚导航"><a href="../../../#tools">工具</a><a href="../../../#community">公众号</a><a href="../../../robocopy-go/errors/" lang="en">English</a></nav>
+      <div class="footer-copy">&copy; 2026 星火智运维 · 保留所有权利</div>
+    </div>
+  </footer>
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

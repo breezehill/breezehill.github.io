@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robocopy Exit Codes Explained — 0–16 and Error 112</title>
+  <meta name="description" content="What every Robocopy exit code means — 0, 1, 2, 4, 8 and 16 — plus error 112 (disk full): what it means, whether copied files are kept, and how to fix it.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/robocopy-go/errors/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/errors/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/errors/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:title" content="Robocopy Exit Codes Explained — 0–16 and Error 112">
+  <meta property="og:description" content="Exit codes 0, 1, 2, 4, 8, 16 decoded, plus what error 112 (disk full) actually means for the files already copied.">
+  <meta property="og:url" content="https://breezehill.github.io/robocopy-go/errors/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReboCopy.Go+ — free Robocopy GUI for Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Robocopy exit codes explained — 0 to 16 and error 112",
+        "description": "How Robocopy exit codes are read as bit flags, what each value means, and what error 112 (disk full) does to the files already copied.",
+        "url": "https://breezehill.github.io/robocopy-go/errors/",
+        "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "about": { "@type": "SoftwareApplication", "name": "ReboCopy.Go+", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/robocopy-go/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://breezehill.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "ReboCopy.Go+", "item": "https://breezehill.github.io/robocopy-go/" },
+          { "@type": "ListItem", "position": 3, "name": "Robocopy exit codes", "item": "https://breezehill.github.io/robocopy-go/errors/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Why does Mirror mode always end with exit code 2?", "acceptedAnswer": { "@type": "Answer", "text": "Exit code 2 means extra files exist in the destination. In Mirror mode Robocopy tries to purge them, but some system folders such as System Volume Information cannot be removed even with /MIR and /XD, so the code stays 2." } },
+          { "@type": "Question", "name": "What does exit code 16 mean?", "acceptedAnswer": { "@type": "Answer", "text": "16 or above is a serious error: the job did not finish. The exit code alone does not say why, so read the execution log — the failing path and reason are listed there." } },
+          { "@type": "Question", "name": "Are the files already copied kept after error 112?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Files copied before the disk filled up stay on the destination. What is left is an incomplete destination folder, not an empty one." } },
+          { "@type": "Question", "name": "Does Robocopy retry files that are locked or in use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It retries a busy file a set number of times with a fixed wait between attempts; both values are configurable." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../../">
+        <picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">Spark SmartOps</span><span class="brand-sub">Free IT Tools</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../#about">About</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../zh/robocopy-go/errors/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="Breadcrumb">
+    <div class="wrap">
+      <a href="../../">Home</a><span class="sep">/</span>
+      <a href="../">ReboCopy.Go+</a><span class="sep">/</span>
+      <span class="current">Robocopy exit codes</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">Reference · Robocopy</span>
+          <h1 id="dtitle">Robocopy exit codes, explained</h1>
+          <p class="dhero-sub">Robocopy reports the result of a job as a number. That number is not an error code in the usual sense — it is a set of bit flags, so one exit code can describe several things at once. Here is what each value means, and what error 112 does to the files already copied.</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#codes">See the table</a>
+            <a class="btn btn-ghost" href="#error112">Error 112</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>Applies to</dt><dd>robocopy.exe on Windows</dd></div>
+            <div><dt>Success</dt><dd>0 to 7</dd></div>
+            <div><dt>Failure</dt><dd>8 and above</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../../assets/img/robocopy-exec-en.webp"><img src="../../assets/img/robocopy-exec-en.png" alt="ReboCopy.Go+ Robocopy GUI execution log showing copy results line by line" width="640" height="622"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="codes" aria-labelledby="codes-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Reference</span><h2 id="codes-title">What each exit code means</h2><p>Read as bit flags, not as a single status.</p></div>
+        <div class="ec-table-wrap">
+          <table class="ec-table">
+            <caption class="sr-only">Robocopy exit code values and their meanings</caption>
+            <thead>
+              <tr><th scope="col">Code</th><th scope="col">Bit</th><th scope="col">Meaning</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td>—</td><td>Source and destination already match — nothing to copy</td><td><span class="ec-ok">Success</span></td></tr>
+              <tr><td><code>1</code></td><td>1</td><td>Files were copied</td><td><span class="ec-ok">Success</span></td></tr>
+              <tr><td><code>2</code></td><td>2</td><td>Extra files exist in the destination</td><td><span class="ec-ok">Success</span></td></tr>
+              <tr><td><code>4</code></td><td>4</td><td>Mismatched items were found</td><td><span class="ec-ok">Success</span></td></tr>
+              <tr><td><code>8</code></td><td>8</td><td>Some files failed to copy</td><td><span class="ec-bad">Failure</span></td></tr>
+              <tr><td><code>16</code>+</td><td>—</td><td>Serious error — the job did not finish</td><td><span class="ec-bad">Failure</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">Because these are bit flags, the values combine. Exit code <code>3</code> is 1 + 2: files were copied <em>and</em> the destination holds extra items. Exit code <code>11</code> is 1 + 2 + 8: files were copied, extra items exist, and some files failed.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="error112" aria-labelledby="error112-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">The common one</span><h2 id="error112-title">Error 112 — the disk is full</h2></div>
+        <p class="detail-lead">Robocopy reports a full destination as <code>ERROR 112 (0x00000070) The disk is full</code>. In practice the job ends with exit code 16, which by itself tells you nothing — the reason is only in the log. Three things are worth knowing about this one.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> Copied files are kept</h3><p>The files that made it across before the disk filled up stay on the destination. What you are left with is an <strong>incomplete</strong> destination folder — not an empty one, and not a complete one.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> The folder is hard to reason about</h3><p>An incomplete mirror is the dangerous case: it looks like a finished copy but is missing part of the batch. Restoring from it later can quietly lose data. Free up space and run the job again rather than trusting it.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Running again is safe</h3><p>Robocopy only copies what differs, so a second run after freeing space picks up where the first one stopped. It does not start over from zero.</p></div>
+        </div>
+        <p class="ec-note"><b>How ReboCopy.Go+ handles it.</b> The tool watches the log for the 112 signature and shows a plain sentence — destination out of space — instead of leaving you with "exit code 16". It also checks free space before starting, and warns once the destination drops below 256 MB during a run.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="perm-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Also common</span><h2 id="perm-title">Failures that are really about permissions</h2></div>
+        <p class="detail-lead">When files fail for no obvious reason, the cause is often access rather than the copy itself — protected system folders, another user's profile, or a file held open by a service. Run the tool elevated and retry before assuming the disk is at fault.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">→</span> Try this first</h3><p>Restart the tool as administrator, then run the same job again. Access-denied failures usually disappear; genuine disk or path errors do not.</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> If it still fails</h3><p>Open the execution log and read the failing paths. The log names each file and the reason, which is more specific than the exit code ever is.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
+        <div class="faq">
+          <details><summary>Why does Mirror mode always end with exit code 2?</summary><p>Exit code 2 means extra files exist in the destination. In Mirror mode Robocopy tries to purge them, but some system folders — <em>System Volume Information</em> for one — cannot be removed even with /MIR and /XD, so the code stays 2 on every run.</p></details>
+          <details><summary>What does exit code 16 mean?</summary><p>16 or above is a serious error: the job did not finish. The number alone does not say why, so read the execution log — the failing path and the reason are listed there.</p></details>
+          <details><summary>Are the files already copied kept after error 112?</summary><p>Yes. Everything copied before the disk filled up stays on the destination. The folder is incomplete, though, so free up space and run the job again.</p></details>
+          <details><summary>Does Robocopy retry files that are locked or in use?</summary><p>Yes. It retries a busy file a set number of times with a fixed wait between attempts. Both values can be changed — ReboCopy.Go+ exposes them on the Advanced tab.</p></details>
+          <details><summary>Is exit code 1 a problem?</summary><p>No. 1 means files were copied, which is the normal result of a working job. Anything from 0 to 7 counts as success; only 8 and above is a failure.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>Free Robocopy GUI for Windows</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../onekey-deploy/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>System imaging &amp; deployment</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>Spark SmartOps</strong></div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../zh/robocopy-go/errors/" lang="zh-CN">中文版</a></nav>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps · All rights reserved</div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

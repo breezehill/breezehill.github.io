@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneKey Deploy &amp; Backup — User Guide (PE, Images, Errors)</title>
+  <meta name="description" content="Windows and PE behave differently, four image formats, eight checks that block a restore, boot repair, rescue ISO, and what error code 0X000009 means.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/onekey-deploy/guide/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/onekey-deploy/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/onekey-deploy/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:title" content="OneKey Deploy &amp; Backup — User Guide">
+  <meta property="og:description" content="Windows and PE behave differently, four image formats, eight pre-flight checks, boot repair and rescue ISO — plus what to do when it stops with an error code.">
+  <meta property="og:url" content="https://breezehill.github.io/onekey-deploy/guide/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OneKey Deploy &amp; Backup — install, restore and back up a Windows system">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "OneKey Deploy & Backup user guide — Windows vs PE, image formats, boot repair",
+        "description": "What the Start button does in Windows and in PE, which image format to choose, the checks that block a restore, boot repair options, installing PE into the boot menu, building a rescue ISO, and what error code 0X000009 means.",
+        "url": "https://breezehill.github.io/onekey-deploy/guide/",
+        "image": "https://breezehill.github.io/assets/img/onekey-install-en.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "about": { "@type": "SoftwareApplication", "name": "OneKey Deploy & Backup", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/onekey-deploy/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://breezehill.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "OneKey Deploy & Backup", "item": "https://breezehill.github.io/onekey-deploy/" },
+          { "@type": "ListItem", "position": 3, "name": "User guide", "item": "https://breezehill.github.io/onekey-deploy/guide/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do I have to run it inside PE?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. Under Windows the tool only writes the task to pptconfig.ini, adds a boot entry and reboots into PE, so it needs the bundled boot.wim to do that. Booted from PE, imagex, dism or ghost write to disk immediately. Without the PE files the tool can still browse images and prepare the restart, but it refuses to start a backup or restore." } },
+          { "@type": "Question", "name": "Why are there two odd files on the partition root after deploying?", "acceptedAnswer": { "@type": "Answer", "text": "XZFQBS on the target partition and JXFQBS on the image partition. They are hidden, system and read-only markers that record the partition identity, so the PE side still recognises the same volume after drive letters move around. Do not delete them." } },
+          { "@type": "Question", "name": "What does error code 0X000009 mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is the single message shown when a restore or install fails. The interface deliberately does not print drive letters, exit codes or log switches; the detail goes to a background log. Report the code through the WeChat account listed on the dialog and the case can be looked up." } },
+          { "@type": "Question", "name": "Can the machine fail to boot after a restore?", "acceptedAnswer": { "@type": "Answer", "text": "Boot records are repaired automatically after a restore: UEFI+GPT rebuilds the BCD, BIOS+MBR rewrites boot.ini. If it still will not start, run the boot repair from PE with Smart repair, which keeps existing entries, or Full reset, which clears them and rebuilds." } },
+          { "@type": "Question", "name": "Which Windows versions can it install?", "acceptedAnswer": { "@type": "Answer", "text": "The program itself runs on Windows 7 and later, 32- or 64-bit. What you can install depends entirely on the image: Windows 10 and 11 from a WIM/ESD, older systems from a GHO. The tool does not modify the image, so a clean image gives a clean system." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../../">
+        <picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">Spark SmartOps</span><span class="brand-sub">Free IT Tools</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../#about">About</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../zh/onekey-deploy/guide/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="Breadcrumb">
+    <div class="wrap">
+      <a href="../../">Home</a><span class="sep">/</span>
+      <a href="../">OneKey Deploy &amp; Backup</a><span class="sep">/</span>
+      <span class="current">User guide</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">Guide · OneKey</span>
+          <h1 id="dtitle">OneKey Deploy &amp; Backup — user guide</h1>
+          <p class="dhero-sub">The button says "Start", but what happens next depends on where you are. Booted from PE it writes to disk right away; launched from Windows it only leaves a task behind and restarts. This guide covers that difference, the four image formats, the checks that refuse to run, and what to do when it stops with an error code.</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#modes">Windows or PE?</a>
+            <a class="btn btn-ghost" href="#restore">Why it refuses</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>Platform</dt><dd>Windows 7+</dd></div>
+            <div><dt>Images</dt><dd>WIM/ESD/GHO/ISO</dd></div>
+            <div><dt>Rights</dt><dd>Administrator</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../../assets/img/onekey-install-en.webp"><img src="../../assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window with image path, partition list and Start button" width="559" height="399"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Start here</span><h2 id="modes-title">Windows or PE — the same button, two different jobs</h2><p>This is the one thing worth understanding before you click anything.</p></div>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Behaviour under Windows compared with behaviour inside PE</caption>
+            <thead><tr><th scope="col">Where you run it</th><th scope="col">What actually happens</th><th scope="col">Needs</th></tr></thead>
+            <tbody>
+              <tr><td><code>Windows</code> (normal desktop)</td><td>The job is written into <code>pptconfig.ini</code> on the system drive root, a boot entry is added, and the machine restarts into PE where the real work runs. Nothing is written to a partition yet — and a leftover <code>pptconfig.ini</code> from a previous run is detected and you are asked whether to delete it, skip it or undo the last job.</td><td><code>boot.wim</code></td></tr>
+              <tr><td><code>WinPE</code> (from USB or ISO)</td><td>imagex / dism / ghost run immediately, with a progress bar and a completion page. This is the path that touches disks.</td><td>An image on a visible disk</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note is-warn"><b>Without PE files, Windows can only prepare.</b> If <code>boot.wim</code> is missing the tool stops with <em>"PE files not found; backup/restore is not supported under Windows!"</em>. Browsing images and preparing the restart task still work. Use the full build, or boot into PE and run it there.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="image" aria-labelledby="image-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Images</span><h2 id="image-title">Image formats and compression</h2></div>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Supported image formats</caption>
+            <thead><tr><th scope="col">Format</th><th scope="col">What it is</th><th scope="col">Pick it when</th></tr></thead>
+            <tbody>
+              <tr><td><code>.WIM</code></td><td>Microsoft's file-level image. One file can hold several editions, so you pick an index after selecting it.</td><td>Modern Windows, and you want the smallest file.</td></tr>
+              <tr><td><code>.ESD</code></td><td>The encrypted-compressed WIM that Windows Update ships. Same handling, slower to read.</td><td>That is the only image you have.</td></tr>
+              <tr><td><code>.GHO</code></td><td>Symantec Ghost whole-partition clone. Fast to write and restore, but no file index — you restore the whole partition.</td><td>Re-imaging a whole machine, or an old system.</td></tr>
+              <tr><td><code>.ISO</code></td><td>Optical image. The tool mounts it and scans inside for <code>.gho</code>, <code>.wim</code> or <code>.esd</code>.</td><td>You already have install media.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">The type drop-down (<code>.WIM</code> / <code>.GHO</code> / <code>.ESD</code> / <code>.ISO</code> / <code>ALL</code>, default <code>ALL</code>) only filters the file browser by extension. Mounting an ISO uses the built-in virtual drive on Windows 8 and later and falls back to imdisk on older systems; inside a mounted ISO only files larger than <b>400 MB</b> are treated as system images, so small look-alike files are ignored.</p>
+        <h3 class="cfg-sub">Compression and backup mode</h3>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Compression levels and backup modes</caption>
+            <thead><tr><th scope="col">Option</th><th scope="col">Values</th><th scope="col">Default</th></tr></thead>
+            <tbody>
+              <tr><td>Compression</td><td><code>Maximum</code> / <code>Fast</code> / <code>None</code>. Choosing GHO adds <code>Solid</code> and <code>Extreme</code>.</td><td><code>Fast</code></td></tr>
+              <tr><td>Backup mode</td><td><code>New image</code> / <code>Append</code>. Append adds the new backup into the same image file instead of creating another one.</td><td><code>New image</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="restore" aria-labelledby="restore-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Before it writes</span><h2 id="restore-title">What stops a restore before it starts</h2><p>Every one of these is a plain dialog, not a crash. Each has an obvious fix.</p></div>
+        <div class="cfg-wrap">
+          <table class="cfg-table is-msg">
+            <caption class="sr-only">Pre-flight checks and how to clear them</caption>
+            <thead><tr><th scope="col">Message</th><th scope="col">Why</th><th scope="col">Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Select the target partition to install to!</td><td>No row selected in the partition list.</td><td>Click the row you want, then Start.</td></tr>
+              <tr><td><em>does not have enough free space. Choose again!</em></td><td>The target has under 4 GB free — an empirical floor for a restore.</td><td>Pick a larger partition.</td></tr>
+              <tr><td>The image and the target are on the same partition; cannot continue!</td><td>You would be overwriting the partition that holds the image.</td><td>Move the image to another disk or share.</td></tr>
+              <tr><td>Cannot install to a UEFI boot partition. Choose another partition!</td><td>The EFI system partition is FAT32, has no drive letter and cannot hold Windows.</td><td>Choose the Windows partition on that GPT disk.</td></tr>
+              <tr><td>PE files not found; backup/restore is not supported under Windows!</td><td>This build has no <code>boot.wim</code>.</td><td>Use the full build, or run inside PE.</td></tr>
+              <tr><td>Select a valid system image</td><td>The path is not <code>.gho</code> / <code>.wim</code> / <code>.esd</code> with a volume picked.</td><td>Browse again and choose the index from the volume list.</td></tr>
+              <tr><td>The program is running; do not run it twice!</td><td>A job is in progress.</td><td>Wait for it to finish.</td></tr>
+              <tr><td>User Data Backup is busy; wait for it to finish or click &quot;Cancel&quot; first.</td><td>The user-data backup window is copying files.</td><td>Let it finish first.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">Past those checks a confirmation appears naming the partition and saying that <b>everything on it will be deleted</b>. Nothing is written until you answer yes — that dialog is the last safety net, so read the drive letter before you click.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="backup" aria-labelledby="backup-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Backup</span><h2 id="backup-title">Backing up — and two marker files</h2></div>
+        <p class="detail-lead">Switch the radio to backup, point the image at a path on another partition, choose New image or Append, then Start backup. The source volume is the partition you select, so the image must live somewhere else — the same-partition rule applies in both directions.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> Whole-partition images</h3><p>WIM/ESD go through imagex or dism, GHO through Ghost. The partition is packed as a unit, so the restore side puts it back as a unit.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> File-level backups</h3><p>When you back up folders instead of a partition, the tool calls Windows' own Robocopy with resumable, multi-threaded copying — desktop, favourites, documents and drivers.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Marker files</h3><p><code>XZFQBS</code> on the target and <code>JXFQBS</code> on the image partition, hidden, system and read-only. They record the volume's physical identity so the PE side still finds the same partition after drive letters move. <b>Do not delete them.</b></p></div>
+          <div class="fcard"><h3><span class="ico">4</span> Scheduled user-data backup</h3><p>The data centre can run from a scheduled task, picking a fixed non-system disk and writing each run into its own timestamped folder with a <code>backup.log</code>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="boot" aria-labelledby="boot-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Rescue</span><h2 id="boot-title">Boot repair, PE on the menu, and a rescue ISO</h2></div>
+        <h3 class="cfg-sub">The boot drop-down</h3>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Boot handling options</caption>
+            <thead><tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead>
+            <tbody>
+              <tr><td><code>Smart repair</code></td><td>Repairs the boot records and keeps the existing entries — the choice when another system has to survive.</td><td></td></tr>
+              <tr><td><code>Full reset</code></td><td>Clears every boot entry and rebuilds from scratch. Right for a single-system machine.</td><td><span class="ec-ok">Default</span></td></tr>
+              <tr><td><code>Do nothing</code></td><td>Leaves boot records untouched. Only for someone who will fix it by hand.</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">Firmware is detected first: <b>UEFI+GPT</b> rebuilds the BCD store, <b>BIOS+MBR</b> rewrites <code>boot.ini</code> and the boot sector. The repair also runs automatically after a restore, so a normal deploy does not need it as a second step.</p>
+        <h3 class="cfg-sub">PE in the boot menu</h3>
+        <p class="detail-lead" style="margin-bottom:0">Installing the maintenance PE unpacks the built-in <code>boot.wim</code> into a hidden <code>\LBPE</code> folder on the system drive, saves the existing BCD first, then adds one boot entry pointing at it. Uninstalling restores that saved BCD and removes the folder — the machine goes back to exactly what it was.</p>
+        <h3 class="cfg-sub">Rescue ISO</h3>
+        <p class="detail-lead" style="margin-bottom:0">The ISO builder unpacks Microsoft's <code>oscdimg</code> plus the BIOS (<code>etfsboot.com</code>) and EFI boot files, then writes <code>Win10PE_Spark.iso</code> to the desktop. The result boots on both BIOS and UEFI machines, and can be handed to Rufus to make a USB stick.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="fail" aria-labelledby="fail-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Troubleshooting</span><h2 id="fail-title">When it stops with an error code</h2></div>
+        <p class="detail-lead">Failures are reported as a code and a place to report it — deliberately, not by accident.</p>
+        <div class="cfg-wrap">
+          <table class="cfg-table is-prose">
+            <caption class="sr-only">Error codes shown by the tool</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Where</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>0X000009</code></td><td>Restore / install</td><td>The job did not finish. Drive letters, exit codes and process detail stay out of the dialog on purpose — the on-site detail goes to a background log, so the code is all you need to quote.</td></tr>
+              <tr><td><code>0X00000001</code></td><td>Building the ISO</td><td>The ISO could not be written: usually the target file is still open, or the unpacked <code>oscdimg</code> and boot files are missing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note"><b>The usual causes, in order.</b> The target partition is locked or read-only; the BCD store is held by security software; the disk is full; the image is smaller than 400 MB or has no index; <code>boot.wim</code> is missing so Windows cannot hand over to PE. Boot repair failures say so in plain words — boot partition or system drive not writable, BCD locked, or out of space.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
+        <div class="faq">
+          <details><summary>Do I have to run it inside PE?</summary><p>Not always. Under Windows it writes the task and reboots into PE, which needs the bundled <code>boot.wim</code>. Booted from PE it writes to disk immediately. Without the PE files it can still browse images and prepare the restart, but it refuses to start.</p></details>
+          <details><summary>Why are there two odd files on the partition root afterwards?</summary><p><code>XZFQBS</code> on the target and <code>JXFQBS</code> on the image partition — hidden, system, read-only markers holding the partition identity. They let the PE side find the same volume after drive letters change. Do not delete them.</p></details>
+          <details><summary>What does 0X000009 mean?</summary><p>It is the single message for a failed restore or install. The dialog deliberately omits drive letters, exit codes and log switches; detail goes to a background log. Quote the code when you report it and the case can be traced.</p></details>
+          <details><summary>Can the machine fail to boot after a restore?</summary><p>Boot records are repaired automatically afterwards: UEFI+GPT rebuilds the BCD, BIOS+MBR rewrites <code>boot.ini</code>. If it still will not start, run boot repair from PE — Smart repair keeps existing entries, Full reset clears them.</p></details>
+          <details><summary>Which Windows versions can it install?</summary><p>The program runs on Windows 7 and later, 32- or 64-bit. What you can install depends on the image: 10 and 11 from WIM/ESD, older systems from GHO. The tool does not modify the image, so a clean image gives a clean system.</p></details>
+          <details><summary>Is a 32-bit Ghost still used on 64-bit Windows?</summary><p>If a 64-bit Ghost package is not available it falls back to the built-in 32-bit <code>Ghost.exe</code>, which works but is noticeably slower on large partitions. WIM/ESD through dism are not affected.</p></details>
+        </div>
+        <p class="ec-note">This guide covers operation only. For what the tool does and what each tab is for, see the <a href="../">product page</a>.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="dl-block">
+          <h2 id="dl-title">Download OneKey Deploy &amp; Backup — free</h2>
+          <p>Single-file build, administrator rights required. A clean image is all you need.</p>
+          <div class="download-row">
+            <a class="btn btn-dark" href="https://pan.baidu.com/s/14GdA6JoX44GQm91hwxRD8w?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">Baidu Netdisk · code zgzg</a>
+          </div>
+          <p class="dl-note">Free software. No registration, no bundled installers. Download only from the links on this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>Feature overview</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../service-inspector/guide/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>Service Inspector guide</h3><span>Monitoring setup &amp; alerts</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>Spark SmartOps</strong></div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../zh/onekey-deploy/guide/" lang="zh-CN">中文版</a></nav>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps · All rights reserved</div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

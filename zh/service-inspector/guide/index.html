@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动巡检程序使用说明 — INI 配置项与告警设置 | 星火智运维</title>
+  <meta name="description" content="自动巡检程序怎么配：监控对象写法、Serviceinspection.ini 全部配置项含义、企业微信/钉钉/邮件三条告警通道、SNMP 阈值与 HTTPS 证书到期检查，以及「为什么还没告警」的排查方法。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/zh/service-inspector/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/guide/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:title" content="自动巡检程序使用说明 — INI 配置项与告警设置">
+  <meta property="og:description" content="监控对象怎么写、每个配置项管什么、三条告警通道怎么开通、SNMP 与证书检查怎么用，以及没告警时该看哪里。">
+  <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/guide/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="星火智运维自动巡检 — 服务监控与告警">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "自动巡检程序使用说明 — 监控对象、INI 配置项与告警通道",
+        "description": "监控对象怎么写、Serviceinspection.ini 每个配置项管什么、企业微信/钉钉/邮件怎么开通、SNMP 阈值与 HTTPS 证书检查怎么用，以及「为什么还没告警」的排查方法。",
+        "url": "https://breezehill.github.io/zh/service-inspector/guide/",
+        "image": "https://breezehill.github.io/assets/img/inspector-monitor.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "zh-CN",
+        "author": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
+        "publisher": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
+        "about": { "@type": "SoftwareApplication", "name": "星火智运维自动巡检", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/zh/service-inspector/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://breezehill.github.io/zh/" },
+          { "@type": "ListItem", "position": 2, "name": "自动巡检", "item": "https://breezehill.github.io/zh/service-inspector/" },
+          { "@type": "ListItem", "position": 3, "name": "使用说明", "item": "https://breezehill.github.io/zh/service-inspector/guide/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "自动巡检程序需要管理员权限吗？", "acceptedAnswer": { "@type": "Answer", "text": "需要。运行状态写在注册表 HKLM\\SOFTWARE\\Kkbsoft 下，开机启动项也要写，所以必须以管理员身份运行。程序本身是单个绿色 exe，配置与日志都在它所在的目录里，不安装任何东西。" } },
+          { "@type": "Question", "name": "一个对象掉线为什么会让整轮变慢？", "acceptedAnswer": { "@type": "Answer", "text": "探测失败会重试四次：TCP 每次等 500 毫秒，Ping 每次等 250 毫秒，两次尝试之间间隔 1 秒。所以一个掉线的 TCP 对象要占掉约 5 秒，一批打印机同时不可达就能把一轮拖到几十秒。" } },
+          { "@type": "Question", "name": "网络抖动怎么才能不刷屏？", "acceptedAnswer": { "@type": "Answer", "text": "把连续异常确认次数调到 2 或 3，未恢复重申（repeat）保持 0，并把巡检限制在工作时段。同一批异常在内容不变时不会重复推送，恢复上线时只发一条恢复通知。" } },
+          { "@type": "Question", "name": "能检查网页内容对不对吗？", "acceptedAnswer": { "@type": "Answer", "text": "不能。判断依据只有 TCP 端口、Ping 回包、SNMP 阈值和 HTTPS 证书到期日。HTTP 页面内容探测没有实现，所以只要 443 端口能连上就算正常，哪怕页面本身已经报错。" } },
+          { "@type": "Question", "name": "日志在哪里，保留多久？", "acceptedAnswer": { "@type": "Answer", "text": "exe 同目录的 Log 文件夹里，每天一个 YYYYMMDD.txt，每行带日期时间。超过日志保留天数（1~3650 天）的文件会自动删除。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../../">
+        <picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">星火智运维</span><span class="brand-sub">Spark SmartOps</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="../../#tools">工具</a><a href="../../#community">公众号</a><a href="../../#about">关于</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="语言切换">
+        <a href="../../../service-inspector/guide/" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="面包屑导航">
+    <div class="wrap">
+      <a href="../../">首页</a><span class="sep">/</span>
+      <a href="../../service-inspector/">自动巡检</a><span class="sep">/</span>
+      <span class="current">使用说明</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">使用说明 · 自动巡检</span>
+          <h1 id="dtitle">自动巡检程序使用说明</h1>
+          <p class="dhero-sub">第一次运行之后要做的那些事：监控对象到底怎么探、<code>Serviceinspection.ini</code> 每一行管什么、企业微信 / 钉钉 / 邮件怎么开通，以及没收到告警时该看哪里。</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#steps">从这开始</a>
+            <a class="btn btn-ghost" href="#ini">配置项速查</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>平台</dt><dd>Windows</dd></div>
+            <div><dt>配置</dt><dd>窗口或 INI</dd></div>
+            <div><dt>告警</dt><dd>4 种通道</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../../../assets/img/inspector-monitor.webp"><img src="../../../assets/img/inspector-monitor.png" alt="自动巡检程序「监控对象」页：资源列表、巡检节奏设置与 HTTPS 证书检查" width="794" height="671"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">上手</span><h2 id="steps-title">三步让它跑起来</h2></div>
+        <ol class="steps">
+          <li><h3>exe 放到任意目录，以管理员身份运行</h3><p>首次运行会在 exe 旁边释放一份配置模板 <code>Serviceinspection.ini</code>，并弹出配置窗口。没有安装程序，也不往 Program Files 里写东西——INI 和 <code>Log</code> 目录都在 exe 所在文件夹。</p></li>
+          <li><h3>添加监控对象，选一种告警方式</h3><p>窗口有五个页签：监控对象、SNMP（可选）、告警方式、运行日志、运行状态。巡检节奏的几项设置就在「监控对象」页顶部。每个输入框都对应一个 INI 键，所以窗口和记事本改的是同一份配置。</p></li>
+          <li><h3>点「保存并启动巡检」</h3><p>巡检立刻在后台开跑，保存不需要重启程序。在窗口外改的 INI，下一轮巡检生效。</p></li>
+        </ol>
+        <p class="ec-note"><b>命令行有四个入口。</b>不带参数=托盘主进程；<code>/inspection</code>=只跑巡检循环；<code>/config</code>=只开配置窗口；<code>/selftest</code>=在独立短命进程里跑一次自检。托盘菜单的「一键自检」用的就是最后这个，所以自检再慢也不会把图标卡住。</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="targets" aria-labelledby="targets-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">监控对象</span><h2 id="targets-title">一行一个资源，写在 <code>[run]</code> 里</h2></div>
+        <pre class="cfg-code"><span class="cm">; 资源名称 = 域名或IP # 端口   （端口填 0 则该行改用 Ping）</span>
+<span class="ky">文件服务器</span> = 192.168.1.10#445
+<span class="ky">公司门户</span>   = erp.example.com#443
+<span class="ky">核心交换机</span> = 192.168.1.1#0</pre>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">监控对象的端口取值与探测方式</caption>
+            <thead><tr><th scope="col">端口</th><th scope="col">实际测什么</th><th scope="col">例子</th></tr></thead>
+            <tbody>
+              <tr><td><code>1</code>–<code>65535</code></td><td>对该端口做一次 TCP 连接。填服务真正监听的端口：文件共享 445、HTTPS 443、SQL Server 1433、远程桌面 3389。</td><td><code>445</code></td></tr>
+              <tr><td><code>0</code></td><td>只发 ICMP Ping，不涉及端口。适合交换机、路由器，以及你根本说不清端口的设备。</td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">资源名称不能重名——添加重复项会被直接拦下，改名会更新原条目而不是留下一个幽灵键。端口拒绝连接、连接超时、主机不可达都算失败，但日志措辞是「<em>不能据此断言宕机</em>」：端口没开或包被过滤，并不能说明这台机器本身出了问题。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="ini" aria-labelledby="ini-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">速查</span><h2 id="ini-title"><code>[config]</code> 里每个键管什么</h2><p>这些就是「监控对象」页顶部那一排设置背后的键。</p></div>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Serviceinspection.ini 的 config 节配置项</caption>
+            <thead><tr><th scope="col">键</th><th scope="col">作用</th><th scope="col">常用值</th></tr></thead>
+            <tbody>
+              <tr><td><code>time</code></td><td>两轮之间的间隔秒数（1~86400）。每轮把所有对象各探一次。</td><td><code>15</code></td></tr>
+              <tr><td><code>confirm</code></td><td>连续异常多少轮才发告警。填 1 表示首次异常立即告警，填 2~3 可以压掉网络抖动。允许 1~1000。</td><td><code>2</code></td></tr>
+              <tr><td><code>repeat</code></td><td>同一批异常一直没恢复时，每隔多少分钟重申一次（0~14400）。填 <code>0</code> 表示只发一次、之后不再打扰。</td><td><code>0</code></td></tr>
+              <tr><td><code>worktime</code></td><td>巡检生效的小时区间，两端都算在内。区间之外整轮跳过——不探测、不写日志、不告警。</td><td><code>5-23</code></td></tr>
+              <tr><td><code>weekday</code></td><td>哪几天巡检，用顿号或逗号分隔。中文名和英文名都认，所以同一份配置在两套语言环境之间搬来搬去不会丢勾选。</td><td><code>周一、周二、周三、周四、周五</code></td></tr>
+              <tr><td><code>outall</code></td><td><code>1</code> 记下全部结果（含正常）；<code>2</code> 只记异常。日志页有同名的筛选开关。</td><td><code>2</code></td></tr>
+              <tr><td><code>beep</code></td><td>本机声音：<code>0</code> 关，<code>1</code> 主板蜂鸣器（有些机器没有），<code>2</code> 用微软 TTS 引擎语音播报。</td><td><code>2</code></td></tr>
+              <tr><td><code>Logclean</code></td><td>日志保留天数（1~3650）。超期的每日文件自动删除。</td><td><code>30</code></td></tr>
+              <tr><td><code>StatDays</code></td><td>慢响应排行保留几天的耗时记录（1~3650，默认 30）。纯展示，不参与任何告警判定。</td><td><code>30</code></td></tr>
+              <tr><td><code>snmp</code></td><td><code>[snmp]</code> 节的总开关。<code>1</code> 才启用，其它值整个跳过 SNMP。</td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note"><b>两个值要一起想。</b><code>confirm</code> 和 <code>time</code> 是相乘的关系：<code>time=15</code>、<code>confirm=2</code> 时，一个持续存在的故障大约在发生 15 秒后（另加探测耗时）发出第一条告警。关键系统把 <code>confirm</code> 调小，丢包的无线链路反而应该调大。</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="round" aria-labelledby="round-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">原理</span><h2 id="round-title">一轮巡检到底做了什么</h2></div>
+        <ol class="steps">
+          <li><h3>先看日历</h3><p>如果今天不在 <code>weekday</code> 里，或者当前小时落在 <code>worktime</code> 之外，这一轮直接结束：不探测、不写日志、不告警。周末安静得像程序停了，原因就在这里。</p></li>
+          <li><h3>解析名字</h3><p>主机名走 DNS，最多等 2.5 秒。解析超时会被记成「本机解析失败」，明确不判为「目标宕机」——一台坏掉的 DNS 服务器不应该伪造出一片掉线。</p></li>
+          <li><h3>探测，失败就重试四次</h3><p>TCP 用非阻塞连接、最多等 500 毫秒；Ping 等 250 毫秒的 ICMP 回包。一次失败后会重试，最多四次，两次之间隔 1 秒。成功的探测会记下往返耗时，供慢响应排行使用。</p></li>
+          <li><h3>套用确认次数</h3><p>失败次数按对象跨轮累计，只有达到 <code>confirm</code> 才凑成一批告警。单次抖动会被记下，然后被忘掉。</p></li>
+          <li><h3>去重后发送</h3><p>告警正文列出异常对象、已连续几轮、首次发现时刻。同一批异常在内容不变时不会重复推送；对象恢复时补发一条「恢复上线」。</p></li>
+          <li><h3>把状态写到两个进程都能看到的地方</h3><p>进度、上轮/下轮时间、各渠道最近一次发送结果都写在注册表 <code>HKLM\SOFTWARE\Kkbsoft</code> 下，配置窗口因此能显示实时状态——它并不是那个跑循环的进程。</p></li>
+        </ol>
+        <p class="ec-note"><b>一次失败的代价。</b>四次尝试加三次 1 秒间隔，一个掉线的 TCP 对象要占掉约 5 秒，掉线的 Ping 对象约 4 秒。一轮里有十台打印机不可达，就接近一分钟在探测——<code>time</code> 要留出比这更宽裕的余量，或者把清单拆成两个实例。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="alerts" aria-labelledby="alerts-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">告警</span><h2 id="alerts-title">三条网络通道，各有一个开关</h2><p>可以只开一条，也可以三条全开。</p></div>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> 企业微信群机器人</h3><p>在企业微信里建群，点「消息推送」添加机器人，复制 webhook 地址。粘到 <code>webhookurl</code>，再把 <code>qywebot</code> 设为 <code>1</code>。地址里带着 key，所以这份 INI 要当密钥看。</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> 钉钉机器人（加签）</h3><p>钉钉群里添加「自定义」机器人，安全设置选「加签」。<code>access_token=</code> 后面那段填 <code>ddtoken</code>，<code>SEC…</code> 那段填 <code>ddsecret</code>，再把 <code>DDbot</code> 设为 <code>1</code>。签名按每次请求实时计算。</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> 普通 SMTP 邮件</h3><p><code>email</code> 是发信服务器，<code>user</code> / <code>password</code> 是发信账号，<code>port</code> 与 <code>ssl</code> 决定传输方式。收件人写 <code>admingroup</code>，多人用分号隔开。<code>spaceoftime</code> 是给自建邮件服务器限流用的发送间隔。</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> 本机声音</h3><p>和上面三条互相独立：蜂鸣器或语音播报，适合没人盯着的工位机。由 <code>[config]</code> 的 <code>beep</code> 控制。</p></div>
+        </div>
+        <p class="ec-note"><b>先测，再信。</b>「告警方式」页每条通道都有测试按钮，托盘菜单还有一键自检——它在独立进程里把监控对象和邮件链路都走一遍。邮件密码用 Windows DPAPI 加密存储，只有同一台机器上的同一个 Windows 账户能解开。</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="advanced" aria-labelledby="adv-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">可选</span><h2 id="adv-title">SNMP 阈值与 HTTPS 证书到期</h2><p>端口和 Ping 不够用的时候才需要这两节。</p></div>
+        <h3 class="cfg-sub">SNMP：读一个值，然后比阈值</h3>
+        <pre class="cfg-code"><span class="cm">; 名称 = get 主机 团体名 OID#类型#阈值</span>
+<span class="cm">; 阈值支持 &gt; &lt; &gt;= &lt;= = !=   ——  "&lt;10" 表示低于 10 判为异常</span>
+<span class="ky">2层打印机(墨粉)</span> = get 192.168.1.30 public .1.3.6.1.2.1.43.11.1.1.9.1.1#Integer32#&lt;10
+<span class="ky">3层打印机(Tray1)</span> = get 192.168.1.28 public .1.3.6.1.2.1.43.8.2.1.10.1.1#Integer32#&lt;50</pre>
+        <p class="detail-lead" style="margin-bottom:0">用 <code>[config]</code> 里的 <code>snmp=1</code> 打开。取值由程序自带的一个小工具完成——第一次用到时从自身资源里释放到 exe 旁边并设为隐藏，不需要另外下载。超过阈值也算异常，走的是和「端口不通」同一条告警链。SNMP 没有独立的耗时字段，所以这些条目不会进慢响应排行。</p>
+        <h3 class="cfg-sub">HTTPS 证书剩余天数</h3>
+        <pre class="cfg-code"><span class="cm">; 名称 = 域名 # 提前多少天提醒（缺省 5，范围 1~3650）</span>
+<span class="ky">公司门户</span> = erp.example.com#14
+<span class="ky">PDM</span>      = pdm.example.com</pre>
+        <p class="detail-lead">这些条目在配置窗口「监控对象」页末尾的「HTTPS 证书检查（可选）」分组里增删改，和 INI 的 <code>[cert]</code> 段是同一份数据。一天只做一次真正的 TLS 握手，结果缓存在当天剩下的轮次里回放，所以一个慢吞吞的 HTTPS 服务器不会把循环堵住。握手时故意忽略证书日期错误：过期证书也要能读出到期日，否则「已过期」和「连不上」会混成同一个失败，这项检查就没意义了。结果会带上剩余天数，并照常进入确认次数与去重链。</p>
+        <p class="detail-lead" style="margin-bottom:0">告警正文直接写明剩余天数，四种情况不会混在一起：</p>
+        <div class="cfg-wrap">
+          <table class="cfg-table is-prose is-2up">
+            <thead><tr><th>情况</th><th>告警原文</th></tr></thead>
+            <tbody>
+              <tr><td>剩余天数充足</td><td><code>公司门户：HTTPS 证书正常，剩余 42 天</code></td></tr>
+              <tr><td>进入提醒区间</td><td><code>公司门户：HTTPS 证书将在 7 天后到期，已触发提前 14 天提醒！！！</code></td></tr>
+              <tr><td>已经过期</td><td><code>公司门户：HTTPS 证书已过期！！！</code></td></tr>
+              <tr><td>取不到证书</td><td><code>公司门户：HTTPS 证书检查失败（无法取得证书）！！！</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">想立刻确认某一项，用托盘菜单的「一键自检」——它会跳过当天的缓存，当场重新握手一次。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">排查</span><h2 id="status-title">「怎么还没告警？」</h2></div>
+        <p class="detail-lead">「运行状态」页只读，专门回答这个问题——不用先去翻日志。</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">→</span> 当前阶段</h3><p>循环是在等待、解析名字、探测、查 SNMP 还是验证书。如果长时间停在某个对象上，那个对象正在被重试。</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> 上轮与下轮时间</h3><p>「下轮」还很远，说明间隔设太大；「上轮」是几小时前，说明被星期或时段挡在外面了，或者巡检进程根本没在跑。</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> 逐对象连续异常进度</h3><p>显示成 <code>[连续异常 N/M]</code>：已异常 N 轮，需要 M 轮。N 小于 M 就只是还没凑够次数。</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> 渠道开关与最近结果</h3><p>企业微信、钉钉、邮件是否开启，以及最近一次发送返回了什么。通道没开、或者上一次结果是报错——这比任何日志都更快解释「为什么一声不响」。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">还会被问到的几件事</h2></div>
+        <div class="faq">
+          <details><summary>需要管理员权限吗？</summary><p>需要。运行状态写在 <code>HKLM\SOFTWARE\Kkbsoft</code> 下，开机启动项也要写，所以进程必须提权。程序本身是单个绿色 exe，配置和日志都在它自己的目录里，不装任何东西。</p></details>
+          <details><summary>一个对象掉线为什么会让整轮变慢？</summary><p>探测失败会重试四次——TCP 每次 500 毫秒，Ping 每次 250 毫秒，两次之间隔 1 秒。所以一个掉线的 TCP 对象要占约 5 秒，一批打印机不可达能把一轮拖到几分钟。<code>time</code> 要留出比最坏情况更宽裕的余量。</p></details>
+          <details><summary>网络抖动怎么才能不刷屏？</summary><p>把 <code>confirm</code> 调到 2 或 3，<code>repeat</code> 保持 0，再把巡检限制在工作时段。同一批异常在内容不变时不会重复推送，对象恢复时只发一条恢复通知。</p></details>
+          <details><summary>能检查网页内容对不对吗？</summary><p>不能。判断依据只有 TCP 端口、Ping 回包、SNMP 阈值和证书到期日。HTTP 页面内容探测没有实现，所以 443 能连上就算正常，哪怕后面的页面已经报错。</p></details>
+          <details><summary>日志在哪，保留多久？</summary><p>exe 旁边的 <code>Log</code> 目录，每天一个 <code>YYYYMMDD.txt</code>，每行都带日期时间。超过 <code>Logclean</code> 天（1~3650）的文件自动删除。</p></details>
+          <details><summary>重启机器后还在跑吗？</summary><p>在托盘菜单的「关于」里开启「开机启动」就行。开机后托盘进程会把巡检循环重新拉起来；如果循环异常退出，还有看护进程负责重启它。</p></details>
+        </div>
+        <p class="ec-note">这份说明只讲怎么配。它到底能做什么、窗口里那几个页签各管什么，看<a href="../">产品页</a>。</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="dl-block">
+          <h2 id="dl-title">下载自动巡检程序 — 免费</h2>
+          <p>全功能免费，无需注册、无需授权码。</p>
+          <div class="download-row">
+            <a class="btn btn-dark" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">百度网盘 · 提取码 zgzg</a>
+          </div>
+          <p class="dl-note">免费软件，不捆绑任何安装包。请只从本站给出的链接下载。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>自动巡检</h3><span>功能概览与下载</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>Robocopy 图形界面，免费</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>星火智运维</strong></div>
+      <nav class="footer-links" aria-label="页脚导航"><a href="../../#tools">工具</a><a href="../../#community">公众号</a><a href="../../../service-inspector/guide/" lang="en">English</a></nav>
+      <div class="footer-copy">&copy; 2026 星火智运维 · 保留所有权利</div>
+    </div>
+  </footer>
+  <script src="../../../assets/js/main.js" defer></script>
+</body>
+</html>

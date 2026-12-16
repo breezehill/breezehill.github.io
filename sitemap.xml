@@ -50,7 +50,7 @@
 
   <url>
     <loc>https://breezehill.github.io/robocopy-go/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/"/>
@@ -76,7 +76,7 @@
 
   <url>
     <loc>https://breezehill.github.io/zh/robocopy-go/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/"/>
@@ -101,8 +101,36 @@
   </url>
 
   <url>
+    <loc>https://breezehill.github.io/robocopy-go/errors/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/errors/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/errors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/robocopy-exec-en.png</image:loc>
+      <image:title>ReboCopy.Go+ execution log showing copy results line by line</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/zh/robocopy-go/errors/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/robocopy-go/errors/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/robocopy-go/errors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/robocopy-exec.png</image:loc>
+      <image:title>ReboCopy.Go+ 执行日志：逐行显示复制结果</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://breezehill.github.io/service-inspector/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/"/>
@@ -124,7 +152,7 @@
 
   <url>
     <loc>https://breezehill.github.io/zh/service-inspector/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/"/>
@@ -145,8 +173,36 @@
   </url>
 
   <url>
+    <loc>https://breezehill.github.io/service-inspector/guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/inspector-monitor-en.png</image:loc>
+      <image:title>Service Inspector Endpoints tab with schedule settings and certificate checks</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/zh/service-inspector/guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/inspector-monitor.png</image:loc>
+      <image:title>自动巡检「监控对象」页：资源列表、巡检节奏与证书检查</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://breezehill.github.io/onekey-deploy/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/onekey-deploy/"/>
@@ -168,7 +224,7 @@
 
   <url>
     <loc>https://breezehill.github.io/zh/onekey-deploy/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/onekey-deploy/"/>
@@ -185,6 +241,34 @@
     <image:image>
       <image:loc>https://breezehill.github.io/assets/img/onekey-backup-driver.png</image:loc>
       <image:title>一键装机备份中心：驱动程序导出与还原</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/onekey-deploy/guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/onekey-deploy/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/onekey-deploy/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/guide/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/onekey-install-en.png</image:loc>
+      <image:title>OneKey Deploy and Backup main window with image path, partition list and Start button</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/zh/onekey-deploy/guide/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/onekey-deploy/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/onekey-deploy/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/guide/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/onekey-install.png</image:loc>
+      <image:title>一键装机与备份主窗口：镜像路径、分区列表与开始按钮</image:title>
     </image:image>
   </url>
 </urlset>

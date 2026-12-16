@@ -88,7 +88,17 @@
 .dl-block h2 { margin: 0 0 10px; font-size: 26px; color: var(--navy-900); }
 .dl-block p { margin: 0 0 24px; color: var(--muted); }
 .dl-block .download-row { justify-content: center; }
-.dl-note { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+/* 选择器要带 .dl-block 才能压过上面的 .dl-block p（同为 p 时它优先级更高） */
+.dl-block .dl-note { margin: 18px 0 0; font-size: 12.5px; color: var(--muted); }
+/* 下载块下方的「深入阅读」一行：主 CTA 之后的第二跳，不与主体介绍抢注意力 */
+.dl-block .dl-next { margin: 6px 0 0; font-size: 13px; color: var(--navy-600); }
+.dl-next a { color: inherit; text-decoration: underline; text-decoration-color: rgba(11, 35, 64, .3); text-underline-offset: 3px; }
+.dl-next a:hover { color: var(--navy-800); text-decoration-color: currentColor; }
+.dl-next code {
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace);
+  font-size: 12px; padding: 1px 5px; border-radius: 4px;
+  background: #eef3f9; color: var(--navy-800);
+}
 
 /* 相关工具 */
 .related { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -161,3 +171,110 @@
   .shot-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 
+
+/* ---------- 退出码速查表 ---------- */
+.ec-table-wrap {
+  margin: 22px 0 18px; overflow-x: auto;
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.ec-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+.ec-table thead th {
+  padding: 12px 16px; text-align: left; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--muted); background: #f7f9fc; border-bottom: 1px solid var(--line);
+}
+.ec-table tbody td {
+  padding: 13px 16px; border-bottom: 1px solid var(--line);
+  color: var(--ink); vertical-align: top; line-height: 1.55;
+}
+.ec-table tbody tr:last-child td { border-bottom: 0; }
+.ec-table tbody tr:hover { background: #fafcfe; }
+.ec-table td:first-child { white-space: nowrap; width: 88px; }
+.ec-table td:nth-child(2) { white-space: nowrap; width: 68px; color: var(--muted); }
+.ec-table td:last-child { white-space: nowrap; width: 92px; }
+.ec-table code {
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace);
+  font-size: 13px; padding: 2px 7px; border-radius: 5px;
+  background: #eef3f9; color: var(--navy-800);
+}
+.ec-ok, .ec-bad {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.5;
+}
+.ec-ok { background: #eef9f5; color: #157a5e; border: 1px solid #c6ece0; }
+.ec-bad { background: #fdf1ef; color: #b42318; border: 1px solid #f6d7d1; }
+.ec-note {
+  margin: 0 0 6px; padding: 14px 18px; font-size: 13.5px; line-height: 1.75;
+  color: var(--ink); background: #f7f9fc;
+  border-left: 3px solid var(--gold); border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+.ec-note code {
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace);
+  font-size: 12.5px; padding: 1px 6px; border-radius: 4px;
+  background: #eef3f9; color: var(--navy-800);
+}
+/* 正文里的行内链接：站点全局 a 无下划线无颜色，正文段落里要补回可点击感 */
+.detail-section p a, .ec-note a, .faq details p a {
+  color: var(--navy-600); text-decoration: underline;
+  text-decoration-color: rgba(11, 35, 64, .3); text-underline-offset: 3px;
+}
+.detail-section p a:hover, .ec-note a:hover, .faq details p a:hover {
+  color: var(--navy-800); text-decoration-color: currentColor;
+}
+@media (max-width: 560px) {
+  .ec-table { min-width: 0; }
+  .ec-table td:nth-child(2), .ec-table thead th:nth-child(2) { display: none; }
+  .ec-table thead th, .ec-table tbody td { padding: 11px 12px; }
+  .ec-table td:first-child { width: auto; }
+  .ec-note { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ---------- 配置项速查表 + INI 片段（巡检说明页） ---------- */
+.cfg-wrap {
+  margin: 22px 0 18px; overflow-x: auto;
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.cfg-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.cfg-table thead th {
+  padding: 12px 16px; text-align: left; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase;
+  color: var(--muted); background: #f7f9fc; border-bottom: 1px solid var(--line);
+}
+.cfg-table tbody td {
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  color: var(--ink); vertical-align: top; line-height: 1.6;
+}
+.cfg-table tbody tr:last-child td { border-bottom: 0; }
+.cfg-table tbody tr:hover { background: #fafcfe; }
+.cfg-table td:first-child { white-space: nowrap; width: 132px; }
+.cfg-table td:last-child { width: 236px; }
+/* 末列是长句子（错误码含义、原因说明）时放宽，避免窄栏堆成高行 */
+.cfg-table.is-prose td:last-child { width: 44%; min-width: 280px; }
+/* 首列是整句提示语（拦截弹窗原文）时允许换行 */
+.cfg-table.is-msg td:first-child { white-space: normal; width: 300px; }
+/* 只有两列、首列是短标签（情况 / 状态）时，别让上面的「末列 44%」把首列撑成半张表 */
+.cfg-table.is-2up td:first-child { width: 210px; }
+.cfg-table.is-2up td:last-child { width: auto; }
+.cfg-table code {
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace);
+  font-size: 13px; padding: 2px 7px; border-radius: 5px;
+  background: #eef3f9; color: var(--navy-800);
+}
+.cfg-table td:last-child code { background: transparent; padding: 0; color: var(--navy-600); overflow-wrap: break-word; }
+.cfg-code {
+  margin: 16px 0 18px; padding: 16px 18px; overflow-x: auto;
+  background: var(--navy-900); color: #d7e3f0;
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", Consolas, monospace);
+  font-size: 13px; line-height: 1.8; white-space: pre;
+}
+.cfg-code .cm { color: #7d97b3; }
+.cfg-code .ky { color: var(--gold); }
+.ec-note.is-warn { border-left-color: #b42318; background: #fdf6f5; }
+.cfg-sub { margin: 34px 0 0; font-size: 19px; color: var(--navy-900); text-align: center; }
+@media (max-width: 560px) {
+  .cfg-table thead th, .cfg-table tbody td { padding: 11px 12px; }
+  .cfg-code { padding: 13px 14px; font-size: 12px; }
+}

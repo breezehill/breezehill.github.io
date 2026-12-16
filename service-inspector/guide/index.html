@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Inspector Guide — INI Keys &amp; Alert Channels</title>
+  <meta name="description" content="How it probes a target, what every Serviceinspection.ini key does, how to wire WeCom, DingTalk or email alerts, and why no alert has fired yet.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/service-inspector/guide/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/service-inspector/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/service-inspector/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:title" content="Service Inspector Setup Guide — INI Reference &amp; Alert Channels">
+  <meta property="og:description" content="Target syntax, every [config] key, the three alert channels, SNMP thresholds and certificate expiry — plus how to read the status page when nothing has alerted yet.">
+  <meta property="og:url" content="https://breezehill.github.io/service-inspector/guide/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spark SmartOps Service Inspector — monitoring and alerts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Service Inspector setup guide — targets, INI reference and alert channels",
+        "description": "How the tool probes a target, what each Serviceinspection.ini key does, how to configure WeCom, DingTalk and email alerts, SNMP thresholds and certificate expiry checks.",
+        "url": "https://breezehill.github.io/service-inspector/guide/",
+        "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
+        "about": { "@type": "SoftwareApplication", "name": "Spark SmartOps Service Inspector", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/service-inspector/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://breezehill.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Service Inspector", "item": "https://breezehill.github.io/service-inspector/" },
+          { "@type": "ListItem", "position": 3, "name": "Setup guide", "item": "https://breezehill.github.io/service-inspector/guide/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Does Service Inspector need administrator rights?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It keeps its run-time state under HKLM\\SOFTWARE\\Kkbsoft and writes the start-on-boot shortcut, so it must run elevated. The executable itself is a single portable file — the configuration and logs stay in the folder next to it." } },
+          { "@type": "Question", "name": "Why does one down target delay the whole round?", "acceptedAnswer": { "@type": "Answer", "text": "A failed probe is retried four times: a TCP connect waits 500 ms per attempt and a ping 250 ms, with one second between attempts. One dead target therefore takes about five seconds, so a large batch of failures stretches the round." } },
+          { "@type": "Question", "name": "How do I stop a flapping link from spamming the group chat?", "acceptedAnswer": { "@type": "Answer", "text": "Raise the consecutive-failure confirm count, keep the repeat interval at 0 so an unresolved batch is not re-sent, and limit checks to work hours and weekdays. The same batch of failures is also de-duplicated, and a recovery message is sent once when the target comes back." } },
+          { "@type": "Question", "name": "Can it check whether a web page returns the right content?", "acceptedAnswer": { "@type": "Answer", "text": "No. It judges a target by TCP port, ping reply, SNMP threshold or HTTPS certificate expiry date. HTTP page-content probing is not implemented, so a web server that answers on 443 counts as up even if the page itself is broken." } },
+          { "@type": "Question", "name": "Where are the logs and how long are they kept?", "acceptedAnswer": { "@type": "Answer", "text": "One text file per day in the Log folder next to the executable, named YYYYMMDD.txt. Files older than the configured log retention (1 to 3650 days) are deleted automatically." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../../">
+        <picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">Spark SmartOps</span><span class="brand-sub">Free IT Tools</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../#about">About</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../../zh/service-inspector/guide/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="Breadcrumb">
+    <div class="wrap">
+      <a href="../../">Home</a><span class="sep">/</span>
+      <a href="../">Service Inspector</a><span class="sep">/</span>
+      <span class="current">Setup guide</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">Guide · Service Inspector</span>
+          <h1 id="dtitle">Service Inspector setup guide</h1>
+          <p class="dhero-sub">What happens after the first run: how a target is actually probed, what every line of <code>Serviceinspection.ini</code> does, how to wire up WeCom, DingTalk or email, and how to find out why nothing has alerted yet.</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#steps">Start here</a>
+            <a class="btn btn-ghost" href="#ini">INI reference</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>Platform</dt><dd>Windows</dd></div>
+            <div><dt>Config</dt><dd>Window or INI</dd></div>
+            <div><dt>Alerts</dt><dd>4 channels</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor-en.webp"><img src="../../assets/img/inspector-monitor-en.png" alt="Service Inspector Endpoints tab: resource list, schedule settings and HTTPS certificate checks" width="794" height="671"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Getting started</span><h2 id="steps-title">Three steps to a running inspection</h2></div>
+        <ol class="steps">
+          <li><h3>Drop the exe anywhere and run it as administrator</h3><p>On first launch it writes a template <code>Serviceinspection.ini</code> next to the executable and opens the configuration window. There is no installer and nothing is written to Program Files — the INI and the <code>Log</code> folder live beside the exe.</p></li>
+          <li><h3>Add targets and pick an alert channel</h3><p>The window has five tabs: Endpoints, SNMP (optional), Alerts, Log and Status. Schedule settings sit at the top of the Endpoints tab. Every field maps to one INI key, so the window and Notepad edit the same configuration.</p></li>
+          <li><h3>Click "Save and start inspection"</h3><p>Monitoring starts immediately in the background. Saving does not need a restart, and edits made outside the window are picked up on the next round.</p></li>
+        </ol>
+        <p class="ec-note"><b>Command-line modes.</b> No argument starts the tray process; <code>/inspection</code> runs the inspection loop on its own; <code>/config</code> opens just the configuration window; <code>/selftest</code> runs a one-shot check in a separate short-lived process. The tray menu's "one-click self-test" uses the last one, which is why it never freezes the icon.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="targets" aria-labelledby="targets-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Targets</span><h2 id="targets-title">How a target is written</h2><p>One line per resource, in the <code>[run]</code> section.</p></div>
+        <pre class="cfg-code"><span class="cm">; name = host # port   (port 0 switches this line to ping)</span>
+<span class="ky">FileServer</span>   = 192.168.1.10#445
+<span class="ky">ERP portal</span>   = erp.example.com#443
+<span class="ky">Core switch</span> = 192.168.1.1#0</pre>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Target syntax: port value and probe type</caption>
+            <thead><tr><th scope="col">Port</th><th scope="col">What is tested</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>1</code>–<code>65535</code></td><td>A TCP connection to that port. Use the port the service actually listens on — 445 for file sharing, 443 for HTTPS, 1433 for SQL Server, 3389 for remote desktop.</td><td><code>445</code></td></tr>
+              <tr><td><code>0</code></td><td>An ICMP ping, with no port involved. Good for switches, routers and any device you cannot name a port for.</td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">Names must be unique — adding a duplicate is refused, and renaming an entry updates it instead of leaving an orphan key behind. A refused connection, a timeout and "host unreachable" are all reported as a failure but worded as <em>cannot prove the host is down</em>, because a closed port or a filtered packet says nothing about the machine itself.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="ini" aria-labelledby="ini-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Reference</span><h2 id="ini-title">Every <code>[config]</code> key</h2><p>These are the settings behind the schedule row on the Endpoints tab.</p></div>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Serviceinspection.ini config section keys</caption>
+            <thead><tr><th scope="col">Key</th><th scope="col">What it does</th><th scope="col">Typical</th></tr></thead>
+            <tbody>
+              <tr><td><code>time</code></td><td>Seconds between rounds (1 to 86400). Each round probes every target once.</td><td><code>15</code></td></tr>
+              <tr><td><code>confirm</code></td><td>How many consecutive failed rounds before an alert is sent. 1 alerts on the first failure; 2–3 suppresses network blips. Valid range 1 to 1000.</td><td><code>2</code></td></tr>
+              <tr><td><code>repeat</code></td><td>Minutes between reminders while the same failures stay unresolved (0 to 14400). <code>0</code> means send once and stay quiet.</td><td><code>0</code></td></tr>
+              <tr><td><code>worktime</code></td><td>Hour range in which rounds run, both ends inclusive. Outside it the round is skipped entirely — nothing is probed and nothing is logged.</td><td><code>5-23</code></td></tr>
+              <tr><td><code>weekday</code></td><td>Days of the week to run on, separated by commas or the Chinese separator. Chinese and English day names are both understood, so one file can be moved between systems.</td><td><code>Mon,Tue,Wed,Thu,Fri</code></td></tr>
+              <tr><td><code>outall</code></td><td><code>1</code> logs every result, including the healthy ones; <code>2</code> logs failures only. The log tab has a filter for the same choice.</td><td><code>2</code></td></tr>
+              <tr><td><code>beep</code></td><td>Sound on failure: <code>0</code> off, <code>1</code> motherboard beeper (not every PC has one), <code>2</code> spoken announcement through the Microsoft TTS engine.</td><td><code>2</code></td></tr>
+              <tr><td><code>Logclean</code></td><td>Days of log to keep (1 to 3650). Older daily files are deleted automatically.</td><td><code>30</code></td></tr>
+              <tr><td><code>StatDays</code></td><td>Days of latency history kept for the slow-response ranking (1 to 3650, default 30). Display only — it never triggers an alert.</td><td><code>30</code></td></tr>
+              <tr><td><code>snmp</code></td><td>Master switch for the <code>[snmp]</code> section. <code>1</code> enables it, anything else skips SNMP entirely.</td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note"><b>Two values worth thinking about.</b> <code>confirm</code> and <code>time</code> multiply: with <code>time=15</code> and <code>confirm=2</code>, the first alert for a sustained failure arrives about 15 seconds after the failure begins, plus probe time. Lower <code>confirm</code> for critical systems, raise it on Wi-Fi links that drop packets.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="round" aria-labelledby="round-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Under the hood</span><h2 id="round-title">What one round actually does</h2></div>
+        <ol class="steps">
+          <li><h3>Gate on the calendar first</h3><p>If today's weekday or the current hour is outside the configured window, the round ends immediately. No probe, no log line, no alert — this is why a quiet weekend looks like a stopped program.</p></li>
+          <li><h3>Resolve the name</h3><p>Hostnames go through DNS with a 2.5-second ceiling. A DNS timeout is reported as a local failure, explicitly not as "the target is down", so a broken DNS server cannot fake an outage.</p></li>
+          <li><h3>Probe, four times if it fails</h3><p>A TCP connect is non-blocking with a 500 ms wait; a ping waits 250 ms for the ICMP reply. A failed attempt is retried up to four times with one second between attempts. Successful probes record their round-trip time for the latency ranking.</p></li>
+          <li><h3>Apply the confirm count</h3><p>Failures are counted per target across rounds. Only when the count reaches <code>confirm</code> does the batch become an alert — one blip is recorded and then forgotten.</p></li>
+          <li><h3>De-duplicate and send</h3><p>The alert body lists the failing targets with how many rounds they have been down and when they were first seen. The same batch is not re-sent while it stays identical; when a target recovers, one "back online" message follows.</p></li>
+          <li><h3>Write state where both processes can see it</h3><p>Progress, last and next round times and per-channel delivery results are written to the registry under <code>HKLM\SOFTWARE\Kkbsoft</code>, which is how the configuration window can show live status without being the process that runs the loop.</p></li>
+        </ol>
+        <p class="ec-note"><b>The cost of a failure.</b> Four attempts with one second between them means a dead TCP target occupies the round for roughly five seconds, a dead ping target for about four. Ten unreachable printers in one round is close to a minute of probing — keep <code>time</code> comfortably larger than that, or split the list across two instances.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="alerts" aria-labelledby="alerts-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Alerts</span><h2 id="alerts-title">The three network channels</h2><p>Each has its own switch, so you can enable one, two or all three.</p></div>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> WeCom group robot</h3><p>Create a group in WeCom, open <em>Message push</em>, add a robot and copy the webhook URL. Paste it into <code>webhookurl</code> and set <code>qywebot=1</code>. The URL contains the key, so treat the INI as a secret.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> DingTalk robot, signed</h3><p>Add a custom robot to a DingTalk group and choose <em>sign</em> as the security setting. The token after <code>access_token=</code> goes into <code>ddtoken</code>, the <code>SEC…</code> value into <code>ddsecret</code>, then set <code>DDbot=1</code>. The signature is computed per request.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Plain SMTP mail</h3><p><code>email</code> is the SMTP host, <code>user</code> and <code>password</code> the sending account, <code>port</code> and <code>ssl</code> the transport. Recipients go in <code>admingroup</code>, separated by semicolons. <code>spaceoftime</code> adds a delay between mails for self-hosted servers that throttle.</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> Sound on the machine</h3><p>Independent of the three above: a beeper or a spoken announcement, useful on a workstation that nobody watches. Set by <code>beep</code> in <code>[config]</code>.</p></div>
+        </div>
+        <p class="ec-note"><b>Test before you trust it.</b> Every channel has a test button in the Alerts tab, and the tray menu has a one-click self-test that checks the targets and the mail path in a separate process. The password is stored encrypted with Windows DPAPI, so it can only be read by the same Windows account on the same machine.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="advanced" aria-labelledby="adv-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Optional</span><h2 id="adv-title">SNMP thresholds and certificate expiry</h2><p>Two sections you only need when a port or a ping is not enough.</p></div>
+        <h3 class="cfg-sub">SNMP: read a value and compare it</h3>
+        <pre class="cfg-code"><span class="cm">; name = get host community OID#type#threshold</span>
+<span class="cm">; threshold accepts &gt; &lt; &gt;= &lt;= = !=   —  "&lt;10" means below 10 is a failure</span>
+<span class="ky">Printer 2F toner</span> = get 192.168.1.30 public .1.3.6.1.2.1.43.11.1.1.9.1.1#Integer32#&lt;10
+<span class="ky">Printer 3F tray1</span> = get 192.168.1.28 public .1.3.6.1.2.1.43.8.2.1.10.1.1#Integer32#&lt;50</pre>
+        <p class="detail-lead" style="margin-bottom:0">Turn it on with <code>snmp=1</code> in <code>[config]</code>. The query itself is done by a small helper that the program unpacks from its own resources next to the exe, hidden, the first time it is needed — nothing extra to download. A value over the threshold counts as a failure and travels the same alert chain as a dead port. There is no independent latency figure for SNMP, so those entries stay out of the slow-response ranking.</p>
+        <h3 class="cfg-sub">HTTPS certificate expiry</h3>
+        <pre class="cfg-code"><span class="cm">; name = domain # days of warning  (default 5, range 1–3650)</span>
+<span class="ky">ERP portal</span> = erp.example.com#14
+<span class="ky">PDM</span>        = pdm.example.com</pre>
+        <p class="detail-lead">These entries are added and edited in the "HTTPS certificate checks (optional)" group at the bottom of the Endpoints tab, which is the same data as the <code>[cert]</code> section in the INI file. A real TLS handshake is made once a day and the result is replayed for the rest of the rounds, so a slow HTTPS server cannot stall the loop. Certificate date errors are deliberately ignored during the handshake: an expired certificate still yields its expiry date, which is the whole point — otherwise "expired" and "unreachable" would collapse into the same failure. The result is reported with the remaining days and enters the normal confirm and de-duplication chain.</p>
+        <p class="detail-lead" style="margin-bottom:0">The alert text states the days left, and the four cases stay distinct:</p>
+        <div class="cfg-wrap">
+          <table class="cfg-table is-prose is-2up">
+            <thead><tr><th>State</th><th>Alert text</th></tr></thead>
+            <tbody>
+              <tr><td>Days left</td><td><code>ERP portal: HTTPS certificate OK, 42 days left</code></td></tr>
+              <tr><td>Warning period</td><td><code>ERP portal: HTTPS certificate expires in 7 days (warning threshold 14 days) !!!</code></td></tr>
+              <tr><td>Already expired</td><td><code>ERP portal: HTTPS certificate EXPIRED !!!</code></td></tr>
+              <tr><td>No certificate</td><td><code>ERP portal: HTTPS certificate check failed (certificate unavailable) !!!</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ec-note">To confirm one entry right away, use "One-click self-test" in the tray menu — it skips the daily cache and performs a fresh handshake.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Troubleshooting</span><h2 id="status-title">"Why hasn't it alerted yet?"</h2></div>
+        <p class="detail-lead">The Status tab is read-only and answers exactly this question, without digging through logs.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">→</span> Current phase</h3><p>Whether the loop is waiting, resolving names, probing, querying SNMP or checking a certificate. If it sits on one target for a long time, that target is the one being retried.</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> Last and next round</h3><p>If "next round" is far away, the interval is too long. If the last round is hours old, the weekday or hour window has excluded it, or the worker is not running.</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> Consecutive-failure progress</h3><p>Shown per target as <code>[consecutive N/M]</code> — N failures seen, M required. N below M means the confirm count simply has not been reached yet.</p></div>
+          <div class="fcard"><h3><span class="ico">→</span> Channel switches and last result</h3><p>Whether WeCom, DingTalk and mail are enabled, and what came back from the last send attempt. A channel that is off, or whose last result is an error, explains a silent run faster than any log.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
+        <div class="faq">
+          <details><summary>Does it need administrator rights?</summary><p>Yes. Run-time state lives under <code>HKLM\SOFTWARE\Kkbsoft</code> and the start-on-boot shortcut has to be written, so the process must be elevated. The program itself is one portable exe — configuration and logs stay in its own folder, nothing is installed.</p></details>
+          <details><summary>Why does one down target delay the whole round?</summary><p>A failed probe is retried four times — 500 ms per TCP attempt, 250 ms per ping, one second between attempts. One dead TCP target therefore costs about five seconds, and a batch of dead printers can push a round into the minutes. Keep <code>time</code> well above the worst case.</p></details>
+          <details><summary>How do I stop a flapping link from spamming the group chat?</summary><p>Raise <code>confirm</code> to 2 or 3, leave <code>repeat</code> at 0, and restrict checks to work hours. The same batch of failures is de-duplicated while it stays identical, and a recovery message is sent once when the target returns.</p></details>
+          <details><summary>Can it check that a web page returns the right content?</summary><p>No. A target is judged by TCP port, ping reply, SNMP threshold or certificate expiry date. HTTP page-content probing is not implemented, so a web server answering on 443 counts as up even if the page behind it is broken.</p></details>
+          <details><summary>Where are the logs, and how long are they kept?</summary><p>One file per day in the <code>Log</code> folder beside the exe, named <code>YYYYMMDD.txt</code>, each line stamped with date and time. Files older than <code>Logclean</code> days (1 to 3650) are deleted automatically.</p></details>
+          <details><summary>Does it survive a reboot?</summary><p>Yes, if you enable start-on-boot from the tray menu's About entry. The tray process then relaunches the inspection loop at sign-in; if the loop ever exits unexpectedly, a watchdog restarts it.</p></details>
+        </div>
+        <p class="ec-note">This guide covers configuration only. For what the tool does and what each tab is for, see the <a href="../">product page</a>.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="dl-block">
+          <h2 id="dl-title">Download Service Inspector — free</h2>
+          <p>All features are free, with no registration or license key.</p>
+          <div class="download-row">
+            <a class="btn btn-dark" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">Baidu Netdisk · code zgzg</a>
+          </div>
+          <p class="dl-note">Free software. No registration, no bundled installers. Download only from the links on this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
+        <div class="related">
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>Service Inspector</h3><span>Monitoring &amp; alerts overview</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>Free Robocopy GUI for Windows</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>Spark SmartOps</strong></div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="../../#tools">Tools</a><a href="../../#community">WeChat</a><a href="../../zh/service-inspector/guide/" lang="zh-CN">中文版</a></nav>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps · All rights reserved</div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
