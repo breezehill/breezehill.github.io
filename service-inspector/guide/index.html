@@ -18,13 +18,13 @@
   <meta property="og:title" content="Service Inspector Setup Guide — INI Reference &amp; Alert Channels">
   <meta property="og:description" content="Target syntax, every [config] key, the three alert channels, SNMP thresholds and certificate expiry — plus how to read the status page when nothing has alerted yet.">
   <meta property="og:url" content="https://breezehill.github.io/service-inspector/guide/">
-  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Spark SmartOps Service Inspector — monitoring and alerts">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
   <script type="application/ld+json">
@@ -146,6 +146,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note">Names must be unique — adding a duplicate is refused, and renaming an entry updates it instead of leaving an orphan key behind. A refused connection, a timeout and "host unreachable" are all reported as a failure but worded as <em>cannot prove the host is down</em>, because a closed port or a filtered packet says nothing about the machine itself.</p>
       </div>
     </section>
@@ -171,6 +172,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note"><b>Two values worth thinking about.</b> <code>confirm</code> and <code>time</code> multiply: with <code>time=15</code> and <code>confirm=2</code>, the first alert for a sustained failure arrives about 15 seconds after the failure begins, plus probe time. Lower <code>confirm</code> for critical systems, raise it on Wi-Fi links that drop packets.</p>
       </div>
     </section>
@@ -229,6 +231,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note">To confirm one entry right away, use "One-click self-test" in the tray menu — it skips the daily cache and performs a fresh handshake.</p>
       </div>
     </section>
@@ -278,8 +281,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">
-          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>Service Inspector</h3><span>Monitoring &amp; alerts overview</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>Free Robocopy GUI for Windows</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>Service Inspector</h3><span>Monitoring &amp; alerts overview</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>ReboCopy.Go+</h3><span>Free Robocopy GUI for Windows</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>

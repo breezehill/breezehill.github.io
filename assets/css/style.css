@@ -383,6 +383,11 @@ button { font: inherit; }
   .footer-inner { justify-content: center; text-align: center; }
 }
 
+/* 中文标题一行 11 个字：33px 在 390 宽屏上差 20px 放不下，会把标点甩到下一行 */
+@media (max-width: 400px) {
+  html[lang="zh-CN"] .hero h1 { font-size: 30px; }
+}
+
 /* 超窄屏（≤380）：两词字标再收一档，保证语言切换与菜单按钮同屏不溢出 */
 @media (max-width: 380px) {
   .wrap { width: min(100% - 24px, var(--maxw)); }

@@ -274,7 +274,13 @@
 .cfg-code .ky { color: var(--gold); }
 .ec-note.is-warn { border-left-color: #b42318; background: #fdf6f5; }
 .cfg-sub { margin: 34px 0 0; font-size: 19px; color: var(--navy-900); text-align: center; }
+.cfg-hint { display: none; }
 @media (max-width: 560px) {
   .cfg-table thead th, .cfg-table tbody td { padding: 11px 12px; }
   .cfg-code { padding: 13px 14px; font-size: 12px; }
+  /* 手机上表格要横滑：表格下面给一句明示，比边缘阴影管用 */
+  .cfg-hint {
+    display: block; margin: 10px 0 0; font-size: 12px; line-height: 1.5;
+    text-align: center; color: var(--muted);
+  }
 }

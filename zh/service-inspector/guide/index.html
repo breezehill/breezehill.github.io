@@ -18,13 +18,13 @@
   <meta property="og:title" content="自动巡检程序使用说明 — INI 配置项与告警设置">
   <meta property="og:description" content="监控对象怎么写、每个配置项管什么、三条告警通道怎么开通、SNMP 与证书检查怎么用，以及没告警时该看哪里。">
   <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/guide/">
-  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="星火智运维自动巡检 — 服务监控与告警">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.png">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/detail.css">
   <script type="application/ld+json">
@@ -146,6 +146,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note">资源名称不能重名——添加重复项会被直接拦下，改名会更新原条目而不是留下一个幽灵键。端口拒绝连接、连接超时、主机不可达都算失败，但日志措辞是「<em>不能据此断言宕机</em>」：端口没开或包被过滤，并不能说明这台机器本身出了问题。</p>
       </div>
     </section>
@@ -171,6 +172,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note"><b>两个值要一起想。</b><code>confirm</code> 和 <code>time</code> 是相乘的关系：<code>time=15</code>、<code>confirm=2</code> 时，一个持续存在的故障大约在发生 15 秒后（另加探测耗时）发出第一条告警。关键系统把 <code>confirm</code> 调小，丢包的无线链路反而应该调大。</p>
       </div>
     </section>
@@ -229,6 +231,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note">想立刻确认某一项，用托盘菜单的「一键自检」——它会跳过当天的缓存，当场重新握手一次。</p>
       </div>
     </section>
@@ -278,8 +281,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
-          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>自动巡检</h3><span>功能概览与下载</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>ReboCopy.Go+</h3><span>Robocopy 图形界面，免费</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>自动巡检</h3><span>功能概览与下载</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../robocopy-go/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>ReboCopy.Go+</h3><span>Robocopy 图形界面，免费</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>

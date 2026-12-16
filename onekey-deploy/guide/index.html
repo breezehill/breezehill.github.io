@@ -18,13 +18,13 @@
   <meta property="og:title" content="OneKey Deploy &amp; Backup — User Guide">
   <meta property="og:description" content="Windows and PE behave differently, four image formats, eight pre-flight checks, boot repair and rescue ISO — plus what to do when it stops with an error code.">
   <meta property="og:url" content="https://breezehill.github.io/onekey-deploy/guide/">
-  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="OneKey Deploy &amp; Backup — install, restore and back up a Windows system">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
   <script type="application/ld+json">
@@ -55,8 +55,8 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "Do I have to run it inside PE?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. Under Windows the tool only writes the task to pptconfig.ini, adds a boot entry and reboots into PE, so it needs the bundled boot.wim to do that. Booted from PE, imagex, dism or ghost write to disk immediately. Without the PE files the tool can still browse images and prepare the restart, but it refuses to start a backup or restore." } },
-          { "@type": "Question", "name": "Why are there two odd files on the partition root after deploying?", "acceptedAnswer": { "@type": "Answer", "text": "XZFQBS on the target partition and JXFQBS on the image partition. They are hidden, system and read-only markers that record the partition identity, so the PE side still recognises the same volume after drive letters move around. Do not delete them." } },
+          { "@type": "Question", "name": "Do I have to run it inside PE?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. Under Windows the tool only records the task, adds a boot entry and reboots into PE, so it needs the bundled PE files to do that. Booted from PE, imagex, dism or ghost write to disk immediately. Without the PE files the tool can still browse images and prepare the restart, but it refuses to start a backup or restore." } },
+          { "@type": "Question", "name": "Why are there two odd files on the partition root after deploying?", "acceptedAnswer": { "@type": "Answer", "text": "The target and image partitions each gain a hidden, system and read-only marker file that records the partition identity, so the PE side still recognises the same volume after drive letters move around. Do not delete them." } },
           { "@type": "Question", "name": "What does error code 0X000009 mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is the single message shown when a restore or install fails. The interface deliberately does not print drive letters, exit codes or log switches; the detail goes to a background log. Report the code through the WeChat account listed on the dialog and the case can be looked up." } },
           { "@type": "Question", "name": "Can the machine fail to boot after a restore?", "acceptedAnswer": { "@type": "Answer", "text": "Boot records are repaired automatically after a restore: UEFI+GPT rebuilds the BCD, BIOS+MBR rewrites boot.ini. If it still will not start, run the boot repair from PE with Smart repair, which keeps existing entries, or Full reset, which clears them and rebuilds." } },
           { "@type": "Question", "name": "Which Windows versions can it install?", "acceptedAnswer": { "@type": "Answer", "text": "The program itself runs on Windows 7 and later, 32- or 64-bit. What you can install depends entirely on the image: Windows 10 and 11 from a WIM/ESD, older systems from a GHO. The tool does not modify the image, so a clean image gives a clean system." } }
@@ -125,12 +125,13 @@
             <caption class="sr-only">Behaviour under Windows compared with behaviour inside PE</caption>
             <thead><tr><th scope="col">Where you run it</th><th scope="col">What actually happens</th><th scope="col">Needs</th></tr></thead>
             <tbody>
-              <tr><td><code>Windows</code> (normal desktop)</td><td>The job is written into <code>pptconfig.ini</code> on the system drive root, a boot entry is added, and the machine restarts into PE where the real work runs. Nothing is written to a partition yet — and a leftover <code>pptconfig.ini</code> from a previous run is detected and you are asked whether to delete it, skip it or undo the last job.</td><td><code>boot.wim</code></td></tr>
+              <tr><td><code>Windows</code> (normal desktop)</td><td>The job is recorded in a task file on the system drive root, a boot entry is added, and the machine restarts into PE where the real work runs. Nothing is written to a partition yet — and a leftover task file from a previous run is detected, and you are asked whether to delete it, skip it or undo the last job.</td><td>The bundled PE files</td></tr>
               <tr><td><code>WinPE</code> (from USB or ISO)</td><td>imagex / dism / ghost run immediately, with a progress bar and a completion page. This is the path that touches disks.</td><td>An image on a visible disk</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ec-note is-warn"><b>Without PE files, Windows can only prepare.</b> If <code>boot.wim</code> is missing the tool stops with <em>"PE files not found; backup/restore is not supported under Windows!"</em>. Browsing images and preparing the restart task still work. Use the full build, or boot into PE and run it there.</p>
+        <p class="cfg-hint">Scroll the table sideways →</p>
+        <p class="ec-note is-warn"><b>Without PE files, Windows can only prepare.</b> If the bundled PE files are missing the tool stops with <em>"PE files not found; backup/restore is not supported under Windows!"</em>. Browsing images and preparing the restart task still work. Use the full build, or boot into PE and run it there.</p>
       </div>
     </section>
 
@@ -149,6 +150,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note">The type drop-down (<code>.WIM</code> / <code>.GHO</code> / <code>.ESD</code> / <code>.ISO</code> / <code>ALL</code>, default <code>ALL</code>) only filters the file browser by extension. Mounting an ISO uses the built-in virtual drive on Windows 8 and later and falls back to imdisk on older systems; inside a mounted ISO only files larger than <b>400 MB</b> are treated as system images, so small look-alike files are ignored.</p>
         <h3 class="cfg-sub">Compression and backup mode</h3>
         <div class="cfg-wrap">
@@ -161,6 +163,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
       </div>
     </section>
 
@@ -176,13 +179,14 @@
               <tr><td><em>does not have enough free space. Choose again!</em></td><td>The target has under 4 GB free — an empirical floor for a restore.</td><td>Pick a larger partition.</td></tr>
               <tr><td>The image and the target are on the same partition; cannot continue!</td><td>You would be overwriting the partition that holds the image.</td><td>Move the image to another disk or share.</td></tr>
               <tr><td>Cannot install to a UEFI boot partition. Choose another partition!</td><td>The EFI system partition is FAT32, has no drive letter and cannot hold Windows.</td><td>Choose the Windows partition on that GPT disk.</td></tr>
-              <tr><td>PE files not found; backup/restore is not supported under Windows!</td><td>This build has no <code>boot.wim</code>.</td><td>Use the full build, or run inside PE.</td></tr>
+              <tr><td>PE files not found; backup/restore is not supported under Windows!</td><td>This build ships without the PE files.</td><td>Use the full build, or run inside PE.</td></tr>
               <tr><td>Select a valid system image</td><td>The path is not <code>.gho</code> / <code>.wim</code> / <code>.esd</code> with a volume picked.</td><td>Browse again and choose the index from the volume list.</td></tr>
               <tr><td>The program is running; do not run it twice!</td><td>A job is in progress.</td><td>Wait for it to finish.</td></tr>
               <tr><td>User Data Backup is busy; wait for it to finish or click &quot;Cancel&quot; first.</td><td>The user-data backup window is copying files.</td><td>Let it finish first.</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note">Past those checks a confirmation appears naming the partition and saying that <b>everything on it will be deleted</b>. Nothing is written until you answer yes — that dialog is the last safety net, so read the drive letter before you click.</p>
       </div>
     </section>
@@ -194,7 +198,7 @@
         <div class="fgrid">
           <div class="fcard"><h3><span class="ico">1</span> Whole-partition images</h3><p>WIM/ESD go through imagex or dism, GHO through Ghost. The partition is packed as a unit, so the restore side puts it back as a unit.</p></div>
           <div class="fcard"><h3><span class="ico">2</span> File-level backups</h3><p>When you back up folders instead of a partition, the tool calls Windows' own Robocopy with resumable, multi-threaded copying — desktop, favourites, documents and drivers.</p></div>
-          <div class="fcard"><h3><span class="ico">3</span> Marker files</h3><p><code>XZFQBS</code> on the target and <code>JXFQBS</code> on the image partition, hidden, system and read-only. They record the volume's physical identity so the PE side still finds the same partition after drive letters move. <b>Do not delete them.</b></p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Marker files</h3><p>After a backup, the target partition and the image partition each gain a small hidden file at the root, with system and read-only attributes. They record the volume's physical identity so the PE side still finds the same partition after drive letters move. <b>Do not delete or rename them.</b></p></div>
           <div class="fcard"><h3><span class="ico">4</span> Scheduled user-data backup</h3><p>The data centre can run from a scheduled task, picking a fixed non-system disk and writing each run into its own timestamped folder with a <code>backup.log</code>.</p></div>
         </div>
       </div>
@@ -215,11 +219,12 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
         <p class="ec-note">Firmware is detected first: <b>UEFI+GPT</b> rebuilds the BCD store, <b>BIOS+MBR</b> rewrites <code>boot.ini</code> and the boot sector. The repair also runs automatically after a restore, so a normal deploy does not need it as a second step.</p>
         <h3 class="cfg-sub">PE in the boot menu</h3>
-        <p class="detail-lead" style="margin-bottom:0">Installing the maintenance PE unpacks the built-in <code>boot.wim</code> into a hidden <code>\LBPE</code> folder on the system drive, saves the existing BCD first, then adds one boot entry pointing at it. Uninstalling restores that saved BCD and removes the folder — the machine goes back to exactly what it was.</p>
+        <p class="detail-lead" style="margin-bottom:0">Installing the maintenance PE unpacks the bundled maintenance system into a hidden folder on the system drive, saves the existing BCD first, then adds one boot entry pointing at it. Uninstalling restores that saved BCD and removes the folder — the machine goes back to exactly what it was.</p>
         <h3 class="cfg-sub">Rescue ISO</h3>
-        <p class="detail-lead" style="margin-bottom:0">The ISO builder unpacks Microsoft's <code>oscdimg</code> plus the BIOS (<code>etfsboot.com</code>) and EFI boot files, then writes <code>Win10PE_Spark.iso</code> to the desktop. The result boots on both BIOS and UEFI machines, and can be handed to Rufus to make a USB stick.</p>
+        <p class="detail-lead" style="margin-bottom:0">The ISO builder unpacks Microsoft's <code>oscdimg</code> plus the BIOS and EFI boot files, then writes the finished ISO to the desktop. The result boots on both BIOS and UEFI machines, and can be handed to Rufus to make a USB stick.</p>
       </div>
     </section>
 
@@ -237,7 +242,8 @@
             </tbody>
           </table>
         </div>
-        <p class="ec-note"><b>The usual causes, in order.</b> The target partition is locked or read-only; the BCD store is held by security software; the disk is full; the image is smaller than 400 MB or has no index; <code>boot.wim</code> is missing so Windows cannot hand over to PE. Boot repair failures say so in plain words — boot partition or system drive not writable, BCD locked, or out of space.</p>
+        <p class="cfg-hint">Scroll the table sideways →</p>
+        <p class="ec-note"><b>The usual causes, in order.</b> The target partition is locked or read-only; the BCD store is held by security software; the disk is full; the image is smaller than 400 MB or has no index; the bundled PE files are missing, so Windows cannot hand over to PE. Boot repair failures say so in plain words — boot partition or system drive not writable, BCD locked, or out of space.</p>
       </div>
     </section>
 
@@ -245,12 +251,12 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
         <div class="faq">
-          <details><summary>Do I have to run it inside PE?</summary><p>Not always. Under Windows it writes the task and reboots into PE, which needs the bundled <code>boot.wim</code>. Booted from PE it writes to disk immediately. Without the PE files it can still browse images and prepare the restart, but it refuses to start.</p></details>
-          <details><summary>Why are there two odd files on the partition root afterwards?</summary><p><code>XZFQBS</code> on the target and <code>JXFQBS</code> on the image partition — hidden, system, read-only markers holding the partition identity. They let the PE side find the same volume after drive letters change. Do not delete them.</p></details>
+          <details><summary>Do I have to run it inside PE?</summary><p>Not always. Under Windows it records the task and adds a boot entry, then reboots into PE, which needs the bundled PE files. Booted from PE it writes to disk immediately. Without the PE files it can still browse images and prepare the restart, but it refuses to start.</p></details>
+          <details><summary>Why are there two odd files on the partition root afterwards?</summary><p>They are markers the tool leaves behind: hidden, system and read-only, holding the partition identity so the PE side finds the same volume after drive letters change. Do not delete or rename them.</p></details>
           <details><summary>What does 0X000009 mean?</summary><p>It is the single message for a failed restore or install. The dialog deliberately omits drive letters, exit codes and log switches; detail goes to a background log. Quote the code when you report it and the case can be traced.</p></details>
           <details><summary>Can the machine fail to boot after a restore?</summary><p>Boot records are repaired automatically afterwards: UEFI+GPT rebuilds the BCD, BIOS+MBR rewrites <code>boot.ini</code>. If it still will not start, run boot repair from PE — Smart repair keeps existing entries, Full reset clears them.</p></details>
           <details><summary>Which Windows versions can it install?</summary><p>The program runs on Windows 7 and later, 32- or 64-bit. What you can install depends on the image: 10 and 11 from WIM/ESD, older systems from GHO. The tool does not modify the image, so a clean image gives a clean system.</p></details>
-          <details><summary>Is a 32-bit Ghost still used on 64-bit Windows?</summary><p>If a 64-bit Ghost package is not available it falls back to the built-in 32-bit <code>Ghost.exe</code>, which works but is noticeably slower on large partitions. WIM/ESD through dism are not affected.</p></details>
+          <details><summary>Is a 32-bit Ghost still used on 64-bit Windows?</summary><p>If a 64-bit Ghost package is not available it falls back to the built-in 32-bit Ghost, which works but is noticeably slower on large partitions. WIM/ESD through dism are not affected.</p></details>
         </div>
         <p class="ec-note">This guide covers operation only. For what the tool does and what each tab is for, see the <a href="../">product page</a>.</p>
       </div>
@@ -273,8 +279,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">
-          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>Feature overview</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../../service-inspector/guide/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt=""></picture><div><h3>Service Inspector guide</h3><span>Monitoring setup &amp; alerts</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>Feature overview</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../service-inspector/guide/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>Service Inspector guide</h3><span>Monitoring setup &amp; alerts</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>

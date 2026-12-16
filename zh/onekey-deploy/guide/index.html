@@ -18,13 +18,13 @@
   <meta property="og:title" content="智运维一键装机与备份使用说明">
   <meta property="og:description" content="Windows 与 PE 的区别、四种镜像格式、还原前的 8 项拦截、引导修复与应急 ISO，以及出现错误码时该怎么办。">
   <meta property="og:url" content="https://breezehill.github.io/zh/onekey-deploy/guide/">
-  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="星火智运维一键装机与备份 — 安装、还原与系统备份">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.png">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/detail.css">
   <script type="application/ld+json">
@@ -55,8 +55,8 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "一定要进 PE 才能用吗？", "acceptedAnswer": { "@type": "Answer", "text": "不一定。在 Windows 里它只把任务写进 pptconfig.ini、加一个启动项然后重启进 PE，所以这条路需要随包的 boot.wim。从 PE 启动时，imagex、dism 或 ghost 会立刻写盘。缺少 PE 文件时仍然可以浏览镜像、准备重启任务，但会拒绝开始备份或还原。" } },
-          { "@type": "Question", "name": "部署完之后分区根目录多了两个奇怪的文件？", "acceptedAnswer": { "@type": "Answer", "text": "目标分区上的 XZFQBS 和镜像分区上的 JXFQBS。它们是隐藏、系统、只读的标记文件，记录分区身份，好让 PE 侧在盘符变动后仍然认得同一个卷。不要删除它们。" } },
+          { "@type": "Question", "name": "一定要进 PE 才能用吗？", "acceptedAnswer": { "@type": "Answer", "text": "不一定。在 Windows 里它只把任务记进一个任务文件、加一条启动项，然后重启进 PE，所以这条路需要随包的 PE 文件。从 PE 启动时，imagex、dism 或 ghost 会立刻写盘。缺少 PE 文件时仍然可以浏览镜像、准备重启任务，但会拒绝开始备份或还原。" } },
+          { "@type": "Question", "name": "部署完之后分区根目录多了两个奇怪的文件？", "acceptedAnswer": { "@type": "Answer", "text": "目标分区和镜像分区根目录会各多出一个隐藏、系统、只读的标记文件，记录分区身份，好让 PE 侧在盘符变动后仍然认得同一个卷。不要删除它们。" } },
           { "@type": "Question", "name": "错误代码 0X000009 是什么意思？", "acceptedAnswer": { "@type": "Answer", "text": "还原或安装失败时唯一会弹出的提示。界面上故意不打印盘符、退出码和日志开关，细节写到后台日志里。按弹窗上的指引到微信公众号「星火智运维」反馈这个代码即可，凭代码可以查回具体记录。" } },
           { "@type": "Question", "name": "还原之后会不会开不了机？", "acceptedAnswer": { "@type": "Answer", "text": "还原之后会自动修复引导记录：UEFI+GPT 重建 BCD，BIOS+MBR 重写 boot.ini。如果还是起不来，进 PE 再执行一次引导修复：智能修复保留现有启动项，全新重置清空后重建。" } },
           { "@type": "Question", "name": "能装哪些版本的 Windows？", "acceptedAnswer": { "@type": "Answer", "text": "程序本身运行在 Windows 7 及以上的 32/64 位系统上。能装什么完全取决于镜像：WIM/ESD 装 Windows 10、11，老系统走 GHO。工具不改镜像内容，所以干净的镜像装出来就是干净的系统。" } }
@@ -125,12 +125,13 @@
             <caption class="sr-only">在 Windows 里运行与在 PE 里运行的区别</caption>
             <thead><tr><th scope="col">在哪里运行</th><th scope="col">实际发生什么</th><th scope="col">前提</th></tr></thead>
             <tbody>
-              <tr><td><code>Windows</code>（正常桌面）</td><td>任务被写进系统盘根目录的 <code>pptconfig.ini</code>，加一个启动项，然后重启进入 PE 才真正干活。此时分区一个字节都没动 —— 而如果上一次留下的 <code>pptconfig.ini</code> 还在，程序会检测到并问你要删除、跳过，还是撤销上一次的任务。</td><td><code>boot.wim</code></td></tr>
+              <tr><td><code>Windows</code>（正常桌面）</td><td>程序先把这次要做的事写进系统盘根目录的一个任务文件，加一条启动项，然后重启进入 PE 才真正干活。此时目标分区一个字节都没动 —— 如果上一次留下的任务文件还在，程序会检测到，并问你是删除它、跳过，还是撤销上一次的任务。</td><td>随包的 PE 文件</td></tr>
               <tr><td><code>WinPE</code>（U 盘或 ISO）</td><td>imagex / dism / ghost 立即执行，带进度条和完成页。真正碰磁盘的是这条路。</td><td>可见磁盘上有一个镜像</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="ec-note is-warn"><b>没有 PE 文件时，Windows 下只能「准备」，不能「还原」。</b>如果缺少 <code>boot.wim</code>，程序会停在「未发现PE文件，不支持Windows下备份还原！」。浏览镜像、准备重启任务仍然可用。请使用完整版本，或者直接进 PE 里运行。</p>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
+        <p class="ec-note is-warn"><b>没有 PE 文件时，Windows 下只能「准备」，不能「还原」。</b>如果缺少随包的 PE 文件，程序会停在「未发现PE文件，不支持Windows下备份还原！」。浏览镜像、准备重启任务仍然可用。请使用完整版本，或者直接进 PE 里运行。</p>
       </div>
     </section>
 
@@ -149,6 +150,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note">类型下拉框（<code>.WIM</code> / <code>.GHO</code> / <code>.ESD</code> / <code>.ISO</code> / <code>ALL</code>，默认 <code>ALL</code>）只是按扩展名过滤文件浏览器。挂载 ISO 在 Windows 8 及以上用系统自带的虚拟光驱，老系统回落到 imdisk；挂载后的 ISO 里只有大于 <b>400 MB</b> 的文件才被当作系统镜像，因此长得很像的小文件会被忽略。</p>
         <h3 class="cfg-sub">压缩方式与备份方式</h3>
         <div class="cfg-wrap">
@@ -161,6 +163,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
       </div>
     </section>
 
@@ -176,25 +179,26 @@
               <tr><td><em>盘空间不足，请重新选择！</em></td><td>目标分区剩余空间不到 4 GB —— 这是还原的经验下限。</td><td>换一个更大的分区。</td></tr>
               <tr><td>镜像和目标不能在同一分区，请选择其它镜像！</td><td>你会把存放镜像的那个分区本身覆盖掉。</td><td>把镜像挪到另一块磁盘或共享目录。</td></tr>
               <tr><td>不能安装在UEFI引导分区，请选择其它磁盘分区！</td><td>EFI 系统分区是 FAT32、没有盘符，装不下 Windows。</td><td>选那块 GPT 磁盘上的 Windows 分区。</td></tr>
-              <tr><td>未发现PE文件，不支持Windows下备份还原！</td><td>这个版本里没有 <code>boot.wim</code>。</td><td>使用完整版本，或进 PE 运行。</td></tr>
+              <tr><td>未发现PE文件，不支持Windows下备份还原！</td><td>这个版本没有附带 PE 文件。</td><td>使用完整版本，或进 PE 运行。</td></tr>
               <tr><td>请选择有效系统镜像</td><td>路径不是 <code>.gho</code> / <code>.wim</code> / <code>.esd</code>，或者没从卷列表里选索引。</td><td>重新浏览，并从卷列表里挑一个。</td></tr>
               <tr><td>程序正在运行，请勿重复执行！</td><td>已经有一个任务在跑。</td><td>等它跑完。</td></tr>
               <tr><td>备份用户数据中心正在执行任务，请等待完成或先点击“取消”。</td><td>用户数据备份窗口正在复制文件。</td><td>先让它结束（或点「取消」）。</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note">过了这些检查还会再弹一次确认，明确写出分区盘符，并告诉你<b>上面的一切都会被删除</b>。在你回答「是」之前，一个字节都不会写 —— 这个弹窗就是最后一道保险，所以点之前先看清盘符。</p>
       </div>
     </section>
 
     <section class="detail-section alt" id="backup" aria-labelledby="backup-title">
       <div class="wrap">
-        <div class="section-head"><span class="section-kicker">备份</span><h2 id="backup-title">备份 —— 以及它留下的两个文件</h2></div>
+        <div class="section-head"><span class="section-kicker">备份</span><h2 id="backup-title">备份 —— 以及它留下的两个标记文件</h2></div>
         <p class="detail-lead">把单选切到备份，镜像路径指到另一个分区，选新建映像或追加映像，然后开始备份。源卷就是你选中的分区，所以镜像必须放在别处 —— 同分区的限制是双向的。</p>
         <div class="fgrid">
           <div class="fcard"><h3><span class="ico">1</span> 整分区镜像</h3><p>WIM/ESD 走 imagex 或 dism，GHO 走 Ghost。分区被当作一个整体打包，还原时也作为一个整体放回去。</p></div>
           <div class="fcard"><h3><span class="ico">2</span> 文件级备份</h3><p>当你备份的是文件夹而不是分区时，程序调用 Windows 自带的 Robocopy，支持断点续传与多线程 —— 桌面、收藏夹、文档和驱动都走这条路。</p></div>
-          <div class="fcard"><h3><span class="ico">3</span> 标记文件</h3><p>目标分区上的 <code>XZFQBS</code>、镜像分区上的 <code>JXFQBS</code>，都是隐藏、系统、只读属性。它们记录卷的物理身份，让 PE 侧在盘符变动后仍能找到同一个分区。<b>不要删除。</b></p></div>
+          <div class="fcard"><h3><span class="ico">3</span> 标记文件</h3><p>备份完成后，目标分区和镜像分区的根目录会各多出一个隐藏、系统、只读属性的小文件。它们记录卷的物理身份，让 PE 侧在盘符变动后仍能找到同一个分区。<b>不要删除，也别改名。</b></p></div>
           <div class="fcard"><h3><span class="ico">4</span> 定时用户数据备份</h3><p>数据中心可以由计划任务驱动，指定一块固定的非系统磁盘，每次运行写入带时间戳的独立目录，并留一份 <code>backup.log</code>。</p></div>
         </div>
       </div>
@@ -215,11 +219,12 @@
             </tbody>
           </table>
         </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
         <p class="ec-note">先探测固件类型：<b>UEFI+GPT</b> 重建 BCD 存储，<b>BIOS+MBR</b> 重写 <code>boot.ini</code> 和引导扇区。还原之后引导修复也会自动执行一次，所以正常部署不需要再单独做第二步。</p>
         <h3 class="cfg-sub">把 PE 装进启动菜单</h3>
-        <p class="detail-lead" style="margin-bottom:0">安装维护 PE 会把内置的 <code>boot.wim</code> 释放到系统盘下一个隐藏的 <code>\LBPE</code> 目录，先备份现有 BCD，然后添加一条指向它的启动项。卸载时把备份的 BCD 还原回去并删掉该目录 —— 机器回到完全原来的样子。</p>
+        <p class="detail-lead" style="margin-bottom:0">安装维护 PE 会把内置的维护系统解压到系统盘下一个隐藏目录，先备份现有 BCD，然后添加一条指向它的启动项。卸载时把备份的 BCD 还原回去并清掉这个目录 —— 机器回到完全原来的样子。</p>
         <h3 class="cfg-sub">应急 ISO</h3>
-        <p class="detail-lead" style="margin-bottom:0">ISO 生成器会释放微软的 <code>oscdimg</code> 以及 BIOS（<code>etfsboot.com</code>）和 EFI 的引导文件，然后把 <code>Win10PE_Spark.iso</code> 写到桌面。产物在 BIOS 和 UEFI 机器上都能启动，也可以交给 Rufus 做成 U 盘。</p>
+        <p class="detail-lead" style="margin-bottom:0">ISO 生成器会释放微软的 <code>oscdimg</code> 以及 BIOS 与 EFI 两套引导文件，然后把生成好的 ISO 写到桌面。产物在 BIOS 和 UEFI 机器上都能启动，也可以交给 Rufus 做成 U 盘。</p>
       </div>
     </section>
 
@@ -237,7 +242,8 @@
             </tbody>
           </table>
         </div>
-        <p class="ec-note"><b>常见原因，按出现频率排。</b>目标分区被锁定或只读；BCD 存储被安全软件占用；磁盘空间不够；镜像小于 400 MB 或者没有索引；缺少 <code>boot.wim</code> 导致 Windows 无法交接给 PE。引导修复失败会用大白话说明 —— 引导分区或系统盘不可写、BCD 被锁定、或者空间不足。</p>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
+        <p class="ec-note"><b>常见原因，按出现频率排。</b>目标分区被锁定或只读；BCD 存储被安全软件占用；磁盘空间不够；镜像小于 400 MB 或者没有索引；缺少随包的 PE 文件，Windows 无法交接给 PE。引导修复失败会用大白话说明 —— 引导分区或系统盘不可写、BCD 被锁定、或者空间不足。</p>
       </div>
     </section>
 
@@ -245,12 +251,12 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问的</h2></div>
         <div class="faq">
-          <details><summary>一定要进 PE 才能用吗？</summary><p>不一定。在 Windows 里它只把任务写进 <code>pptconfig.ini</code> 并重启进 PE，这条路需要随包的 <code>boot.wim</code>。从 PE 启动则立刻写盘。缺少 PE 文件时仍然可以浏览镜像、准备重启，但不会开始执行。</p></details>
-          <details><summary>部署完分区根目录多了两个奇怪的文件？</summary><p>目标分区上的 <code>XZFQBS</code> 和镜像分区上的 <code>JXFQBS</code> —— 隐藏、系统、只读的标记文件，保存分区身份，让 PE 侧在盘符变化后找到同一个卷。不要删除。</p></details>
+          <details><summary>一定要进 PE 才能用吗？</summary><p>不一定。在 Windows 里它只把任务记进一个任务文件、加一条启动项，再重启进 PE，这条路需要随包的 PE 文件。从 PE 启动则立刻写盘。缺少 PE 文件时仍然可以浏览镜像、准备重启，但不会开始执行。</p></details>
+          <details><summary>部署完分区根目录多了两个奇怪的文件？</summary><p>它们是程序留下的标记文件，隐藏、系统、只读，保存分区身份，好让 PE 侧在盘符变化后仍找到同一个卷。不要删除，也别改名。</p></details>
           <details><summary>0X000009 是什么？</summary><p>还原或安装失败时唯一的提示。弹窗故意不写盘符、退出码和日志开关，细节落在后台日志里。反馈时把这个代码报上来就能追溯。</p></details>
           <details><summary>还原之后会不会开不了机？</summary><p>还原后会自动修复引导记录：UEFI+GPT 重建 BCD，BIOS+MBR 重写 <code>boot.ini</code>。如果仍然起不来，进 PE 执行引导修复 —— 智能修复保留现有启动项，全新重置清空后重建。</p></details>
           <details><summary>能装哪些版本的 Windows？</summary><p>程序运行在 Windows 7 及以上的 32/64 位系统。能装什么取决于镜像：10 和 11 走 WIM/ESD，老系统走 GHO。工具不改镜像内容，干净的镜像装出来就是干净的系统。</p></details>
-          <details><summary>64 位系统上还在用 32 位 Ghost 吗？</summary><p>没有 64 位 Ghost 包时会回落到内置的 32 位 <code>Ghost.exe</code>，能用，但在大分区上明显更慢。走 dism 的 WIM/ESD 不受影响。</p></details>
+          <details><summary>64 位系统上还在用 32 位 Ghost 吗？</summary><p>没有 64 位 Ghost 包时会回落到内置的 32 位 Ghost，能用，但在大分区上明显更慢。走 dism 的 WIM/ESD 不受影响。</p></details>
         </div>
         <p class="ec-note">这份说明只讲怎么用。它到底能做什么、窗口里那几个页签各管什么，看<a href="../">产品页</a>。</p>
       </div>
@@ -273,8 +279,8 @@
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
-          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>智运维一键装机与备份</h3><span>功能概览与下载</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../../service-inspector/guide/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt=""></picture><div><h3>自动巡检使用说明</h3><span>监控对象配置与告警</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>智运维一键装机与备份</h3><span>功能概览与下载</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../../service-inspector/guide/"><picture><source type="image/webp" srcset="../../../assets/img/logo.webp"><img src="../../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>自动巡检使用说明</h3><span>监控对象配置与告警</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>
