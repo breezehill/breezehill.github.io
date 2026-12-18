@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Service Inspector Setup Guide — INI Reference &amp; Alert Channels">
   <meta property="og:description" content="Target syntax, every [config] key, the three alert channels, SNMP thresholds and certificate expiry — plus how to read the status page when nothing has alerted yet.">
   <meta property="og:url" content="https://breezehill.github.io/service-inspector/guide/">
@@ -22,8 +24,10 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Spark SmartOps Service Inspector — monitoring and alerts">
+  <meta property="og:image:alt" content="Service Inspector — monitoring and alerts">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Service Inspector Setup Guide — INI Reference &amp; Alert Channels">
+  <meta name="twitter:description" content="Target syntax, every [config] key, the three alert channels, SNMP thresholds and certificate expiry — plus how to read the status page when nothing has alerted yet.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -38,11 +42,11 @@
         "url": "https://breezehill.github.io/service-inspector/guide/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
         "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
-        "about": { "@type": "SoftwareApplication", "name": "Spark SmartOps Service Inspector", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/service-inspector/" }
+        "about": { "@type": "SoftwareApplication", "name": "Service Inspector", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/service-inspector/" }
       },
       {
         "@type": "BreadcrumbList",
@@ -55,11 +59,12 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "Does Service Inspector need administrator rights?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It keeps its run-time state under HKLM\\SOFTWARE\\Kkbsoft and writes the start-on-boot shortcut, so it must run elevated. The executable itself is a single portable file — the configuration and logs stay in the folder next to it." } },
+          { "@type": "Question", "name": "Does it need administrator rights?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It keeps its run-time state under HKLM\\SOFTWARE\\Kkbsoft and writes the start-on-boot shortcut, so it must run elevated. The executable itself is a single portable file — the configuration and logs stay in the folder next to it." } },
           { "@type": "Question", "name": "Why does one down target delay the whole round?", "acceptedAnswer": { "@type": "Answer", "text": "A failed probe is retried four times: a TCP connect waits 500 ms per attempt and a ping 250 ms, with one second between attempts. One dead target therefore takes about five seconds, so a large batch of failures stretches the round." } },
           { "@type": "Question", "name": "How do I stop a flapping link from spamming the group chat?", "acceptedAnswer": { "@type": "Answer", "text": "Raise the consecutive-failure confirm count, keep the repeat interval at 0 so an unresolved batch is not re-sent, and limit checks to work hours and weekdays. The same batch of failures is also de-duplicated, and a recovery message is sent once when the target comes back." } },
-          { "@type": "Question", "name": "Can it check whether a web page returns the right content?", "acceptedAnswer": { "@type": "Answer", "text": "No. It judges a target by TCP port, ping reply, SNMP threshold or HTTPS certificate expiry date. HTTP page-content probing is not implemented, so a web server that answers on 443 counts as up even if the page itself is broken." } },
-          { "@type": "Question", "name": "Where are the logs and how long are they kept?", "acceptedAnswer": { "@type": "Answer", "text": "One text file per day in the Log folder next to the executable, named YYYYMMDD.txt. Files older than the configured log retention (1 to 3650 days) are deleted automatically." } }
+          { "@type": "Question", "name": "Can it check that a web page returns the right content?", "acceptedAnswer": { "@type": "Answer", "text": "No. It judges a target by TCP port, ping reply, SNMP threshold or HTTPS certificate expiry date. HTTP page-content probing is not implemented, so a web server that answers on 443 counts as up even if the page itself is broken." } },
+          { "@type": "Question", "name": "Where are the logs, and how long are they kept?", "acceptedAnswer": { "@type": "Answer", "text": "One text file per day in the Log folder next to the executable, named YYYYMMDD.txt. Files older than the configured log retention (1 to 3650 days) are deleted automatically." } },
+          { "@type": "Question", "name": "Does it survive a reboot?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you enable start-on-boot from the tray menu's About entry. The tray process then relaunches the inspection loop at sign-in; if the loop ever exits unexpectedly, a watchdog restarts it." } }
         ]
       }
     ]

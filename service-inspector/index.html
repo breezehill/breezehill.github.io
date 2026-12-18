@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spark SmartOps Service Inspector — Monitoring &amp; Alerts</title>
+  <title>Service Inspector — Monitoring &amp; Alerts | Spark SmartOps</title>
   <meta name="description" content="A tray utility that checks servers and printers by TCP port or ping, warns before an HTTPS certificate expires, and alerts via WeCom, DingTalk, email or sound. Free.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
@@ -15,15 +15,19 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spark SmartOps">
-  <meta property="og:title" content="Spark SmartOps Service Inspector — Monitoring &amp; Alerts">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Service Inspector — Monitoring &amp; Alerts">
   <meta property="og:description" content="Watch servers, printers and business systems. Get alerts via WeCom, DingTalk, email or sound before users complain.">
   <meta property="og:url" content="https://breezehill.github.io/service-inspector/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Spark SmartOps Service Inspector — monitoring and alerts">
+  <meta property="og:image:alt" content="Service Inspector — monitoring and alerts">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Service Inspector — Monitoring &amp; Alerts">
+  <meta name="twitter:description" content="Watch servers, printers and business systems. Get alerts via WeCom, DingTalk, email or sound before users complain.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/detail.css">
@@ -33,10 +37,13 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Spark SmartOps Service Inspector",
-        "alternateName": "星火智运维自动巡检",
+        "name": "Service Inspector",
+        "alternateName": "智运维自动巡检",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "26.11.30.1",
+        "dateModified": "2026-12-18",
+        "inLanguage": "en",
         "description": "Lightweight tray utility for scheduled TCP port and ping monitoring, HTTPS certificate expiry warnings, and WeCom, DingTalk, email and sound alerts.",
         "url": "https://breezehill.github.io/service-inspector/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
@@ -57,7 +64,8 @@
           { "@type": "Question", "name": "How are alerts delivered?", "acceptedAnswer": { "@type": "Answer", "text": "WeCom (企业微信), DingTalk, email and sound alerts. An alert can be sent when a resource goes down and when it recovers." } },
           { "@type": "Question", "name": "Will it warn me before a certificate expires?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add a domain and a warning period (5 days by default) to the certificate list; when the days left reach that line it alerts like any other failure, with the same debounce, de-duplication and recovery notice. An expired certificate still yields its expiry date, so it is not mistaken for an unreachable host." } },
           { "@type": "Question", "name": "Does it need to be installed?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a portable single executable that runs from any folder and lives in the system tray. Configuration changes take effect immediately." } },
-          { "@type": "Question", "name": "How are false alarms reduced?", "acceptedAnswer": { "@type": "Answer", "text": "An anti-flapping threshold requires several consecutive failed checks before alerting, and you can restrict monitoring to work hours and weekdays." } }
+          { "@type": "Question", "name": "How are false alarms reduced?", "acceptedAnswer": { "@type": "Answer", "text": "An anti-flapping threshold requires several consecutive failed checks before alerting, and you can restrict monitoring to work hours and weekdays." } },
+          { "@type": "Question", "name": "Why hasn't it alerted yet?", "acceptedAnswer": { "@type": "Answer", "text": "Open the \"Run status\" tab: it shows the current phase, per-resource consecutive-failure progress and the last result of each alert channel, so you can see exactly where it is in the loop. The setup guide explains how to read it." } }
         ]
       }
     ]
@@ -97,7 +105,7 @@
       <div class="wrap">
         <div>
           <span class="dhero-tag">Monitoring · Free</span>
-          <h1 id="dtitle">Spark SmartOps Service Inspector</h1>
+          <h1 id="dtitle">Service Inspector</h1>
           <p class="dhero-sub">A small tray utility that watches your servers, network printers and business systems — and tells you when something goes wrong, before your users do.</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#download">Download free</a>
@@ -110,7 +118,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../assets/img/inspector-monitor-en.webp"><img src="../assets/img/inspector-monitor-en.png" alt="Service Inspector monitor configuration page" width="794" height="671"></picture>
+          <picture><source type="image/webp" srcset="../assets/img/inspector-monitor-en.webp"><img fetchpriority="high" src="../assets/img/inspector-monitor-en.png" alt="Service Inspector monitor configuration page" width="794" height="671"></picture>
         </div>
       </div>
     </section>
@@ -175,7 +183,37 @@
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Updates</span><h2 id="upd-title">Release notes</h2><p>Newest first.</p></div>
+        <details class="upd-fold">
+          <summary>19 releases &middot; 2026-12-16 &rarr; 2010-08-03</summary>
+          <div class="updates">
+            <div class="upd-item"><div class="upd-date">2026-12-16</div><p><b>New:</b> HTTPS certificate expiry monitoring. English Windows is now supported, plus a round of detail fixes.</p></div>
+            <div class="upd-item"><div class="upd-date">2026-12-02</div><ol><li>Tray menu reshuffled: &ldquo;Check for updates&rdquo; moved to the end of the Spark SmartOps Studio group.</li><li>Minor adjustments to the related configuration windows.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-11-30</div><p>Brand visual layer redone to match ReboCopy.Go+ and Onekey-AI. Version raised to 26.11.30.1.</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-27</div><p>Unified window theme: configuration, wizard and About windows restyled, Spark icons added at several sizes. Version raised to 26.11.27.1.</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-12</div><p><b>&#9733; Milestone:</b> everything is free from now on &mdash; the licence check is gone, update checks remain. Version resource raised to 26.11.12.1.</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-11</div><p>First-run setup wizard polished, plus a round of detail fixes.</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-09</div><ol><li>The configuration window and its menus were largely rebuilt, so every option in the configuration file can now be set from the window.</li><li>New anti-flapping setting, which cuts down false alarms.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-10-29</div><p>WeCom alerts switched to plain text at a reader&rsquo;s suggestion, so they render in the WeChat app; plus a large batch of refinements.</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-21</div><ol><li>New: saving the configuration restarts the inspection loop.</li><li>SNMP switch parameter added and opened up.</li><li>Other performance work.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-19</div><p>Port probing reimplemented underneath for better performance.</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-18</div><p>New SNMP inspection settings, opened to internal testing at the time.</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-17</div><ol><li>The log in the configuration window now updates live.</li><li>Fixed some mail servers refusing to send.</li><li>Fixed the case where, in downtime-only mode, WeCom and DingTalk recovery messages still reported the service as down.</li><li>Stability work.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-14</div><ol><li>Log settings and a log viewer.</li><li>Start-on-boot option and similar settings.</li><li>Fixed WeCom rejecting messages over 4096 bytes, reported on the 52pojie forum by idrepeat &mdash; the body is now truncated instead.</li><li>A &ldquo;send test message&rdquo; button in the configuration window.</li><li>A number of UI detail fixes.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-13</div><ol><li>Fixed a Winsock bug.</li><li>Adopted a suggestion from wmufo123 on the 52pojie forum: the same downtime alert is sent once through WeCom, DingTalk and email, and once more after recovery; the &ldquo;program busy for 5 seconds&rdquo; limit was dropped.</li><li>Several bug fixes.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-12</div><ol><li>New mail-attachment switch, suggested on the 52pojie forum.</li><li>Fixed the update prompt appearing over and over.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-10</div><ol><li>An &ldquo;uninstall&rdquo; entry in the tray menu.</li><li>Process blocking fixed.</li><li>A configuration window, so the file no longer has to be edited in Notepad.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-07</div><ol><li>Loop logic reworked to use less CPU.</li><li>A wrong parameter corrected.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-06</div><p>WeCom and DingTalk alert configuration added.</p></div>
+            <div class="upd-item"><div class="upd-date">2010-08-03</div><p>Thanks to luwenju: checks controlled to the second.</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">Download Service Inspector — free</h2>
@@ -189,7 +227,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">

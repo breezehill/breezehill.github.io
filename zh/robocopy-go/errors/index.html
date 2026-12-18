@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Robocopy 退出码对照表 — 0 到 16 与错误 112">
   <meta property="og:description" content="0、1、2、4、8、16 各代表什么，错误 112（磁盘空间不足）时已复制的文件还在不在。">
   <meta property="og:url" content="https://breezehill.github.io/zh/robocopy-go/errors/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ReboCopy.Go+ — 免费的 Robocopy GUI 图形界面">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robocopy 退出码对照表 — 0 到 16 与错误 112">
+  <meta name="twitter:description" content="0、1、2、4、8、16 各代表什么，错误 112（磁盘空间不足）时已复制的文件还在不在。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.jpg">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/detail.css">
@@ -38,7 +42,7 @@
         "url": "https://breezehill.github.io/zh/robocopy-go/errors/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "zh-CN",
         "author": { "@type": "Organization", "name": "星火智运维 Spark SmartOps", "url": "https://breezehill.github.io/zh/" },
         "publisher": { "@type": "Organization", "name": "星火智运维 Spark SmartOps", "url": "https://breezehill.github.io/zh/" },
@@ -58,7 +62,8 @@
           { "@type": "Question", "name": "为什么镜像模式每次跑完都是退出码 2？", "acceptedAnswer": { "@type": "Answer", "text": "退出码 2 表示目标里有多余的文件。镜像模式下 Robocopy 会尝试清掉它们，但像 System Volume Information 这样的系统目录，即使加了 /MIR 和 /XD 也删不掉，所以每次都会留下 2。" } },
           { "@type": "Question", "name": "退出码 16 是什么意思？", "acceptedAnswer": { "@type": "Answer", "text": "16 及以上表示严重错误、作业没有完成。但光看数字不知道原因，要打开执行日志，里面写了是哪个文件失败、失败原因是什么。" } },
           { "@type": "Question", "name": "错误 112 之后，已经复制好的文件还在吗？", "acceptedAnswer": { "@type": "Answer", "text": "在。磁盘写满之前已经复制过去的文件会保留在目标里。但那个目标目录是残缺的，不是空的，也不是完整的。" } },
-          { "@type": "Question", "name": "被占用、被锁住的文件会自动重试吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。Robocopy 对占用中的文件会按设定的次数重试，每次之间等待固定秒数，这两个值都可以调整。" } }
+          { "@type": "Question", "name": "被占用、被锁住的文件会自动重试吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。Robocopy 对占用中的文件会按设定的次数重试，每次之间等待固定秒数，这两个值都可以调整。" } },
+          { "@type": "Question", "name": "退出码 1 是有问题吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是。1 表示已经复制了文件，这正是正常作业的结果。0 到 7 都算成功，只有 8 及以上才是失败。" } }
         ]
       }
     ]

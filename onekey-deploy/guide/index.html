@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OneKey Deploy &amp; Backup — User Guide (PE, Images, Errors)</title>
-  <meta name="description" content="Windows and PE behave differently, four image formats, eight checks that block a restore, boot repair, rescue ISO, and what error code 0X000009 means.">
+  <meta name="description" content="Windows and PE behave differently, four image formats, no-restart WIM/ESD backup, eight checks that block a restore, boot repair and error code 0X000009.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/guide/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="OneKey Deploy &amp; Backup — User Guide">
   <meta property="og:description" content="Windows and PE behave differently, four image formats, eight pre-flight checks, boot repair and rescue ISO — plus what to do when it stops with an error code.">
   <meta property="og:url" content="https://breezehill.github.io/onekey-deploy/guide/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="OneKey Deploy &amp; Backup — install, restore and back up a Windows system">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OneKey Deploy &amp; Backup — User Guide">
+  <meta name="twitter:description" content="Windows and PE behave differently, four image formats, eight pre-flight checks, boot repair and rescue ISO — plus what to do when it stops with an error code.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -38,7 +42,7 @@
         "url": "https://breezehill.github.io/onekey-deploy/guide/",
         "image": "https://breezehill.github.io/assets/img/onekey-install-en.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
         "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
@@ -56,10 +60,11 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "Do I have to run it inside PE?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. Under Windows the tool only records the task, adds a boot entry and reboots into PE, so it needs the bundled PE files to do that. Booted from PE, imagex, dism or ghost write to disk immediately. Without the PE files the tool can still browse images and prepare the restart, but it refuses to start a backup or restore." } },
-          { "@type": "Question", "name": "Why are there two odd files on the partition root after deploying?", "acceptedAnswer": { "@type": "Answer", "text": "The target and image partitions each gain a hidden, system and read-only marker file that records the partition identity, so the PE side still recognises the same volume after drive letters move around. Do not delete them." } },
-          { "@type": "Question", "name": "What does error code 0X000009 mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is the single message shown when a restore or install fails. The interface deliberately does not print drive letters, exit codes or log switches; the detail goes to a background log. Report the code through the WeChat account listed on the dialog and the case can be looked up." } },
+          { "@type": "Question", "name": "Why are there two odd files on the partition root afterwards?", "acceptedAnswer": { "@type": "Answer", "text": "The target and image partitions each gain a hidden, system and read-only marker file that records the partition identity, so the PE side still recognises the same volume after drive letters move around. Do not delete them." } },
+          { "@type": "Question", "name": "What does 0X000009 mean?", "acceptedAnswer": { "@type": "Answer", "text": "It is the single message shown when a restore or install fails. The interface deliberately does not print drive letters, exit codes or log switches; the detail goes to a background log. Report the code through the WeChat account listed on the dialog and the case can be looked up." } },
           { "@type": "Question", "name": "Can the machine fail to boot after a restore?", "acceptedAnswer": { "@type": "Answer", "text": "Boot records are repaired automatically after a restore: UEFI+GPT rebuilds the BCD, BIOS+MBR rewrites boot.ini. If it still will not start, run the boot repair from PE with Smart repair, which keeps existing entries, or Full reset, which clears them and rebuilds." } },
-          { "@type": "Question", "name": "Which Windows versions can it install?", "acceptedAnswer": { "@type": "Answer", "text": "The program itself runs on Windows 7 and later, 32- or 64-bit. What you can install depends entirely on the image: Windows 10 and 11 from a WIM/ESD, older systems from a GHO. The tool does not modify the image, so a clean image gives a clean system." } }
+          { "@type": "Question", "name": "Which Windows versions can it install?", "acceptedAnswer": { "@type": "Answer", "text": "The program itself runs on Windows 7 and later, 32- or 64-bit. What you can install depends entirely on the image: Windows 10 and 11 from a WIM/ESD, older systems from a GHO. The tool does not modify the image, so a clean image gives a clean system." } },
+          { "@type": "Question", "name": "Is a 32-bit Ghost still used on 64-bit Windows?", "acceptedAnswer": { "@type": "Answer", "text": "If a 64-bit Ghost package is not available it falls back to the built-in 32-bit Ghost, which works but is noticeably slower on large partitions. WIM/ESD through dism are not affected." } }
         ]
       }
     ]
@@ -100,9 +105,10 @@
         <div>
           <span class="dhero-tag">Guide · OneKey</span>
           <h1 id="dtitle">OneKey Deploy &amp; Backup — user guide</h1>
-          <p class="dhero-sub">The button says "Start", but what happens next depends on where you are. Booted from PE it writes to disk right away; launched from Windows it only leaves a task behind and restarts. This guide covers that difference, the four image formats, the checks that refuse to run, and what to do when it stops with an error code.</p>
+          <p class="dhero-sub">The button says "Start", but what happens next depends on where you are. Booted from PE it writes to disk right away; launched from Windows it usually leaves a task behind and restarts — except for a WIM/ESD backup, which can finish in place without one. This guide covers that difference, the four image formats, the checks that refuse to run, and what to do when it stops with an error code.</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#modes">Windows or PE?</a>
+            <a class="btn btn-ghost" href="#hotbackup">No restart?</a>
             <a class="btn btn-ghost" href="#restore">Why it refuses</a>
           </div>
           <dl class="dhero-meta">
@@ -112,26 +118,27 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../assets/img/onekey-install-en.webp"><img src="../../assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window with image path, partition list and Start button" width="559" height="399"></picture>
+          <picture><source type="image/webp" srcset="../../assets/img/onekey-install-en.webp"><img src="../../assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window with image path, partition list and Start button" width="560" height="400"></picture>
         </div>
       </div>
     </section>
 
     <section class="detail-section" id="modes" aria-labelledby="modes-title">
       <div class="wrap">
-        <div class="section-head"><span class="section-kicker">Start here</span><h2 id="modes-title">Windows or PE — the same button, two different jobs</h2><p>This is the one thing worth understanding before you click anything.</p></div>
+        <div class="section-head"><span class="section-kicker">Start here</span><h2 id="modes-title">Windows or PE — the same button, three different jobs</h2><p>This is the one thing worth understanding before you click anything.</p></div>
         <div class="cfg-wrap">
           <table class="cfg-table">
             <caption class="sr-only">Behaviour under Windows compared with behaviour inside PE</caption>
             <thead><tr><th scope="col">Where you run it</th><th scope="col">What actually happens</th><th scope="col">Needs</th></tr></thead>
             <tbody>
-              <tr><td><code>Windows</code> (normal desktop)</td><td>The job is recorded in a task file on the system drive root, a boot entry is added, and the machine restarts into PE where the real work runs. Nothing is written to a partition yet — and a leftover task file from a previous run is detected, and you are asked whether to delete it, skip it or undo the last job.</td><td>The bundled PE files</td></tr>
-              <tr><td><code>WinPE</code> (from USB or ISO)</td><td>imagex / dism / ghost run immediately, with a progress bar and a completion page. This is the path that touches disks.</td><td>An image on a visible disk</td></tr>
+              <tr><td><code>Windows</code> — install or restore</td><td>The job is recorded in a task file on the system drive root, a boot entry is added, and the machine restarts into PE where the real work runs. Nothing is written to a partition yet — and a leftover task file from a previous run is detected, and you are asked whether to delete it, skip it or undo the last job.</td><td>The bundled PE files</td></tr>
+              <tr><td><code>Windows</code> — back up to <code>.wim</code> / <code>.esd</code></td><td>No restart. A volume snapshot is taken and the running system is packed straight into the image, so you keep working. This is the <a href="#hotbackup">hot backup</a> route; if it cannot start, you are offered the PE route instead.</td><td>Windows Vista or later, image on another partition</td></tr>
+              <tr><td><code>WinPE</code> — from USB or ISO</td><td>imagex / dism / ghost run immediately, with a progress bar and a completion page. This is the path that touches disks, and the only path for a cold backup.</td><td>An image on a visible disk</td></tr>
             </tbody>
           </table>
         </div>
         <p class="cfg-hint">Scroll the table sideways →</p>
-        <p class="ec-note is-warn"><b>Without PE files, Windows can only prepare.</b> If the bundled PE files are missing the tool stops with <em>"PE files not found; backup/restore is not supported under Windows!"</em>. Browsing images and preparing the restart task still work. Use the full build, or boot into PE and run it there.</p>
+        <p class="ec-note is-warn"><b>Without PE files, Windows can only prepare.</b> If the bundled PE files are missing the tool stops with <em>"PE files not found; backup/restore is not supported under Windows!"</em>. Browsing images and preparing the restart task still work. The check runs before the route is chosen, so a hot backup also needs the PE files present — they are where it falls back to. Use the full build, or boot into PE and run it there.</p>
       </div>
     </section>
 
@@ -204,7 +211,46 @@
       </div>
     </section>
 
-    <section class="detail-section" id="boot" aria-labelledby="boot-title">
+    <section class="detail-section" id="hotbackup" aria-labelledby="hot-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">No restart</span><h2 id="hot-title">Hot backup — back up a running Windows, no reboot</h2><p>Backing up a WIM or ESD image no longer has to send the machine into PE.</p></div>
+        <p class="detail-lead">When the target is a <code>.wim</code> or <code>.esd</code> file, the tool can take a volume snapshot and pack the running system straight into the image. A snapshot is a point-in-time view, so the result stays consistent even while files are being written — and the machine stays usable the whole time. What comes out is the same kind of image the PE route produces, restored by the same steps.</p>
+        <h3 class="cfg-sub">When the hot route is used</h3>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">Conditions a hot backup depends on</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><td>Image type is <code>.wim</code> or <code>.esd</code></td><td>The hot route captures files, not sectors. A <code>.gho</code> is a sector clone — allowing it would produce a file named <code>.gho</code> that is not really a Ghost image, so it is refused rather than faked.</td></tr>
+              <tr><td>Backup mode is <b>New image</b></td><td>Append mode is not supported for hot backups yet; it goes through PE as before.</td></tr>
+              <tr><td>Windows Vista or later</td><td>Volume snapshots are a Vista-era capability.</td></tr>
+              <tr><td>Image is on a different partition</td><td>You cannot snapshot a volume and write the result back onto that same volume.</td></tr>
+              <tr><td>Target has enough free space</td><td>Estimated from the compression level you picked, plus roughly 1 GB of headroom.</td></tr>
+              <tr><td>Source volume has room to spare</td><td>Snapshot data is written to the source volume itself. Keep at least the larger of 2 GB or 10% of the used space free.</td></tr>
+              <tr><td>Volume Shadow Copy is available</td><td>If the service is disabled or will not start, the hot route is skipped instead of being retried blindly.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
+        <h3 class="cfg-sub">One question, three answers</h3>
+        <p class="detail-lead">Before anything is written, the tool asks which route to take, and remembers the answer so the next backup can skip the question.</p>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">The three-way confirmation before a backup</caption>
+            <thead><tr><th scope="col">Answer</th><th scope="col">What happens</th></tr></thead>
+            <tbody>
+              <tr><td><b>Yes</b></td><td>Hot backup inside the current system. The completion dialog states that the PC does not need to restart — and the "restart when done" checkbox is deliberately ignored on this route, so a ticked box cannot undo it.</td></tr>
+              <tr><td><b>No</b></td><td>Restart into PE and run a cold backup, exactly as the install/restore path does.</td></tr>
+              <tr><td><b>Cancel</b></td><td>Go back. Nothing is written, nothing is restarted.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cfg-hint">Scroll the table sideways →</p>
+        <p class="ec-note"><b>If it fails, you are asked once more.</b> A half-written image is deleted rather than left behind — but only if this run actually began writing, so an older good image in the same path is never destroyed by a failure that never touched it. You then choose between restarting into PE for a cold backup and giving up on this backup.</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="boot" aria-labelledby="boot-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">Rescue</span><h2 id="boot-title">Boot repair, PE on the menu, and a rescue ISO</h2></div>
         <h3 class="cfg-sub">The boot drop-down</h3>
@@ -228,7 +274,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" id="fail" aria-labelledby="fail-title">
+    <section class="detail-section" id="fail" aria-labelledby="fail-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">Troubleshooting</span><h2 id="fail-title">When it stops with an error code</h2></div>
         <p class="detail-lead">Failures are reported as a code and a place to report it — deliberately, not by accident.</p>
@@ -247,7 +293,7 @@
       </div>
     </section>
 
-    <section class="detail-section" aria-labelledby="faq-title">
+    <section class="detail-section alt" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
         <div class="faq">
@@ -262,7 +308,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">Download OneKey Deploy &amp; Backup — free</h2>
@@ -275,7 +321,7 @@
       </div>
     </section>
 
-    <section class="detail-section" aria-labelledby="rel-title">
+    <section class="detail-section alt" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">

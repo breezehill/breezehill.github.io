@@ -154,6 +154,7 @@ button { font: inherit; }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(255, 198, 61, .16); }
 .hero h1 {
   margin: 0 0 20px; font-size: clamp(30px, 3.5vw, 44px); line-height: 1.14;
+  text-wrap: balance;
   font-weight: 700; letter-spacing: -.9px; overflow-wrap: anywhere;
 }
 .hero h1 .accent { color: var(--gold); }

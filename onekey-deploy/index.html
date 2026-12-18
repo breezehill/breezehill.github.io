@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OneKey Deploy &amp; Backup — System Imaging | Spark SmartOps</title>
-  <meta name="description" content="One-click Windows deployment, system image backup and restore, emergency PE USB creation and user data backup. Clean, automated and free from Spark SmartOps.">
+  <meta name="description" content="One-click Windows deployment, WIM/ESD hot backup with no restart, image restore, emergency PE USB creation and user data backup. Clean, automated and free.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="OneKey Deploy &amp; Backup — System Imaging">
   <meta property="og:description" content="Install or restore a Windows image, back up your system and create an emergency PE USB — all from one clean window.">
   <meta property="og:url" content="https://breezehill.github.io/onekey-deploy/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="OneKey Deploy &amp; Backup — imaging and PE tooling">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OneKey Deploy &amp; Backup — System Imaging">
+  <meta name="twitter:description" content="Install or restore a Windows image, back up your system and create an emergency PE USB — all from one clean window.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/detail.css">
@@ -37,11 +41,14 @@
         "alternateName": "智运维一键装机与备份",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
-        "description": "One-click Windows deployment and system image backup with WIM/ESD/GHO/ISO support, PE USB creation, boot repair and a user data backup centre.",
+        "softwareVersion": "26.12.18.8",
+        "dateModified": "2026-12-18",
+        "inLanguage": "en",
+        "description": "One-click Windows deployment and system image backup with WIM/ESD/GHO/ISO support, no-restart hot backup for WIM/ESD, PE USB creation, boot repair and a user data backup centre.",
         "url": "https://breezehill.github.io/onekey-deploy/",
         "image": "https://breezehill.github.io/assets/img/onekey-install-en.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "featureList": ["One-click install / restore of WIM, ESD, GHO, ISO", "System image backup", "Boot repair for UEFI+GPT and BIOS+MBR", "Emergency PE USB and ISO creation", "User data and driver backup", "Unattended mode"]
+        "featureList": ["One-click install / restore of WIM, ESD, GHO, ISO", "WIM/ESD hot backup without a restart", "System image backup", "Boot repair for UEFI+GPT and BIOS+MBR", "Emergency PE USB and ISO creation", "User data and driver backup", "Unattended mode"]
       },
       {
         "@type": "BreadcrumbList",
@@ -56,7 +63,9 @@
           { "@type": "Question", "name": "Which image formats are supported?", "acceptedAnswer": { "@type": "Answer", "text": "WIM, ESD, GHO and ISO. WIM/ESD can select an image index; ISO images are mounted and scanned automatically." } },
           { "@type": "Question", "name": "What if the PC cannot boot?", "acceptedAnswer": { "@type": "Answer", "text": "Create an emergency PE USB from another computer, or install PE into the local boot menu so it is available when Windows will not start." } },
           { "@type": "Question", "name": "Will it change my homepage or install bundled software?", "acceptedAnswer": { "@type": "Answer", "text": "No. Use a clean system image and nothing is added — no homepage changes, no promotional software." } },
-          { "@type": "Question", "name": "Can installation run unattended?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It supports a fully automated, hands-free workflow and can restart when finished." } }
+          { "@type": "Question", "name": "Does backing up require a restart?", "acceptedAnswer": { "@type": "Answer", "text": "Not for WIM or ESD: the tool snapshots the volume and backs up the running system in place, so the PC stays usable. GHO images and append mode still go through PE." } },
+          { "@type": "Question", "name": "Can installation run unattended?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It supports a fully automated, hands-free workflow and can restart when finished." } },
+          { "@type": "Question", "name": "Does manual backup use Robocopy?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. When you manually select files for backup, it calls Windows' built-in Robocopy to speed things up." } }
         ]
       }
     ]
@@ -109,7 +118,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../assets/img/onekey-install-en.webp"><img src="../assets/img/onekey-install-en.png" alt="OneKey Deploy &amp; Backup main window" width="559" height="399"></picture>
+          <picture><source type="image/webp" srcset="../assets/img/onekey-install-en.webp"><img fetchpriority="high" src="../assets/img/onekey-install-en.png" alt="OneKey Deploy &amp; Backup main window" width="560" height="400"></picture>
         </div>
       </div>
     </section>
@@ -122,9 +131,11 @@
           <div class="fcard"><h3><span class="ico">1</span> Clean &amp; portable</h3><p>Use a clean system image and nothing touches your browser homepage or adds promotional apps. The tool itself is green and leaves no installer behind.</p></div>
           <div class="fcard"><h3><span class="ico">2</span> Fully automated</h3><p>One click triggers the whole install or backup workflow, with an unattended mode that needs no human interaction and can restart when finished.</p></div>
           <div class="fcard"><h3><span class="ico">3</span> Flexible image sources</h3><p>Install or restore WIM, ESD, GHO and ISO images from local disk, USB drive or network share. WIM/ESD support selecting an image index; ISO images are mounted and scanned automatically.</p></div>
-          <div class="fcard"><h3><span class="ico">4</span> Boot repair &amp; PE</h3><p>Automatically detects UEFI+GPT vs BIOS+MBR and rebuilds BCD or boot.ini. Install maintenance PE into the local boot menu, or create an emergency PE USB / dual-boot ISO with oscdimg.</p></div>
-          <div class="fcard"><h3><span class="ico">5</span> User data &amp; driver centre</h3><p>Back up the desktop, documents, favourites and drivers — with hardware details at hand: RAM slot availability, laptop battery health and disk lifespan.</p></div>
-          <div class="fcard"><h3><span class="ico">6</span> Space-efficient</h3><p>Images are compressed as much as possible during packaging to save storage, then restored directly when needed.</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> Hot backup, no restart</h3><p>Backing up a running Windows to WIM or ESD no longer needs a reboot: the tool snapshots the volume and packs it on the spot, so the machine stays usable. If the hot route cannot start, you are offered the PE route instead.</p></div>
+          <div class="fcard"><h3><span class="ico">5</span> Boot repair &amp; PE</h3><p>Automatically detects UEFI+GPT vs BIOS+MBR and rebuilds BCD or boot.ini. Install maintenance PE into the local boot menu, or create an emergency PE USB / dual-boot ISO with oscdimg.</p></div>
+          <div class="fcard"><h3><span class="ico">6</span> User data &amp; driver centre</h3><p>Back up the desktop, documents, favourites and drivers — with hardware details at hand: RAM slot availability, laptop battery health and disk lifespan.</p></div>
+          <div class="fcard"><h3><span class="ico">7</span> Refuses before it writes</h3><p>Eight conditions are checked first — free space, same-partition rules, boot partition, image validity. Each one stops with a plain dialog and an obvious fix, not a half-written disk.</p></div>
+          <div class="fcard"><h3><span class="ico">8</span> Space-efficient</h3><p>Images are compressed as much as possible during packaging to save storage, then restored directly when needed.</p></div>
         </div>
       </div>
     </section>
@@ -135,7 +146,7 @@
         <ol class="steps">
           <li><h3>Prepare a system image</h3><p>Use a clean Windows image (WIM/ESD/GHO/ISO). Place it on a local disk, USB drive or network share, then launch the tool as administrator.</p></li>
           <li><h3>Install or restore</h3><p>Select the target partition and image, then click install. For a machine that won't boot, first create an emergency PE USB or add PE to the boot menu.</p></li>
-          <li><h3>Back up before you change anything</h3><p>Use one-click system image backup, or back up user data and drivers from the dedicated centre. The tool also prompts to back up when it opens.</p></li>
+          <li><h3>Back up before you change anything</h3><p>Back up to WIM or ESD and the job finishes inside Windows, no restart; GHO still goes through PE. User data and drivers have their own centre. The tool also prompts to back up when it opens.</p></li>
           <li><h3>Repair boot if needed</h3><p>After deployment the tool detects UEFI+GPT or BIOS+MBR and rebuilds the boot records — clearing old entries or keeping a multi-boot setup as needed.</p></li>
         </ol>
       </div>
@@ -144,15 +155,15 @@
     <section class="detail-section" aria-labelledby="shot-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">Interface</span><h2 id="shot-title">One window for every task</h2></div>
-        <p class="shot-cap">Two windows, one workflow: image a machine, then protect the user data on it.</p>
+        <p class="shot-cap">One window, two tabs: install a machine from an image, or image the whole machine.</p>
         <div class="shot-grid">
           <figure>
-            <a class="shot-link" href="../assets/img/onekey-systembackup-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/onekey-systembackup-en.webp"><img src="../assets/img/onekey-systembackup-en.png" alt="OneKey system backup tab: image file path, image type, compression level and the detected partition table" width="559" height="399" loading="lazy"></picture></a>
+            <a class="shot-link" href="../assets/img/onekey-systembackup-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/onekey-systembackup-en.webp"><img src="../assets/img/onekey-systembackup-en.png" alt="OneKey system backup tab: image file path, image type, compression level and the detected partition table" width="560" height="400" loading="lazy"></picture></a>
             <figcaption><b>System backup</b>Point the image at any local or network path, pick the image type and compression level, and OneKey lists every detected volume with format, size and free space before anything is written.</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../assets/img/onekey-targetdisk-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/onekey-targetdisk-en.webp"><img src="../assets/img/onekey-targetdisk-en.png" alt="OneKey backup target selection: a partition row is selected and the image name is filled in automatically" width="560" height="400" loading="lazy"></picture></a>
-            <figcaption><b>Choose the source volume</b>Select a row and the image name is filled in for you. Boot mode (UEFI or BIOS) is shown live so the restore side matches the firmware you actually have.</figcaption>
+            <a class="shot-link" href="../assets/img/onekey-install-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/onekey-install-en.webp"><img src="../assets/img/onekey-install-en.png" alt="OneKey install tab: image path, image type, and every detected volume with its format, size and free space" width="560" height="400" loading="lazy"></picture></a>
+            <figcaption><b>Install or restore</b>Pick the image and the target volume, then start. Space, partition and boot checks run first, and UEFI+GPT or BIOS+MBR is detected for you.</figcaption>
           </figure>
         </div>
       </div>
@@ -165,13 +176,45 @@
           <details><summary>Which image formats are supported?</summary><p>WIM, ESD, GHO and ISO. WIM/ESD can select an image index; ISO files are mounted and scanned automatically so you can pick the image inside. <a href="guide/#image">Format comparison →</a></p></details>
           <details><summary>What if the PC cannot boot?</summary><p>Create an emergency PE USB from another computer, or install PE into the local boot menu so it is available when Windows will not start. The tool can also generate a maintenance ISO that boots in both BIOS and UEFI mode. <a href="guide/#boot">Boot repair and rescue ISO →</a></p></details>
           <details><summary>Will it change my homepage or install bundled software?</summary><p>No. With a clean system image, nothing is added — no homepage changes and no promotional software. That is why choosing a clean image matters.</p></details>
+          <details><summary>Does backing up require a restart?</summary><p>Not for WIM or ESD. The tool snapshots the volume and backs up the running system in place, so the PC stays usable. GHO images and append mode still go through PE, and if a hot backup cannot start you are offered that route instead. <a href="guide/#hotbackup">Hot backup conditions →</a></p></details>
           <details><summary>Can installation run unattended?</summary><p>Yes. It supports a fully automated hands-free workflow and can restart the machine when the job completes.</p></details>
           <details><summary>Does manual backup use Robocopy?</summary><p>Yes. When you manually select files for backup, it calls Windows' built-in Robocopy to speed things up.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Updates</span><h2 id="upd-title">Changelog</h2><p>Current version 26.12.18.8.</p></div>
+        <details class="upd-fold">
+          <summary>3 releases &middot; 2026-12-17 &rarr; 2025-12-16</summary>
+          <div class="updates">
+            <div class="upd-item">
+              <div class="upd-date">2026-12-17</div>
+              <p><b>New:</b> WIM / ESD hot backup — back up a running Windows without restarting into PE.</p>
+            </div>
+            <div class="upd-gap">Releases in between are not listed individually.</div>
+            <div class="upd-item">
+              <div class="upd-date">2025-12-22</div>
+              <ol>
+                <li>New: build a maintenance ISO, and create an emergency PE USB drive.</li>
+                <li>Fixed several issues reported by users.</li>
+              </ol>
+            </div>
+            <div class="upd-item">
+              <div class="upd-date">2025-12-16</div>
+              <ol>
+                <li>Bundled PE (kuer's build) upgraded to 19045.6575, with more drivers included.</li>
+                <li>Fixed an extra virtual drive letter appearing after a backup or restore.</li>
+                <li>Various other refinements.</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">Download OneKey Deploy &amp; Backup — free</h2>
@@ -185,12 +228,12 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
         <div class="related">
           <a class="rel-card" href="../robocopy-go/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>ReboCopy.Go+</h3><span>Graphical file copying &amp; mirroring</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>Spark SmartOps Service Inspector</h3><span>Proactive monitoring &amp; alerts</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>Service Inspector</h3><span>Proactive monitoring &amp; alerts</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>星火智运维自动巡检 — 主动式服务监控与告警 | 星火智运维</title>
+  <title>智运维自动巡检 — 服务器与打印机监控告警 | 星火智运维</title>
   <meta name="description" content="轻量托盘工具：定时巡检服务器与打印机的 TCP 端口和 Ping，提前提醒 HTTPS 证书到期，支持企业微信、钉钉、邮件与声音告警。全功能免费，无需安装。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
@@ -15,15 +15,19 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
-  <meta property="og:title" content="星火智运维自动巡检 — 主动式服务监控与告警">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="智运维自动巡检 — 主动式服务监控与告警">
   <meta property="og:description" content="盯住服务器、网络打印机和业务系统，在用户投诉之前先发现问题。">
   <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="星火智运维自动巡检 — 服务监控与告警">
+  <meta property="og:image:alt" content="智运维自动巡检 — 服务监控与告警">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智运维自动巡检 — 主动式服务监控与告警">
+  <meta name="twitter:description" content="盯住服务器、网络打印机和业务系统，在用户投诉之前先发现问题。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -33,10 +37,13 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "星火智运维自动巡检",
-        "alternateName": "Spark SmartOps Service Inspector",
+        "name": "智运维自动巡检",
+        "alternateName": "Service Inspector",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "26.11.30.1",
+        "dateModified": "2026-12-18",
+        "inLanguage": "zh-CN",
         "description": "轻量托盘工具，定时检测服务器与网络打印机的 TCP 端口和 Ping 状态，提前提醒 HTTPS 证书到期，支持企业微信、钉钉、邮件与声音告警。",
         "url": "https://breezehill.github.io/zh/service-inspector/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor.png",
@@ -55,9 +62,10 @@
         "mainEntity": [
           { "@type": "Question", "name": "这个工具能监控什么？", "acceptedAnswer": { "@type": "Answer", "text": "任何能响应 TCP 端口或 Ping 的设备：ERP、PDM、数据库服务器、文件服务器、网络打印机等业务系统，数量不限。" } },
           { "@type": "Question", "name": "告警怎么通知？", "acceptedAnswer": { "@type": "Answer", "text": "支持企业微信、钉钉、邮件和声音四种方式，掉线时通知一次，恢复上线后再通知一次，避免重复刷屏。" } },
-          { "@type": "Question", "name": "HTTPS 证书快到期会提醒吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。在证书清单里填域名和提前天数（默认 5 天），剩余天数压到这条线就按普通异常告警，同样防抖、去重、有恢复通知。已经过期的证书也能读出到期日，不会被误判为连不上。" } },
+          { "@type": "Question", "name": "证书快到期会提醒吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。在证书清单里填域名和提前天数（默认 5 天），剩余天数压到这条线就按普通异常告警，同样防抖、去重、有恢复通知。已经过期的证书也能读出到期日，不会被误判为连不上。" } },
           { "@type": "Question", "name": "需要安装吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。它是单个绿色 exe，放到任意目录运行，常驻托盘，配置修改即时生效。" } },
-          { "@type": "Question", "name": "怎么减少误报？", "acceptedAnswer": { "@type": "Answer", "text": "设置网络防抖阈值（连续异常多少轮才告警），并可限定在工作时段和工作日巡检。" } }
+          { "@type": "Question", "name": "怎么减少误报？", "acceptedAnswer": { "@type": "Answer", "text": "设置网络防抖阈值（连续异常多少轮才告警），并可限定在工作时段和工作日巡检。" } },
+          { "@type": "Question", "name": "为什么还没告警？", "acceptedAnswer": { "@type": "Answer", "text": "打开「运行状态」页：它显示当前阶段、每个资源的连续异常进度，以及各告警通道最近一次发送结果，让你清楚知道巡检进行到哪一步。使用说明里有逐项的读法。" } }
         ]
       }
     ]
@@ -97,7 +105,7 @@
       <div class="wrap">
         <div>
           <span class="dhero-tag">服务监控 · 免费</span>
-          <h1 id="dtitle">星火智运维自动巡检</h1>
+          <h1 id="dtitle">智运维自动巡检</h1>
           <p class="dhero-sub">常驻托盘的轻量工具，盯住服务器、网络打印机和业务系统——在用户抱怨之前，先把问题告诉你。</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#download">免费下载</a>
@@ -110,7 +118,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor.webp"><img src="../../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页" width="794" height="671"></picture>
+          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor.webp"><img fetchpriority="high" src="../../assets/img/inspector-monitor.png" alt="自动巡检程序监控对象配置页" width="794" height="671"></picture>
         </div>
       </div>
     </section>
@@ -175,7 +183,37 @@
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更新</span><h2 id="upd-title">更新日志</h2><p>按日期倒序，最近的排在最前。</p></div>
+        <details class="upd-fold">
+          <summary>19 个版本 &middot; 2026-12-16 &rarr; 2010-08-03</summary>
+          <div class="updates">
+            <div class="upd-item"><div class="upd-date">2026-12-16</div><p><b>新增：</b>HTTPS 证书时效监控功能；适配英文版 Windows，并修正细节若干。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-12-02</div><ol><li>托盘菜单层级微调：「检查更新」移入「星火智运维工作室」末位。</li><li>相关配置窗口微调。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-11-30</div><p>对齐 ReboCopy.Go+ 与 Onekey-AI 重做品牌视觉层，版本号升至 26.11.30.1。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-27</div><p>统一品牌窗体主题：配置、向导、关于窗口换装，新增多尺寸星火图标，版本升至 26.11.27.1。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-12</div><p><b>&#9733; 重要里程碑：</b>全功能免费——删除授权注册，保留更新检测，版本资源升至 26.11.12.1。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-11</div><p>完善首次配置向导，优化细节若干。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-09</div><ol><li>大改配置窗口及相关菜单，确保每一个配置文件功能项都能通过窗口完成配置。</li><li>新增「网络防抖」配置项，可减少误报。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-10-29</div><p>按网友建议把企微告警改为 text 格式，方便在微信端查看；另有大量细节与人性化优化。</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-21</div><ol><li>新增：保存配置时重启巡检流程。</li><li>新增 SNMP 开关参数并开放。</li><li>其他性能优化。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-19</div><p>优化底层端口巡检的实现，提升性能。</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-18</div><p>新增 SNMP 巡检配置项（当时仅在内部开放测试）。</p></div>
+            <div class="upd-item"><div class="upd-date">2025-11-17</div><ol><li>修复配置界面日志不能动态更新的问题。</li><li>修复部分邮件服务器不能发邮件的问题。</li><li>解决「仅掉线输出」模式下，企微及钉钉在恢复上线时仍只提示掉线服务的问题。</li><li>优化程序稳定性。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-14</div><ol><li>新增日志配置与查看。</li><li>新增开机启动配置项等。</li><li>修复吾爱破解论坛 idrepeat 反馈的「超过 4096 字节无法发送企微」问题，本版改为截取发送。</li><li>配置界面增加「发送测试消息」按钮。</li><li>解决一些 UI 细节问题。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-13</div><ol><li>解决 Winsock 上的一个 BUG。</li><li>采纳吾爱破解论坛 wmufo123 的建议：相同的掉线告警只在企微、钉钉、邮件里通知一次，上线后再通知一次；同时去掉「5 秒程序不工作」的限制。</li><li>若干 BUG 修正。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-12</div><ol><li>采纳吾爱破解论坛网友的建议，新增邮件附件开关参数。</li><li>解决反复提示更新的 BUG。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-10</div><ol><li>新增「卸载本软件」菜单功能。</li><li>优化进程阻塞问题。</li><li>新增配置界面，不再只能通过记事本编辑配置。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-07</div><ol><li>改进循环检测逻辑，更节约性能。</li><li>改正一个参数错误。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2025-11-06</div><p>新增企业微信警报和钉钉警报的配置功能。</p></div>
+            <div class="upd-item"><div class="upd-date">2010-08-03</div><p>感谢 luwenju 的建议：巡检控制精确到秒。</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">下载自动巡检 — 全功能免费</h2>
@@ -189,7 +227,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">

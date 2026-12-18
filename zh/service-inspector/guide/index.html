@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>自动巡检程序使用说明 — INI 配置项与告警设置 | 星火智运维</title>
+  <title>智运维自动巡检使用说明 — INI 配置项与告警设置 | 星火智运维</title>
   <meta name="description" content="自动巡检程序怎么配：监控对象写法、Serviceinspection.ini 全部配置项含义、企业微信/钉钉/邮件三条告警通道、SNMP 阈值与 HTTPS 证书到期检查，以及「为什么还没告警」的排查方法。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
@@ -15,15 +15,19 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/service-inspector/guide/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
-  <meta property="og:title" content="自动巡检程序使用说明 — INI 配置项与告警设置">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="智运维自动巡检使用说明 — INI 配置项与告警设置">
   <meta property="og:description" content="监控对象怎么写、每个配置项管什么、三条告警通道怎么开通、SNMP 与证书检查怎么用，以及没告警时该看哪里。">
   <meta property="og:url" content="https://breezehill.github.io/zh/service-inspector/guide/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="星火智运维自动巡检 — 服务监控与告警">
+  <meta property="og:image:alt" content="智运维自动巡检 — 服务监控与告警">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智运维自动巡检使用说明 — INI 配置项与告警设置">
+  <meta name="twitter:description" content="监控对象怎么写、每个配置项管什么、三条告警通道怎么开通、SNMP 与证书检查怎么用，以及没告警时该看哪里。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-inspector.jpg">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/detail.css">
@@ -33,16 +37,16 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "自动巡检程序使用说明 — 监控对象、INI 配置项与告警通道",
+        "headline": "智运维自动巡检使用说明 — 监控对象、INI 配置项与告警通道",
         "description": "监控对象怎么写、Serviceinspection.ini 每个配置项管什么、企业微信/钉钉/邮件怎么开通、SNMP 阈值与 HTTPS 证书检查怎么用，以及「为什么还没告警」的排查方法。",
         "url": "https://breezehill.github.io/zh/service-inspector/guide/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "zh-CN",
         "author": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
         "publisher": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
-        "about": { "@type": "SoftwareApplication", "name": "星火智运维自动巡检", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/zh/service-inspector/" }
+        "about": { "@type": "SoftwareApplication", "name": "智运维自动巡检", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "url": "https://breezehill.github.io/zh/service-inspector/" }
       },
       {
         "@type": "BreadcrumbList",
@@ -55,11 +59,12 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "自动巡检程序需要管理员权限吗？", "acceptedAnswer": { "@type": "Answer", "text": "需要。运行状态写在注册表 HKLM\\SOFTWARE\\Kkbsoft 下，开机启动项也要写，所以必须以管理员身份运行。程序本身是单个绿色 exe，配置与日志都在它所在的目录里，不安装任何东西。" } },
+          { "@type": "Question", "name": "需要管理员权限吗？", "acceptedAnswer": { "@type": "Answer", "text": "需要。运行状态写在注册表 HKLM\\SOFTWARE\\Kkbsoft 下，开机启动项也要写，所以必须以管理员身份运行。程序本身是单个绿色 exe，配置与日志都在它所在的目录里，不安装任何东西。" } },
           { "@type": "Question", "name": "一个对象掉线为什么会让整轮变慢？", "acceptedAnswer": { "@type": "Answer", "text": "探测失败会重试四次：TCP 每次等 500 毫秒，Ping 每次等 250 毫秒，两次尝试之间间隔 1 秒。所以一个掉线的 TCP 对象要占掉约 5 秒，一批打印机同时不可达就能把一轮拖到几十秒。" } },
           { "@type": "Question", "name": "网络抖动怎么才能不刷屏？", "acceptedAnswer": { "@type": "Answer", "text": "把连续异常确认次数调到 2 或 3，未恢复重申（repeat）保持 0，并把巡检限制在工作时段。同一批异常在内容不变时不会重复推送，恢复上线时只发一条恢复通知。" } },
           { "@type": "Question", "name": "能检查网页内容对不对吗？", "acceptedAnswer": { "@type": "Answer", "text": "不能。判断依据只有 TCP 端口、Ping 回包、SNMP 阈值和 HTTPS 证书到期日。HTTP 页面内容探测没有实现，所以只要 443 端口能连上就算正常，哪怕页面本身已经报错。" } },
-          { "@type": "Question", "name": "日志在哪里，保留多久？", "acceptedAnswer": { "@type": "Answer", "text": "exe 同目录的 Log 文件夹里，每天一个 YYYYMMDD.txt，每行带日期时间。超过日志保留天数（1~3650 天）的文件会自动删除。" } }
+          { "@type": "Question", "name": "日志在哪，保留多久？", "acceptedAnswer": { "@type": "Answer", "text": "exe 同目录的 Log 文件夹里，每天一个 YYYYMMDD.txt，每行带日期时间。超过日志保留天数（1~3650 天）的文件会自动删除。" } },
+          { "@type": "Question", "name": "重启机器后还在跑吗？", "acceptedAnswer": { "@type": "Answer", "text": "在托盘菜单的「关于」里开启「开机启动」就行。开机后托盘进程会把巡检循环重新拉起来；如果循环异常退出，还有看护进程负责重启它。" } }
         ]
       }
     ]
@@ -99,7 +104,7 @@
       <div class="wrap">
         <div>
           <span class="dhero-tag">使用说明 · 自动巡检</span>
-          <h1 id="dtitle">自动巡检程序使用说明</h1>
+          <h1 id="dtitle">智运维自动巡检使用说明</h1>
           <p class="dhero-sub">第一次运行之后要做的那些事：监控对象到底怎么探、<code>Serviceinspection.ini</code> 每一行管什么、企业微信 / 钉钉 / 邮件怎么开通，以及没收到告警时该看哪里。</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#steps">从这开始</a>
@@ -267,7 +272,7 @@
     <section class="detail-section" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
-          <h2 id="dl-title">下载自动巡检程序 — 免费</h2>
+          <h2 id="dl-title">下载智运维自动巡检 — 免费</h2>
           <p>全功能免费，无需注册、无需授权码。</p>
           <div class="download-row">
             <a class="btn btn-dark" href="https://pan.baidu.com/s/1mcc-WZ3O-5aIM74ojzfEiw?pwd=zgzg" target="_blank" rel="noopener noreferrer nofollow">百度网盘 · 提取码 zgzg</a>

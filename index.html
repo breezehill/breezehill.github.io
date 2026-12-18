@@ -67,18 +67,22 @@
         "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-18",
+        "inLanguage": "en",
         "description": "Graphical front-end for the built-in Windows Robocopy command. Copy, mirror, move and sync folders with a visible command preview, logs, safety checks and scheduled jobs.",
         "featureList": ["Copy / Mirror / Move / Folder-only modes", "Command preview", "Live progress and execution logs", "Disk space pre-check", "Auto shutdown after job", "Scheduled jobs (once / daily / weekly)"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Spark SmartOps Service Inspector",
-        "alternateName": "星火智运维自动巡检",
+        "name": "Service Inspector",
+        "alternateName": "智运维自动巡检",
         "url": "https://breezehill.github.io/service-inspector/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-18",
+        "inLanguage": "en",
         "description": "Lightweight tray utility for scheduled TCP port and ping monitoring, HTTPS certificate expiry warnings, and WeCom, DingTalk, email and sound alerts.",
         "featureList": ["Scheduled TCP port and ping checks", "HTTPS certificate expiry warnings", "WeCom, DingTalk, email and sound alerts", "Slow-response ranking", "Tray one-click self-test"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -91,6 +95,8 @@
         "image": "https://breezehill.github.io/assets/img/onekey-install-en.png",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-18",
+        "inLanguage": "en",
         "description": "One-click Windows deployment, system image backup and restore, emergency PE USB creation and user data backup.",
         "featureList": ["One-click install / restore of WIM, ESD, GHO, ISO", "System image backup", "Boot repair for UEFI+GPT and BIOS+MBR", "Emergency PE USB and ISO creation", "User data and driver backup"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -136,8 +142,8 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <span class="eyebrow">Portable Desktop Utilities</span>
-          <h1 id="hero-title">Tools that get work done,<br><span class="accent">free and always improving.</span></h1>
-          <p class="hero-lead">Copy and back up files, watch the services you rely on, reinstall Windows without a command line.<span class="hero-lead-note">Three small tools — no ads, no account.</span></p>
+          <h1 id="hero-title">Free Windows tools<br><span class="accent">that get work done.</span></h1>
+          <p class="hero-lead">Copy and back up files, watch the services you rely on, reinstall Windows without a command line.<span class="hero-lead-note">Three small tools — no ads, no account, always improving.</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tools">
               Explore the tools
@@ -181,7 +187,7 @@
               <span class="tool-index"><span class="num">01</span> File Management</span>
               <h3><a href="robocopy-go/">ReboCopy.Go+</a></h3>
               <p class="tool-cat">Robocopy GUI — copy, mirror and back up files, no command line</p>
-              <p class="tool-desc">Pick a source folder, pick a destination, choose what should happen — then look at the exact operation before a single file moves. It uses the copy engine already built into Windows, so nothing extra gets installed or modified.</p>
+              <p class="tool-desc">Pick a source folder, pick a destination, choose what should happen — then look at the exact operation before a single file moves. It uses the copy engine already built into Windows, so nothing extra gets installed or modified. If a copy reports a strange result, <a href="robocopy-go/errors/">the exit-code table</a> tells you what it meant.</p>
               <ul class="feature-list">
                 <li>Copy, mirror, move or create folders only — risky actions ask first</li>
                 <li>See the command first, then watch live progress and searchable logs</li>
@@ -207,9 +213,9 @@
           <article class="tool-card reverse">
             <div class="tool-copy">
               <span class="tool-index"><span class="num">02</span> Monitoring</span>
-              <h3><a href="service-inspector/">Spark SmartOps Service Inspector</a></h3>
+              <h3><a href="service-inspector/">Service Inspector</a></h3>
               <p class="tool-cat">Watches servers, printers and websites, and alerts you</p>
-              <p class="tool-desc">Runs quietly in the tray and keeps checking the servers, printers and websites you depend on. When one stops answering, you get a message — usually before anyone else notices.</p>
+              <p class="tool-desc">Runs quietly in the tray and keeps checking the servers, printers and websites you depend on. When one stops answering, you get a message — usually before anyone else notices. The <a href="service-inspector/guide/">setup guide</a> covers every INI key and alert channel.</p>
               <ul class="feature-list">
                 <li>Checks ports and ping on a schedule you set</li>
                 <li>Tells you by WeCom, DingTalk, email or sound</li>
@@ -236,7 +242,7 @@
               <span class="tool-index"><span class="num">03</span> Deployment</span>
               <h3><a href="onekey-deploy/">OneKey Deploy &amp; Backup</a></h3>
               <p class="tool-cat">Reinstall or clone Windows, with a backup first</p>
-              <p class="tool-desc">Install or restore a Windows image, back up the system you have right now, and build an emergency USB stick — all from one window, no command line anywhere.</p>
+              <p class="tool-desc">Install or restore a Windows image, back up the system you have right now, and build an emergency USB stick — all from one window, no command line anywhere. The <a href="onekey-deploy/guide/">full guide</a> covers image formats, PE behaviour and error codes.</p>
               <ul class="feature-list">
                 <li>Install from a local disk, USB stick or network share</li>
                 <li>Back up the whole system in one click, restore it the same way</li>
@@ -251,8 +257,8 @@
             </div>
             <div class="tool-media">
               <div class="shots">
-                <a class="shot-link" href="assets/img/onekey-install-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-install-en.webp"><img src="assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window showing partition selection and installation options" width="559" height="399" loading="lazy"></picture></a>
-                <a class="shot-link" href="assets/img/onekey-systembackup-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-systembackup-en.webp"><img src="assets/img/onekey-systembackup-en.png" alt="OneKey system backup tab showing the image file path, image type, compression level and the detected partition table" width="559" height="399" loading="lazy"></picture></a>
+                <a class="shot-link" href="assets/img/onekey-install-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-install-en.webp"><img src="assets/img/onekey-install-en.png" alt="OneKey Deploy and Backup main window showing partition selection and installation options" width="560" height="400" loading="lazy"></picture></a>
+                <a class="shot-link" href="assets/img/onekey-systembackup-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/onekey-systembackup-en.webp"><img src="assets/img/onekey-systembackup-en.png" alt="OneKey system backup tab showing the image file path, image type, compression level and the detected partition table" width="560" height="400" loading="lazy"></picture></a>
               </div>
             </div>
           </article>

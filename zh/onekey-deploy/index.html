@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>智运维一键装机与备份 — 一键系统镜像 | 星火智运维</title>
-  <meta name="description" content="一键安装与还原 Windows 系统镜像（WIM、ESD、GHO、ISO），备份当前系统、制作应急 PE U 盘，支持用户数据与驱动备份，以及 UEFI+GPT 与 BIOS+MBR 引导修复。Windows 与 PE 双环境运行，纯净、自动化、永久免费。">
+  <meta name="description" content="一键安装与还原 Windows 系统镜像（WIM、ESD、GHO、ISO），WIM/ESD 可免重启热备份正在运行的系统，制作应急 PE U 盘，支持用户数据与驱动备份及 UEFI+GPT 与 BIOS+MBR 引导修复。纯净、自动化、永久免费。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="智运维一键装机与备份 — 一键系统镜像">
   <meta property="og:description" content="一键安装或还原系统镜像、备份当前系统、制作应急 PE U 盘——都在一个干净的窗口里。">
   <meta property="og:url" content="https://breezehill.github.io/zh/onekey-deploy/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="智运维一键装机与备份 — 系统镜像与 PE 工具">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智运维一键装机与备份 — 一键系统镜像">
+  <meta name="twitter:description" content="一键安装或还原系统镜像、备份当前系统、制作应急 PE U 盘——都在一个干净的窗口里。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -37,11 +41,14 @@
         "alternateName": "OneKey Deploy & Backup",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
-        "description": "一键安装与还原 WIM/ESD/GHO/ISO 系统镜像，支持系统备份、引导修复、应急 PE U 盘制作与用户数据备份中心。",
+        "softwareVersion": "26.12.18.8",
+        "dateModified": "2026-12-18",
+        "inLanguage": "zh-CN",
+        "description": "一键安装与还原 WIM/ESD/GHO/ISO 系统镜像，WIM/ESD 支持免重启热备份正在运行的系统，支持引导修复、应急 PE U 盘制作与用户数据备份中心。",
         "url": "https://breezehill.github.io/zh/onekey-deploy/",
         "image": "https://breezehill.github.io/assets/img/onekey-install.png",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "featureList": ["一键安装/还原 WIM、ESD、GHO、ISO", "系统镜像备份", "UEFI+GPT 与 BIOS+MBR 引导修复", "应急 PE U 盘与 ISO 制作", "用户数据与驱动备份", "无人值守模式"]
+        "featureList": ["一键安装/还原 WIM、ESD、GHO、ISO", "WIM/ESD 免重启热备份", "系统镜像备份", "UEFI+GPT 与 BIOS+MBR 引导修复", "应急 PE U 盘与 ISO 制作", "用户数据与驱动备份", "无人值守模式"]
       },
       {
         "@type": "BreadcrumbList",
@@ -56,7 +63,9 @@
           { "@type": "Question", "name": "支持哪些镜像格式？", "acceptedAnswer": { "@type": "Answer", "text": "支持 WIM、ESD、GHO、ISO。WIM/ESD 可选择分卷，ISO 会自动挂载并扫描内部镜像。" } },
           { "@type": "Question", "name": "电脑无法开机怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "可在另一台电脑上制作应急 PE U 盘，或把维护 PE 装进本机启动菜单，Windows 起不来时也能进入 PE 安装或备份。" } },
           { "@type": "Question", "name": "会改主页或捆绑推广软件吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。使用干净的系统镜像就不会修改主页、也不会安装推广软件，系统保持干净如初。" } },
-          { "@type": "Question", "name": "能无人值守自动安装吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。支持全程自动化、无需人工干预，并可在完成后自动重启。" } }
+          { "@type": "Question", "name": "备份一定要重启吗？", "acceptedAnswer": { "@type": "Answer", "text": "WIM、ESD 不需要：程序给卷打快照，在当前系统里直接备份完，电脑全程可用。GHO 镜像与追加映像仍然走 PE。" } },
+          { "@type": "Question", "name": "能无人值守自动安装吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。支持全程自动化、无需人工干预，并可在完成后自动重启。" } },
+          { "@type": "Question", "name": "手动备份会用 Robocopy 吗？", "acceptedAnswer": { "@type": "Answer", "text": "会。手动选择备份文件时，工具会调用系统自带的 Robocopy 来提速。" } }
         ]
       }
     ]
@@ -109,7 +118,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../assets/img/onekey-install.webp"><img src="../../assets/img/onekey-install.png" alt="一键装机与备份主界面" width="559" height="399"></picture>
+          <picture><source type="image/webp" srcset="../../assets/img/onekey-install.webp"><img fetchpriority="high" src="../../assets/img/onekey-install.png" alt="一键装机与备份主界面" width="560" height="400"></picture>
         </div>
       </div>
     </section>
@@ -122,9 +131,11 @@
           <div class="fcard"><h3><span class="ico">1</span> 纯净绿色</h3><p>使用干净的系统镜像就不会修改主页、不会安装推广软件，系统干净如初。工具本身也是绿色单文件，不留安装痕迹。</p></div>
           <div class="fcard"><h3><span class="ico">2</span> 全程自动化</h3><p>一键操作后自动完成安装或备份，支持无人值守模式，无需人工干预，完成后可自动重启。</p></div>
           <div class="fcard"><h3><span class="ico">3</span> 多种镜像来源</h3><p>支持从本地硬盘、U 盘、网络共享安装或还原 WIM、ESD、GHO、ISO 镜像；WIM/ESD 可选分卷，ISO 自动挂载扫描。</p></div>
-          <div class="fcard"><h3><span class="ico">4</span> 引导修复与 PE</h3><p>自动识别 UEFI+GPT 与 BIOS+MBR，重建 BCD 或 boot.ini；可把维护 PE 加入启动菜单，或制作应急 PE U 盘与双启动 ISO。</p></div>
-          <div class="fcard"><h3><span class="ico">5</span> 用户数据与驱动中心</h3><p>备份桌面、文档、收藏夹与驱动，还能顺手看硬件参数：内存条有无空槽、笔记本电池健康度、磁盘寿命。</p></div>
-          <div class="fcard"><h3><span class="ico">6</span> 压缩省空间</h3><p>打包时尽可能减小镜像体积、节省存储空间，要用时直接点击还原。</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> 免重启热备份</h3><p>把正在运行的 Windows 备份成 WIM 或 ESD 不再需要重启：程序给卷打一个快照，在当前系统里直接打包，电脑全程可用。条件不满足时会问你要不要改走 PE。</p></div>
+          <div class="fcard"><h3><span class="ico">5</span> 引导修复与 PE</h3><p>自动识别 UEFI+GPT 与 BIOS+MBR，重建 BCD 或 boot.ini；可把维护 PE 加入启动菜单，或制作应急 PE U 盘与双启动 ISO。</p></div>
+          <div class="fcard"><h3><span class="ico">6</span> 用户数据与驱动中心</h3><p>备份桌面、文档、收藏夹与驱动，还能顺手看硬件参数：内存条有无空槽、笔记本电池健康度、磁盘寿命。</p></div>
+          <div class="fcard"><h3><span class="ico">7</span> 先拦后动</h3><p>动手前先过八道检查 —— 空间够不够、是否同分区、是不是引导分区、镜像是否有效。每一道都只是一个说得清的提示框，不会给你留一块写到一半的磁盘。</p></div>
+          <div class="fcard"><h3><span class="ico">8</span> 压缩省空间</h3><p>打包时尽可能减小镜像体积、节省存储空间，要用时直接点击还原。</p></div>
         </div>
       </div>
     </section>
@@ -135,7 +146,7 @@
         <ol class="steps">
           <li><h3>准备系统镜像</h3><p>使用干净的 Windows 镜像（WIM/ESD/GHO/ISO），放在本地硬盘、U 盘或网络共享，然后以管理员身份运行工具。</p></li>
           <li><h3>安装或还原</h3><p>选好目标分区和镜像，点安装即可。若电脑无法开机，先用另一台电脑制作应急 PE U 盘，或把 PE 装进启动菜单。</p></li>
-          <li><h3>先备份再动手</h3><p>可用一键系统镜像备份，或在用户数据与驱动中心备份桌面、文档、收藏夹和驱动。软件启动时也会提示备份。</p></li>
+          <li><h3>先备份再动手</h3><p>备份成 WIM 或 ESD 时在当前系统里就做完了，不用重启；GHO 仍然走 PE。桌面、文档、收藏夹和驱动另有专门的备份中心。软件启动时也会提示备份。</p></li>
           <li><h3>必要时修复引导</h3><p>部署后工具会检测 UEFI+GPT 或 BIOS+MBR 并重建引导记录，可清空旧引导或保留多系统。</p></li>
         </ol>
       </div>
@@ -144,15 +155,15 @@
     <section class="detail-section" aria-labelledby="shot-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">界面预览</span><h2 id="shot-title">一个窗口，覆盖所有任务</h2></div>
-        <p class="shot-cap">同一个窗口，两个常用页签：整机备份成镜像，或者只把驱动留一份。</p>
+        <p class="shot-cap">同一个窗口，两个常用页签：一键装机还原，或者把整机备份成镜像。</p>
         <div class="shot-grid">
           <figure>
-            <a class="shot-link" href="../../assets/img/onekey-systembackup.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/onekey-systembackup.webp"><img src="../../assets/img/onekey-systembackup.png" alt="一键装机备份系统页：镜像文件路径、镜像类型与压缩率，以及检测到的分区表" width="559" height="399" loading="lazy"></picture></a>
+            <a class="shot-link" href="../../assets/img/onekey-systembackup.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/onekey-systembackup.webp"><img src="../../assets/img/onekey-systembackup.png" alt="一键装机备份系统页：镜像文件路径、镜像类型与压缩率，以及检测到的分区表" width="560" height="400" loading="lazy"></picture></a>
             <figcaption><b>备份系统</b>镜像可以存到本地磁盘或网络路径，选好镜像类型与压缩率；动手之前，界面会列出检测到的每个分区及其格式、容量和可用空间。</figcaption>
           </figure>
           <figure>
-            <a class="shot-link" href="../../assets/img/onekey-backup-driver.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/onekey-backup-driver.webp"><img src="../../assets/img/onekey-backup-driver.png" alt="一键装机备份中心驱动程序页：重装系统前导出第三方驱动，重装后从 .inf 目录还原" width="820" height="740" loading="lazy"></picture></a>
-            <figcaption><b>备份中心 · 驱动程序</b>重装前把第三方驱动导出，装完再从 .inf 目录还原。Windows 自带驱动自动跳过，导出通常 1~5 分钟。</figcaption>
+            <a class="shot-link" href="../../assets/img/onekey-install.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/onekey-install.webp"><img src="../../assets/img/onekey-install.png" alt="一键装机还原页：镜像文件路径、镜像类型，以及检测到的每个分区及其格式、容量与可用空间" width="560" height="400" loading="lazy"></picture></a>
+            <figcaption><b>一键装机还原</b>选好镜像与目标分区，点开始安装即可。动手前先检查空间、分区与引导，UEFI+GPT 与 BIOS+MBR 自动识别。</figcaption>
           </figure>
         </div>
       </div>
@@ -165,13 +176,45 @@
           <details><summary>支持哪些镜像格式？</summary><p>WIM、ESD、GHO、ISO。WIM/ESD 可选择分卷，ISO 会自动挂载并扫描内部镜像供你选择。<a href="guide/#image">四种格式怎么选 →</a></p></details>
           <details><summary>电脑无法开机怎么办？</summary><p>可在另一台电脑上制作应急 PE U 盘，或把维护 PE 装进本机启动菜单，Windows 起不来时也能进入 PE 安装或备份。工具还能生成同时支持 BIOS 与 UEFI 启动的维护 ISO。<a href="guide/#boot">引导修复与应急 ISO →</a></p></details>
           <details><summary>会改主页或捆绑推广软件吗？</summary><p>不会。使用干净的系统镜像就不会修改主页、也不会安装推广软件——这也是选择干净镜像的意义。</p></details>
+          <details><summary>备份一定要重启吗？</summary><p>WIM、ESD 不需要。程序给卷打一个快照，在当前系统里就把运行中的系统备份完了，电脑全程可用。GHO 镜像与追加映像仍然走 PE；热备份起不来时也会问你要不要改走这条路。<a href="guide/#hotbackup">热备份的条件 →</a></p></details>
           <details><summary>能无人值守自动安装吗？</summary><p>可以。支持全程自动化、无需人工干预，并可在完成后自动重启。</p></details>
           <details><summary>手动备份会用 Robocopy 吗？</summary><p>会。手动选择备份文件时，工具会调用系统自带的 Robocopy 来提速。</p></details>
         </div>
       </div>
     </section>
 
-    <section class="detail-section" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更新</span><h2 id="upd-title">更新日志</h2><p>当前版本 26.12.18.8。</p></div>
+        <details class="upd-fold">
+          <summary>3 个版本 &middot; 2026-12-17 &rarr; 2025-12-16</summary>
+          <div class="updates">
+            <div class="upd-item">
+              <div class="upd-date">2026-12-17</div>
+              <p><b>新增：</b>WIM / ESD 免重启热备份 —— 备份正在运行的系统不必再重启进 PE。</p>
+            </div>
+            <div class="upd-gap">中间的版本未逐条记录</div>
+            <div class="upd-item">
+              <div class="upd-date">2025-12-22</div>
+              <ol>
+                <li>新增功能：制作 ISO 镜像和应急 U 盘 PE 制作。</li>
+                <li>若干网友反馈问题修复。</li>
+              </ol>
+            </div>
+            <div class="upd-item">
+              <div class="upd-date">2025-12-16</div>
+              <ol>
+                <li>内置 kuer 大佬的 PE 升级到 19045.6575，并导入更多驱动等。</li>
+                <li>解决备份还原后，会多出一个虚拟盘符的问题。</li>
+                <li>其他优化细节若干。</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">下载一键装机与备份 — 免费</h2>
@@ -185,12 +228,12 @@
       </div>
     </section>
 
-    <section class="detail-section alt" aria-labelledby="rel-title">
+    <section class="detail-section" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
           <a class="rel-card" href="../robocopy-go/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>ReboCopy.Go+</h3><span>图形化文件复制与镜像</span></div><span class="go">&rarr;</span></a>
-          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>星火智运维自动巡检</h3><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>智运维自动巡检</h3><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>
     </section>

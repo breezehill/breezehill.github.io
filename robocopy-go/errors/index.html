@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/errors/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Robocopy Exit Codes Explained — 0–16 and Error 112">
   <meta property="og:description" content="Exit codes 0, 1, 2, 4, 8, 16 decoded, plus what error 112 (disk full) actually means for the files already copied.">
   <meta property="og:url" content="https://breezehill.github.io/robocopy-go/errors/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ReboCopy.Go+ — free Robocopy GUI for Windows">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robocopy Exit Codes Explained — 0–16 and Error 112">
+  <meta name="twitter:description" content="Exit codes 0, 1, 2, 4, 8, 16 decoded, plus what error 112 (disk full) actually means for the files already copied.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -38,7 +42,7 @@
         "url": "https://breezehill.github.io/robocopy-go/errors/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec-en.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
         "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
@@ -58,7 +62,8 @@
           { "@type": "Question", "name": "Why does Mirror mode always end with exit code 2?", "acceptedAnswer": { "@type": "Answer", "text": "Exit code 2 means extra files exist in the destination. In Mirror mode Robocopy tries to purge them, but some system folders such as System Volume Information cannot be removed even with /MIR and /XD, so the code stays 2." } },
           { "@type": "Question", "name": "What does exit code 16 mean?", "acceptedAnswer": { "@type": "Answer", "text": "16 or above is a serious error: the job did not finish. The exit code alone does not say why, so read the execution log — the failing path and reason are listed there." } },
           { "@type": "Question", "name": "Are the files already copied kept after error 112?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Files copied before the disk filled up stay on the destination. What is left is an incomplete destination folder, not an empty one." } },
-          { "@type": "Question", "name": "Does Robocopy retry files that are locked or in use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It retries a busy file a set number of times with a fixed wait between attempts; both values are configurable." } }
+          { "@type": "Question", "name": "Does Robocopy retry files that are locked or in use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It retries a busy file a set number of times with a fixed wait between attempts; both values are configurable." } },
+          { "@type": "Question", "name": "Is exit code 1 a problem?", "acceptedAnswer": { "@type": "Answer", "text": "No. 1 means files were copied, which is the normal result of a working job. Anything from 0 to 7 counts as success; only 8 and above is a failure." } }
         ]
       }
     ]

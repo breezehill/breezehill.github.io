@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/robocopy-go/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="ReboCopy.Go+ — 免费 Robocopy GUI 图形界面">
   <meta property="og:description" content="免费 Robocopy GUI：选好目录、选好模式，执行前预览每一条命令，基于系统自带的 robocopy.exe。">
   <meta property="og:url" content="https://breezehill.github.io/zh/robocopy-go/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ReboCopy.Go+ — 免费 Robocopy GUI 图形界面">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReboCopy.Go+ — 免费 Robocopy GUI 图形界面">
+  <meta name="twitter:description" content="免费 Robocopy GUI：选好目录、选好模式，执行前预览每一条命令，基于系统自带的 robocopy.exe。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-robocopy.jpg">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/detail.css">
@@ -36,6 +40,8 @@
         "name": "ReboCopy.Go+",
         "operatingSystem": "Windows",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-18",
+        "inLanguage": "zh-CN",
         "description": "免费 Robocopy GUI（Robocopy 图形界面），基于 Windows 自带 robocopy.exe，支持复制、镜像、移动与仅建目录，命令预览、实时进度与执行日志。",
         "url": "https://breezehill.github.io/zh/robocopy-go/",
         "image": "https://breezehill.github.io/assets/img/robocopy-exec.png",
@@ -58,7 +64,9 @@
           { "@type": "Question", "name": "拷贝完能自动关机吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。工具菜单里提供作业完成后关机、待机或休眠选项，适合夜间挂机。" } },
           { "@type": "Question", "name": "能设成每天自动备份吗？", "acceptedAnswer": { "@type": "Answer", "text": "能。工具菜单 →「计划任务…」点「新建」，选「每天」并填时间（如 02:30），再点「使用当前作业配置」把源、目的、模式存成快照。计划到点自己跑，失败可按设置重试，结果通过托盘气泡或 Webhook 告诉你。" } },
           { "@type": "Question", "name": "无人值守跑镜像会不会误删？", "acceptedAnswer": { "@type": "Answer", "text": "不会悄悄发生。镜像和移动属于破坏性操作，默认禁止无人值守执行，必须在计划里勾选并二次确认。此外错过策略里超过 24 小时的不补跑，避免开机突然全盘镜像。" } },
-          { "@type": "Question", "name": "支持多线程复制吗？", "acceptedAnswer": { "@type": "Answer", "text": "支持。默认 8 线程（/MT:8），在多数磁盘上比较均衡，可按硬件情况调整。" } }
+          { "@type": "Question", "name": "支持多线程复制吗？", "acceptedAnswer": { "@type": "Answer", "text": "支持。默认 8 线程（/MT:8），在多数磁盘上比较均衡，可按硬件情况调整。" } },
+          { "@type": "Question", "name": "功能参数被调乱了怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "点工具菜单里的「恢复初始化默认功能选项」，即可还原默认参数。" } },
+          { "@type": "Question", "name": "为什么镜像／移动会弹确认？", "acceptedAnswer": { "@type": "Answer", "text": "因为这两种模式会删除目标里的文件。电脑有价、数据无价，多一次保护总是好的。若你接受风险，可在工具菜单里关闭提示。" } }
         ]
       }
     ]
@@ -111,7 +119,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../assets/img/robocopy-exec.webp"><img src="../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 免费 Robocopy GUI 主界面：源目录与目的目录、镜像模式与底部执行日志" width="641" height="623"></picture>
+          <picture><source type="image/webp" srcset="../../assets/img/robocopy-exec.webp"><img fetchpriority="high" src="../../assets/img/robocopy-exec.png" alt="ReboCopy.Go+ 免费 Robocopy GUI 主界面：源目录与目的目录、镜像模式与底部执行日志" width="641" height="623"></picture>
         </div>
       </div>
     </section>
@@ -198,7 +206,28 @@
       </div>
     </section>
 
-    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
+    <section class="detail-section alt" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">更新</span><h2 id="upd-title">更新日志</h2><p>按日期倒序，最近的排在最前。</p></div>
+        <details class="upd-fold">
+          <summary>9 个版本 &middot; 2026-12-17 &rarr; 2012-10-16</summary>
+          <div class="updates">
+            <div class="upd-item"><div class="upd-date">2026-12-17</div><ol><li><b>新增：</b>计划任务功能。</li><li>修正点击「开始」后，路径处选中焦点未被取消的问题；并再次修正自适应英文版界面若干处。</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-12-02</div><p>修正公众号网友「嘟嘟咚恰恰」反馈的问题：目的地目录不存在时，长路径创建失败。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-30</div><p>帮助菜单下新增「本机一键体检」功能；另有大量细节修正。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-12</div><p>适配英文版 Windows；修正网友 wdh 反馈的 DPI 显示错乱问题。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-09</div><p>大量细节补全，窗口微调。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-11-06</div><p>有作业失败时，提取失败的文件信息并弹窗提醒。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-10-30</div><p>修复公众号网友 cc 反馈的问题：在 Server 2008 R2 系统里日志会乱码。</p></div>
+            <div class="upd-item"><div class="upd-date">2026-10-29</div><ol><li>恢复作业进度条，修正退出码的解析。</li><li>法律合规性自检处理：不再随程序分发微软的 robocopy.exe，只调用系统内带的版本。</li><li>细节优化。</li></ol></div>
+            <div class="upd-gap">中间的版本未逐条记录</div>
+            <div class="upd-item"><div class="upd-date">2012-10-16</div><p>「源目录」「目的地」可直接点击，进入对应目录（目录实际存在时）；新增拷贝稳定性校验。</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">下载 ReboCopy.Go+ — 免费</h2>
@@ -213,11 +242,11 @@
       </div>
     </section>
 
-    <section class="detail-section" aria-labelledby="rel-title">
+    <section class="detail-section alt" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">
-          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>星火智运维自动巡检</h3><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>智运维自动巡检</h3><span>主动监控与多路告警</span></div><span class="go">&rarr;</span></a>
           <a class="rel-card" href="../onekey-deploy/"><picture><source type="image/webp" srcset="../../assets/img/logo.webp"><img src="../../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>智运维一键装机与备份</h3><span>系统镜像与部署</span></div><span class="go">&rarr;</span></a>
         </div>
       </div>

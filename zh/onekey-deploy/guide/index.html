@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>智运维一键装机与备份使用说明 — PE 与 Windows 的区别、镜像格式、错误码 | 星火智运维</title>
-  <meta name="description" content="一键装机与备份到底怎么工作：同一个「开始」按钮在 Windows 和 PE 里做的事完全不同、WIM/ESD/GHO/ISO 该怎么选、还原前 8 项拦截提示、引导修复与 PE 装进启动菜单、应急 ISO，以及错误代码 0X000009 是什么意思。">
+  <meta name="description" content="一键装机与备份到底怎么工作：同一个「开始」按钮在 Windows 和 PE 里做的事完全不同、WIM/ESD 可以免重启热备份、WIM/ESD/GHO/ISO 该怎么选、还原前 8 项拦截提示、引导修复与应急 ISO，以及错误代码 0X000009 是什么意思。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#06182b">
   <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
@@ -15,6 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/onekey-deploy/guide/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="星火智运维 Spark SmartOps">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="智运维一键装机与备份使用说明">
   <meta property="og:description" content="Windows 与 PE 的区别、四种镜像格式、还原前的 8 项拦截、引导修复与应急 ISO，以及出现错误码时该怎么办。">
   <meta property="og:url" content="https://breezehill.github.io/zh/onekey-deploy/guide/">
@@ -24,6 +26,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="星火智运维一键装机与备份 — 安装、还原与系统备份">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智运维一键装机与备份使用说明">
+  <meta name="twitter:description" content="Windows 与 PE 的区别、四种镜像格式、还原前的 8 项拦截、引导修复与应急 ISO，以及出现错误码时该怎么办。">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-onekey.jpg">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/detail.css">
@@ -38,7 +42,7 @@
         "url": "https://breezehill.github.io/zh/onekey-deploy/guide/",
         "image": "https://breezehill.github.io/assets/img/onekey-install.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "inLanguage": "zh-CN",
         "author": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
         "publisher": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
@@ -56,10 +60,11 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "一定要进 PE 才能用吗？", "acceptedAnswer": { "@type": "Answer", "text": "不一定。在 Windows 里它只把任务记进一个任务文件、加一条启动项，然后重启进 PE，所以这条路需要随包的 PE 文件。从 PE 启动时，imagex、dism 或 ghost 会立刻写盘。缺少 PE 文件时仍然可以浏览镜像、准备重启任务，但会拒绝开始备份或还原。" } },
-          { "@type": "Question", "name": "部署完之后分区根目录多了两个奇怪的文件？", "acceptedAnswer": { "@type": "Answer", "text": "目标分区和镜像分区根目录会各多出一个隐藏、系统、只读的标记文件，记录分区身份，好让 PE 侧在盘符变动后仍然认得同一个卷。不要删除它们。" } },
-          { "@type": "Question", "name": "错误代码 0X000009 是什么意思？", "acceptedAnswer": { "@type": "Answer", "text": "还原或安装失败时唯一会弹出的提示。界面上故意不打印盘符、退出码和日志开关，细节写到后台日志里。按弹窗上的指引到微信公众号「星火智运维」反馈这个代码即可，凭代码可以查回具体记录。" } },
+          { "@type": "Question", "name": "部署完分区根目录多了两个奇怪的文件？", "acceptedAnswer": { "@type": "Answer", "text": "目标分区和镜像分区根目录会各多出一个隐藏、系统、只读的标记文件，记录分区身份，好让 PE 侧在盘符变动后仍然认得同一个卷。不要删除它们。" } },
+          { "@type": "Question", "name": "0X000009 是什么？", "acceptedAnswer": { "@type": "Answer", "text": "还原或安装失败时唯一会弹出的提示。界面上故意不打印盘符、退出码和日志开关，细节写到后台日志里。按弹窗上的指引到微信公众号「星火智运维」反馈这个代码即可，凭代码可以查回具体记录。" } },
           { "@type": "Question", "name": "还原之后会不会开不了机？", "acceptedAnswer": { "@type": "Answer", "text": "还原之后会自动修复引导记录：UEFI+GPT 重建 BCD，BIOS+MBR 重写 boot.ini。如果还是起不来，进 PE 再执行一次引导修复：智能修复保留现有启动项，全新重置清空后重建。" } },
-          { "@type": "Question", "name": "能装哪些版本的 Windows？", "acceptedAnswer": { "@type": "Answer", "text": "程序本身运行在 Windows 7 及以上的 32/64 位系统上。能装什么完全取决于镜像：WIM/ESD 装 Windows 10、11，老系统走 GHO。工具不改镜像内容，所以干净的镜像装出来就是干净的系统。" } }
+          { "@type": "Question", "name": "能装哪些版本的 Windows？", "acceptedAnswer": { "@type": "Answer", "text": "程序本身运行在 Windows 7 及以上的 32/64 位系统上。能装什么完全取决于镜像：WIM/ESD 装 Windows 10、11，老系统走 GHO。工具不改镜像内容，所以干净的镜像装出来就是干净的系统。" } },
+          { "@type": "Question", "name": "64 位系统上还在用 32 位 Ghost 吗？", "acceptedAnswer": { "@type": "Answer", "text": "没有 64 位 Ghost 包时会回落到内置的 32 位 Ghost，能用，但在大分区上明显更慢。走 dism 的 WIM/ESD 不受影响。" } }
         ]
       }
     ]
@@ -99,10 +104,11 @@
       <div class="wrap">
         <div>
           <span class="dhero-tag">使用说明 · 一键装机</span>
-          <h1 id="dtitle">一键装机与备份使用说明</h1>
-          <p class="dhero-sub">按钮上都写着「开始」，但接下来发生什么取决于你在哪运行：从 PE 启动就立刻写盘，从 Windows 启动则只是留下一个任务然后重启。这份说明讲清楚这个区别、四种镜像格式、哪些检查会拦住你，以及弹出错误码之后该怎么办。</p>
+          <h1 id="dtitle">智运维一键装机与备份使用说明</h1>
+          <p class="dhero-sub">按钮上都写着「开始」，但接下来发生什么取决于你在哪运行：从 PE 启动就立刻写盘，从 Windows 启动通常是留下一个任务然后重启 —— 只有备份 WIM/ESD 例外，它可以在当前系统里直接做完，不用重启。这份说明讲清楚这个区别、四种镜像格式、哪些检查会拦住你，以及弹出错误码之后该怎么办。</p>
           <div class="dhero-actions">
             <a class="btn btn-primary" href="#modes">Windows 还是 PE？</a>
+            <a class="btn btn-ghost" href="#hotbackup">能免重启吗？</a>
             <a class="btn btn-ghost" href="#restore">为什么被拦住</a>
           </div>
           <dl class="dhero-meta">
@@ -112,26 +118,27 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../../assets/img/onekey-install.webp"><img src="../../../assets/img/onekey-install.png" alt="智运维一键装机与备份主窗口：镜像路径、分区列表与开始按钮" width="559" height="399"></picture>
+          <picture><source type="image/webp" srcset="../../../assets/img/onekey-install.webp"><img src="../../../assets/img/onekey-install.png" alt="智运维一键装机与备份主窗口：镜像路径、分区列表与开始按钮" width="560" height="400"></picture>
         </div>
       </div>
     </section>
 
     <section class="detail-section" id="modes" aria-labelledby="modes-title">
       <div class="wrap">
-        <div class="section-head"><span class="section-kicker">从这开始</span><h2 id="modes-title">Windows 还是 PE —— 两件不同的事</h2><p>按钮上写的都是「开始」，但接下来发生什么取决于你在哪运行 —— 这是动手之前唯一必须先搞明白的一点。</p></div>
+        <div class="section-head"><span class="section-kicker">从这开始</span><h2 id="modes-title">Windows 还是 PE —— 三件不同的事</h2><p>按钮上写的都是「开始」，但接下来发生什么取决于你在哪运行 —— 这是动手之前唯一必须先搞明白的一点。</p></div>
         <div class="cfg-wrap">
           <table class="cfg-table">
             <caption class="sr-only">在 Windows 里运行与在 PE 里运行的区别</caption>
             <thead><tr><th scope="col">在哪里运行</th><th scope="col">实际发生什么</th><th scope="col">前提</th></tr></thead>
             <tbody>
-              <tr><td><code>Windows</code>（正常桌面）</td><td>程序先把这次要做的事写进系统盘根目录的一个任务文件，加一条启动项，然后重启进入 PE 才真正干活。此时目标分区一个字节都没动 —— 如果上一次留下的任务文件还在，程序会检测到，并问你是删除它、跳过，还是撤销上一次的任务。</td><td>随包的 PE 文件</td></tr>
-              <tr><td><code>WinPE</code>（U 盘或 ISO）</td><td>imagex / dism / ghost 立即执行，带进度条和完成页。真正碰磁盘的是这条路。</td><td>可见磁盘上有一个镜像</td></tr>
+              <tr><td><code>Windows</code> —— 安装或还原</td><td>程序先把这次要做的事写进系统盘根目录的一个任务文件，加一条启动项，然后重启进入 PE 才真正干活。此时目标分区一个字节都没动 —— 如果上一次留下的任务文件还在，程序会检测到，并问你是删除它、跳过，还是撤销上一次的任务。</td><td>随包的 PE 文件</td></tr>
+              <tr><td><code>Windows</code> —— 备份成 <code>.wim</code> / <code>.esd</code></td><td>不重启。程序给卷打一个快照，把正在运行的系统直接打包成镜像，电脑全程可用。这条是<a href="#hotbackup">热备份</a>；起不来时会问你要不要改走 PE。</td><td>Vista 及以上，镜像放在另一个分区</td></tr>
+              <tr><td><code>WinPE</code> —— U 盘或 ISO</td><td>imagex / dism / ghost 立即执行，带进度条和完成页。真正碰磁盘的是这条路，冷备份也只有这一条。</td><td>可见磁盘上有一个镜像</td></tr>
             </tbody>
           </table>
         </div>
         <p class="cfg-hint">表格可左右滑动查看 →</p>
-        <p class="ec-note is-warn"><b>没有 PE 文件时，Windows 下只能「准备」，不能「还原」。</b>如果缺少随包的 PE 文件，程序会停在「未发现PE文件，不支持Windows下备份还原！」。浏览镜像、准备重启任务仍然可用。请使用完整版本，或者直接进 PE 里运行。</p>
+        <p class="ec-note is-warn"><b>没有 PE 文件时，Windows 下只能「准备」，不能安装或还原。</b>如果缺少随包的 PE 文件，程序会停在「未发现PE文件，不支持Windows下备份还原！」。浏览镜像、准备重启任务仍然可用。这道检查在选路线之前就执行，所以热备份也要求 PE 文件在场 —— 它是热备份失败时的落脚点。请使用完整版本，或者直接进 PE 里运行。</p>
       </div>
     </section>
 
@@ -204,7 +211,46 @@
       </div>
     </section>
 
-    <section class="detail-section" id="boot" aria-labelledby="boot-title">
+    <section class="detail-section" id="hotbackup" aria-labelledby="hot-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">免重启</span><h2 id="hot-title">热备份 —— 不重启，直接备份系统</h2><p>备份 WIM、ESD 镜像不必再让电脑重启进 PE。</p></div>
+        <p class="detail-lead">目标文件是 <code>.wim</code> 或 <code>.esd</code> 时，程序可以给卷打一个快照，然后在当前系统里直接把正在运行的系统打包成镜像。快照是某一时刻的一致视图，所以边用边备份也不会得到自相矛盾的镜像 —— 而且整个过程电脑照常使用。产出的镜像和 PE 那条路是同一类东西，还原步骤也一样。</p>
+        <h3 class="cfg-sub">什么时候会走热备份</h3>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">热备份依赖的条件</caption>
+            <thead><tr><th scope="col">条件</th><th scope="col">为什么</th></tr></thead>
+            <tbody>
+              <tr><td>镜像格式是 <code>.wim</code> 或 <code>.esd</code></td><td>热备份是文件级捕获，不是按扇区克隆。<code>.gho</code> 是按扇区克隆的格式，允许它只会写成一个扩展名是 <code>.gho</code>、内容却不是 Ghost 镜像的假文件，所以直接拒绝，而不是将就。</td></tr>
+              <tr><td>备份模式是<b>新建映像</b></td><td>追加映像暂不支持热备份，仍然走 PE。</td></tr>
+              <tr><td>Vista 及以上</td><td>卷影快照是 Vista 才有的能力。</td></tr>
+              <tr><td>镜像与源分区不在同一分区</td><td>没法给一个卷打快照、再把结果写回同一个卷。</td></tr>
+              <tr><td>目标分区剩余空间够</td><td>按你选的压缩档位估算，另加约 1 GB 余量。</td></tr>
+              <tr><td>源分区还有富余空间</td><td>快照的差异数据写在源分区自己身上，至少要留「2 GB」和「已用空间 10%」里较大的那个。</td></tr>
+              <tr><td>卷影复制服务可用</td><td>服务被禁用或起不来时，热备份会被跳过，而不是硬试一次。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
+        <h3 class="cfg-sub">一个问题，三个答案</h3>
+        <p class="detail-lead">真正动手之前，程序先问你走哪条路，并记住这次的选择，下次备份就不再问。</p>
+        <div class="cfg-wrap">
+          <table class="cfg-table">
+            <caption class="sr-only">备份前的三态确认</caption>
+            <thead><tr><th scope="col">你的选择</th><th scope="col">结果</th></tr></thead>
+            <tbody>
+              <tr><td><b>是</b></td><td>在当前系统里直接做完热备份。完成提示会明确告诉你不用重启 —— 这条路故意忽略「执行完毕重启」那个勾选，勾上了也不会因此重启。</td></tr>
+              <tr><td><b>否</b></td><td>改为重启进入 PE 执行冷备份，和安装、还原那条路完全一样。</td></tr>
+              <tr><td><b>取消</b></td><td>返回，什么都不写，也不重启。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cfg-hint">表格可左右滑动查看 →</p>
+        <p class="ec-note"><b>失败了还会再问你一次。</b>半截镜像会被删掉，不会留下一个看着像备份成功的坏文件 —— 但只在这次确实开始写的时候才删，同一个路径上原来那份好的镜像，不会因为一次根本没写成的失败而被误删。然后你选：改为重启进 PE 做冷备份，还是放弃这次备份。</p>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="boot" aria-labelledby="boot-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">救援</span><h2 id="boot-title">引导修复、PE 进启动菜单与应急 ISO</h2></div>
         <h3 class="cfg-sub">引导下拉框</h3>
@@ -228,7 +274,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" id="fail" aria-labelledby="fail-title">
+    <section class="detail-section" id="fail" aria-labelledby="fail-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">排查</span><h2 id="fail-title">弹出错误码的时候</h2></div>
         <p class="detail-lead">失败时只报一个代码和一个反馈去处 —— 这是有意设计，不是漏写。</p>
@@ -247,7 +293,7 @@
       </div>
     </section>
 
-    <section class="detail-section" aria-labelledby="faq-title">
+    <section class="detail-section alt" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">常见问题</span><h2 id="faq-title">你可能想问的</h2></div>
         <div class="faq">
@@ -262,7 +308,7 @@
       </div>
     </section>
 
-    <section class="detail-section alt" id="download" aria-labelledby="dl-title">
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
       <div class="wrap">
         <div class="dl-block">
           <h2 id="dl-title">下载智运维一键装机与备份 — 免费</h2>
@@ -275,7 +321,7 @@
       </div>
     </section>
 
-    <section class="detail-section" aria-labelledby="rel-title">
+    <section class="detail-section alt" aria-labelledby="rel-title">
       <div class="wrap">
         <div class="section-head"><span class="section-kicker">更多工具</span><h2 id="rel-title">你可能也需要</h2></div>
         <div class="related">

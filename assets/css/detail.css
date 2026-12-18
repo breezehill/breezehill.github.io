@@ -113,6 +113,49 @@
 .rel-card span { font-size: 13px; color: var(--muted); }
 .rel-card .go { margin-left: auto; color: var(--gold-ink); font-size: 20px; }
 
+/* ---------- 更新日志（按日期分组，卡片） ---------- */
+.updates {
+  max-width: 800px; margin: 0 auto; padding: 8px 34px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.upd-item { display: grid; grid-template-columns: 104px 1fr; gap: 26px; padding: 20px 0; border-top: 1px solid var(--line); }
+.upd-item:first-child { border-top: 0; }
+.upd-item:last-child { border-bottom: 0; }
+.upd-date {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px; font-weight: 600; color: var(--navy-800); letter-spacing: .2px; padding-top: 3px;
+}
+.upd-item ol, .upd-item p { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+.upd-item ol { padding-left: 19px; }
+.upd-item li + li { margin-top: 5px; }
+.upd-item b { color: var(--navy-900); font-weight: 600; }
+.upd-gap { padding: 15px 0 15px 130px; font-size: 13px; color: var(--muted); }
+
+/* 更新日志整体默认折叠：内容完整留在 HTML 里，可被索引，点开即见 */
+.upd-fold { max-width: 800px; margin: 0 auto; }
+.upd-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 11px;
+  padding: 18px 34px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  font-size: 14px; font-weight: 600; color: var(--navy-800);
+}
+.upd-fold > summary::-webkit-details-marker { display: none; }
+.upd-fold > summary::before {
+  content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px;
+  border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.upd-fold[open] > summary::before { transform: rotate(-135deg); margin-top: 3px; }
+.upd-fold > summary:hover { color: var(--navy-900); }
+.upd-fold > summary:focus-visible { outline: 2px solid var(--navy-700); outline-offset: 3px; }
+.upd-fold[open] > summary {
+  border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; border-bottom-color: transparent;
+}
+.upd-fold > .updates {
+  border-radius: 0 0 var(--radius) var(--radius); border-top-color: transparent; margin-top: -1px;
+}
+
 @media (max-width: 860px) {
   .dhero .wrap { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 52px; }
   .dhero-art img { max-width: 280px; }
@@ -126,6 +169,11 @@
   .steps li::before { left: 16px; top: 18px; }
   .dl-block { padding: 26px 20px; }
   .dl-block .btn { width: 100%; }
+  .updates { padding: 4px 20px; }
+  .upd-item { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  .upd-date { padding-top: 0; }
+  .upd-gap { padding: 13px 0; }
+  .upd-fold > summary { padding: 16px 20px; }
 }
 
 /* --- Real interface gallery (multiple window shots) --- */
