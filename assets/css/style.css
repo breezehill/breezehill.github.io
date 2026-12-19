@@ -335,6 +335,7 @@ button { font: inherit; }
   .hero-orbit.o1 { right: 4%; }
   .hero-orbit.o2 { left: 2%; }
   .tool-card { grid-template-columns: 1fr; gap: 28px; padding: 30px; }
+  .tool-card.reverse { grid-template-columns: 1fr; }
   .tool-card.reverse .tool-media { order: 0; }
   .community-inner { grid-template-columns: 1fr; text-align: center; gap: 30px; }
   .qr-box { justify-self: center; }

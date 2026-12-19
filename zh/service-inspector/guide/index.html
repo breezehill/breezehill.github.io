@@ -42,7 +42,7 @@
         "url": "https://breezehill.github.io/zh/service-inspector/guide/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-19",
         "inLanguage": "zh-CN",
         "author": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
         "publisher": { "@type": "Organization", "name": "星火智运维", "url": "https://breezehill.github.io/zh/" },
@@ -117,7 +117,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../../assets/img/inspector-monitor.webp"><img src="../../../assets/img/inspector-monitor.png" alt="自动巡检程序「监控对象」页：资源列表、巡检节奏设置与 HTTPS 证书检查" width="794" height="671"></picture>
+          <picture><source type="image/webp" srcset="../../../assets/img/inspector-monitor.webp"><img src="../../../assets/img/inspector-monitor.png" alt="自动巡检程序「监控对象」页：资源列表、巡检节奏设置与 HTTPS 证书检查" width="800" height="788"></picture>
         </div>
       </div>
     </section>
@@ -127,7 +127,7 @@
         <div class="section-head"><span class="section-kicker">上手</span><h2 id="steps-title">三步让它跑起来</h2></div>
         <ol class="steps">
           <li><h3>exe 放到任意目录，以管理员身份运行</h3><p>首次运行会在 exe 旁边释放一份配置模板 <code>Serviceinspection.ini</code>，并弹出配置窗口。没有安装程序，也不往 Program Files 里写东西——INI 和 <code>Log</code> 目录都在 exe 所在文件夹。</p></li>
-          <li><h3>添加监控对象，选一种告警方式</h3><p>窗口有五个页签：监控对象、SNMP（可选）、告警方式、运行日志、运行状态。巡检节奏的几项设置就在「监控对象」页顶部。每个输入框都对应一个 INI 键，所以窗口和记事本改的是同一份配置。</p></li>
+          <li><h3>添加监控对象，选一种告警方式</h3><p>窗口有五个页签：监控对象、SNMP、告警方式、运行日志、运行状态。巡检节奏的几项设置就在「监控对象」页顶部。每个输入框都对应一个 INI 键，所以窗口和记事本改的是同一份配置。</p></li>
           <li><h3>点「保存并启动巡检」</h3><p>巡检立刻在后台开跑，保存不需要重启程序。在窗口外改的 INI，下一轮巡检生效。</p></li>
         </ol>
         <p class="ec-note"><b>命令行有四个入口。</b>不带参数=托盘主进程；<code>/inspection</code>=只跑巡检循环；<code>/config</code>=只开配置窗口；<code>/selftest</code>=在独立短命进程里跑一次自检。托盘菜单的「一键自检」用的就是最后这个，所以自检再慢也不会把图标卡住。</p>

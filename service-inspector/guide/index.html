@@ -42,7 +42,7 @@
         "url": "https://breezehill.github.io/service-inspector/guide/",
         "image": "https://breezehill.github.io/assets/img/inspector-monitor-en.png",
         "datePublished": "2026-12-16",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-19",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
         "publisher": { "@type": "Organization", "name": "Spark SmartOps", "url": "https://breezehill.github.io/" },
@@ -117,7 +117,7 @@
           </dl>
         </div>
         <div class="dhero-art">
-          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor-en.webp"><img src="../../assets/img/inspector-monitor-en.png" alt="Service Inspector Endpoints tab: resource list, schedule settings and HTTPS certificate checks" width="794" height="671"></picture>
+          <picture><source type="image/webp" srcset="../../assets/img/inspector-monitor-en.webp"><img src="../../assets/img/inspector-monitor-en.png" alt="Service Inspector Endpoints tab: resource list, schedule settings and HTTPS certificate checks" width="800" height="788"></picture>
         </div>
       </div>
     </section>
@@ -127,7 +127,7 @@
         <div class="section-head"><span class="section-kicker">Getting started</span><h2 id="steps-title">Three steps to a running inspection</h2></div>
         <ol class="steps">
           <li><h3>Drop the exe anywhere and run it as administrator</h3><p>On first launch it writes a template <code>Serviceinspection.ini</code> next to the executable and opens the configuration window. There is no installer and nothing is written to Program Files — the INI and the <code>Log</code> folder live beside the exe.</p></li>
-          <li><h3>Add targets and pick an alert channel</h3><p>The window has five tabs: Endpoints, SNMP (optional), Alerts, Log and Status. Schedule settings sit at the top of the Endpoints tab. Every field maps to one INI key, so the window and Notepad edit the same configuration.</p></li>
+          <li><h3>Add targets and pick an alert channel</h3><p>The window has five tabs: Endpoints, SNMP, Alerts, Log and Status. Schedule settings sit at the top of the Endpoints tab. Every field maps to one INI key, so the window and Notepad edit the same configuration.</p></li>
           <li><h3>Click "Save and start inspection"</h3><p>Monitoring starts immediately in the background. Saving does not need a restart, and edits made outside the window are picked up on the next round.</p></li>
         </ol>
         <p class="ec-note"><b>Command-line modes.</b> No argument starts the tray process; <code>/inspection</code> runs the inspection loop on its own; <code>/config</code> opens just the configuration window; <code>/selftest</code> runs a one-shot check in a separate short-lived process. The tray menu's "one-click self-test" uses the last one, which is why it never freezes the icon.</p>
