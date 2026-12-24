@@ -102,6 +102,8 @@
 
 /* 相关工具 */
 .related { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+/* 三张相关卡片：宽屏一行排开，否则会剩一张孤零零占半行 */
+.related.is-3 { grid-template-columns: repeat(3, 1fr); }
 .rel-card {
   display: flex; align-items: center; gap: 16px; padding: 22px; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -159,7 +161,7 @@
 @media (max-width: 860px) {
   .dhero .wrap { grid-template-columns: 1fr; gap: 34px; padding: 48px 0 52px; }
   .dhero-art img { max-width: 280px; }
-  .fgrid, .related { grid-template-columns: 1fr; }
+  .fgrid, .related, .related.is-3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .detail-section { padding: 48px 0; }

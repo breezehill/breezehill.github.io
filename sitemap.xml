@@ -6,7 +6,7 @@
 
   <url>
     <loc>https://breezehill.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/"/>
@@ -24,11 +24,15 @@
       <image:loc>https://breezehill.github.io/assets/img/onekey-install-en.png</image:loc>
       <image:title>OneKey Deploy and Backup installation window with disk list</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-builder-en.png</image:loc>
+      <image:title>FolderPack builder window with a source folder dropped in and the five setting tabs</image:title>
+    </image:image>
   </url>
 
   <url>
     <loc>https://breezehill.github.io/zh/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/"/>
@@ -45,6 +49,10 @@
     <image:image>
       <image:loc>https://breezehill.github.io/assets/img/onekey-install.png</image:loc>
       <image:title>一键装机与备份主界面：磁盘分区列表与安装选项</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-builder.png</image:loc>
+      <image:title>FolderPack 打包器主界面：源文件夹、输出路径与五个设置页签</image:title>
     </image:image>
   </url>
 
@@ -261,6 +269,50 @@
     <image:image>
       <image:loc>https://breezehill.github.io/assets/img/onekey-install.png</image:loc>
       <image:title>一键装机与备份主窗口：镜像路径、分区列表与开始按钮</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/folderpack/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/folderpack/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/folderpack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/folderpack/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-builder-en.png</image:loc>
+      <image:title>FolderPack Extraction and launch tab: source folder, output path and extract-to field</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-compress-en.png</image:loc>
+      <image:title>FolderPack Compression tab: Fast, Standard and Maximum levels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-arch-en.png</image:loc>
+      <image:title>FolderPack Architecture tab: 64-bit only, 32-bit only and dual builds</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://breezehill.github.io/zh/folderpack/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breezehill.github.io/folderpack/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/folderpack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/folderpack/"/>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-builder.png</image:loc>
+      <image:title>FolderPack 释放与启动页：源文件夹、输出路径与释放到目录</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-compress.png</image:loc>
+      <image:title>FolderPack 压缩页：快速、标准、极限三档</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://breezehill.github.io/assets/img/folderpack-arch.png</image:loc>
+      <image:title>FolderPack 架构页：仅 64 位、仅 32 位与双架构</image:title>
     </image:image>
   </url>
 </urlset>

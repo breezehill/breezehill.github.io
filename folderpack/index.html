@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolderPack — Turn a Folder into One Self-Extracting EXE (Free) | Spark SmartOps</title>
+  <meta name="description" content="A free Windows builder that turns any folder into one self-extracting EXE. Three compression levels, 32/64-bit or dual-architecture output, eight extraction options, presets. Open source, MIT.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#06182b">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://breezehill.github.io/folderpack/">
+  <link rel="alternate" hreflang="en" href="https://breezehill.github.io/folderpack/">
+  <link rel="alternate" hreflang="zh-CN" href="https://breezehill.github.io/zh/folderpack/">
+  <link rel="alternate" hreflang="x-default" href="https://breezehill.github.io/folderpack/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spark SmartOps">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="FolderPack — Turn a Folder into One Self-Extracting EXE">
+  <meta property="og:description" content="Drop a folder in, choose compression and architecture, get one EXE your user double-clicks. No installer, no runtime, nothing left on the system.">
+  <meta property="og:url" content="https://breezehill.github.io/folderpack/">
+  <meta property="og:image" content="https://breezehill.github.io/assets/img/og-folderpack.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FolderPack — free folder to self-extracting EXE builder for Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FolderPack — Turn a Folder into One Self-Extracting EXE">
+  <meta name="twitter:description" content="Drop a folder in, choose compression and architecture, get one EXE your user double-clicks. Open source, MIT.">
+  <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-folderpack.jpg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/detail.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "FolderPack",
+        "alternateName": "文件夹单文件打包器",
+        "operatingSystem": "Windows",
+        "applicationCategory": "DeveloperApplication",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en",
+        "description": "A free Windows builder that turns a folder into a single self-extracting EXE: three compression levels (deflate and solid LZMA), 32-bit, 64-bit or dual-architecture output, eight extraction options, named presets and automatic settings.",
+        "url": "https://breezehill.github.io/folderpack/",
+        "image": "https://breezehill.github.io/assets/img/folderpack-builder-en.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://github.com/breezehill/FolderPack/blob/main/LICENSE",
+        "softwareVersion": "1.1.0",
+        "downloadUrl": "https://github.com/breezehill/FolderPack/releases/latest",
+        "codeRepository": "https://github.com/breezehill/FolderPack",
+        "featureList": ["Folder to one self-extracting EXE", "Three compression levels incl. solid LZMA", "32-bit / 64-bit / dual-architecture output", "Eight extraction options", "Run a program after extraction", "Named presets and automatic settings", "Custom icon and version info on the EXE", "Open source (MIT)"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://breezehill.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "FolderPack", "item": "https://breezehill.github.io/folderpack/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is a single-file package?", "acceptedAnswer": { "@type": "Answer", "text": "One EXE that carries your whole folder inside it. Your user double-clicks it, the files are unpacked where you configured them to go, and optionally your program starts. No installer framework and no separate archive to unzip first." } },
+          { "@type": "Question", "name": "Do my users need to install anything first?", "acceptedAnswer": { "@type": "Answer", "text": "No. The package is a plain Win32 program with no runtime to install: no .NET, no VC++ redistributable, no browser engine. Windows 7 and later can run it." } },
+          { "@type": "Question", "name": "How much smaller does it make my folder?", "acceptedAnswer": { "@type": "Answer", "text": "The Standard level is 24 to 34 percent smaller than the Fast level on real folders, and Fast is already deflate. Content that is already compressed, such as photos, video and installers, gains much less, and FolderPack stores incompressible files as-is instead of letting them grow." } },
+          { "@type": "Question", "name": "32-bit, 64-bit or dual?", "acceptedAnswer": { "@type": "Answer", "text": "64-bit only is the default and gives the smallest, quickest-starting package, but it will not open on 32-bit Windows. 32-bit only opens everywhere. Dual builds a 32-bit shell that starts your 32-bit program on 32-bit Windows and your 64-bit program on 64-bit Windows." } },
+          { "@type": "Question", "name": "Will Windows warn about the package?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, once. FolderPack does not sign anything, so SmartScreen shows an unknown-publisher prompt the first time. Signing the finished EXE with your own certificate works: the unpacker reads the PE certificate table and still finds the archive after the signature is appended." } },
+          { "@type": "Question", "name": "What if the target folder already contains the same files?", "acceptedAnswer": { "@type": "Answer", "text": "They are overwritten by default, read-only files included. Untick Overwrite existing files to skip them instead. Nothing is backed up either way, so a package cannot be used to roll back an upgrade." } },
+          { "@type": "Question", "name": "Can the package install silently?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tick Silent extraction and the progress window never appears; only a failure brings it back. Run the package with /no-run to unpack without starting the program, or /dir=<path> to override the target folder." } },
+          { "@type": "Question", "name": "Can I put my own icon and version info on the EXE?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Appearance tab accepts an .ico or any Windows executable for the icon, and any executable for the version resource, so the file's properties show your product name, version and company instead of the default." } },
+          { "@type": "Question", "name": "Is it open source?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, under the MIT licence, with the full source on GitHub. The brand assets, meaning the name, logo and WeChat QR code, stay with the publisher; replace those if you ship your own build." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="36" height="36"></picture>
+        <span class="brand-text"><span class="brand-name">Spark SmartOps</span><span class="brand-sub">Free IT Tools</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../#tools">Tools</a><a href="../#community">WeChat</a><a href="../#about">About</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="../zh/folderpack/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation"><span></span></button>
+    </div>
+  </header>
+
+  <nav class="crumb" aria-label="Breadcrumb">
+    <div class="wrap">
+      <a href="../">Home</a><span class="sep">/</span>
+      <a href="../#tools">Tools</a><span class="sep">/</span>
+      <span class="current">FolderPack</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="dhero" aria-labelledby="dtitle">
+      <div class="wrap">
+        <div>
+          <span class="dhero-tag">Packaging · Free · Open source</span>
+          <h1 id="dtitle">FolderPack</h1>
+          <p class="dhero-sub">Hand someone a folder as a ZIP and you also have to explain where to unzip it, what to run first and why it will not start. FolderPack gives you one EXE instead: drop the folder in, say where it should land, press Build. Your user double-clicks, and it is there.</p>
+          <div class="dhero-actions">
+            <a class="btn btn-primary" href="#download">Download free</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <dl class="dhero-meta">
+            <div><dt>Platform</dt><dd>Windows 7+</dd></div>
+            <div><dt>Licence</dt><dd>MIT, source on GitHub</dd></div>
+            <div><dt>Output</dt><dd>One .exe, 1.71 MB builder</dd></div>
+          </dl>
+        </div>
+        <div class="dhero-art">
+          <picture><source type="image/webp" srcset="../assets/img/folderpack-builder-en.webp"><img fetchpriority="high" src="../assets/img/folderpack-builder-en.png" alt="FolderPack builder window with a source folder dropped in, the output file path and the five tabs Compression, Extraction and launch, Extraction options, Appearance and Architecture" width="986" height="715"></picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="why-title">Overview</h2>
+        <p class="detail-lead">FolderPack compresses a folder into a single self-extracting EXE. The extractor is welded to the front of the archive, so the finished file is both the installer and the payload: no framework, no setup script, no companion <code>.zip</code> that can be separated from its instructions. The builder itself is one 1.71 MB executable drawn with Win32 and GDI+ — no MFC, no Qt, no .NET, no embedded browser.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> Three compression levels</h3><p><strong>Fast</strong> uses deflate, one independent stream per file: quickest to build, easiest on memory. <strong>Standard</strong>, the default, packs the whole folder into one solid LZMA stream. <strong>Maximum</strong> widens the dictionary to 32 MB. On real folders Standard comes out 24–34% smaller than Fast, while Maximum saves only another 0.03–0.7% — which is why Standard stays the default.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> One stream, not many</h3><p>Files are sorted by extension before being joined, so neighbours share the same dictionary window. The x86 filter is applied per file, only to PE images. Anything that will not compress — photos, video, random data — goes to a stored region instead of being inflated.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Three architecture options</h3><p><strong>64-bit only</strong> is the smallest and starts fastest. <strong>32-bit only</strong> opens on any Windows, with the usual 4 GB per-process ceiling. <strong>Dual</strong> ships a 32-bit shell that starts your 32-bit program on 32-bit Windows and your 64-bit program on 64-bit Windows. A stub of the wrong bitness is rejected while building, not on your user's machine.</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> Eight extraction options</h3><p>Ask for administrator rights, extract silently, overwrite or keep existing files, delete the extracted files after your program exits, drop a desktop or Start-menu shortcut, hide the folder, hide the files. They are stored inside the EXE and change neither its size nor the build time.</p></div>
+          <div class="fcard"><h3><span class="ico">5</span> Presets that remember everything</h3><p>Save a whole set of parameters under a name and switch between products in one click. Every field, the selected tab and the active preset are written to <code>settings.ini</code> about 0.7 s after you change them, so the next launch opens exactly where you left off.</p></div>
+          <div class="fcard"><h3><span class="ico">6</span> Integrity you can check</h3><p>Three levels of CRC, original timestamps and attributes restored on extraction, read-only targets overwritten rather than failed. Append a signature with <code>signtool</code> and the package still unpacks, because the runtime reads the PE certificate table to find the archive behind it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Getting started</span><h2 id="how-title">Three steps to one file</h2><p>The window is one screen high; the source folder and the output path never scroll away.</p></div>
+        <ol class="steps">
+          <li><h3>Drop the folder in</h3><p>Drag a folder anywhere onto the window, or click the dashed box. File count and size appear immediately, and symbolic links and junctions are skipped. The output path defaults to <code>&lt;folder&gt;_Setup.exe</code> next to the folder.</p></li>
+          <li><h3>Say where it lands</h3><p>Pick a common location from the arrow on the right — Desktop, Downloads, Documents, <code>%LOCALAPPDATA%</code>, either Program Files, <code>%ProgramData%</code>, a disk — or type a path with environment variables in it. Leave it empty and the package unpacks into a folder named after the EXE, right beside it. Tick <em>Run a program after extraction</em> if the package should start something when it is done.</p></li>
+          <li><h3>Build, then build again</h3><p>Press ▶ Build package. The footer turns into Close / Open folder / Rebuild / Run, so changing a file in the folder and producing a new build is two clicks rather than a restart.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="shot-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Interface</span><h2 id="shot-title">One window, five tabs</h2></div>
+        <p class="shot-cap">Source folder and output stay on top; everything else is folded into tabs, so the window never jumps around as you work.</p>
+        <div class="shot-grid">
+          <figure>
+            <a class="shot-link" href="../assets/img/folderpack-builder-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/folderpack-builder-en.webp"><img src="../assets/img/folderpack-builder-en.png" alt="FolderPack on the Extraction and launch tab: source folder card showing 18 files and 487.3 KB, output path, extract-to field and the run-after-extraction program row" width="986" height="715" loading="lazy"></picture></a>
+            <figcaption><b>Extraction &amp; launch</b>The tab that opens first, because it is the one you actually have to answer: where the files go, and whether something should start afterwards. The arrow on the right of the target field lists common locations with the free space on each.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot-link" href="../assets/img/folderpack-compress-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/folderpack-compress-en.webp"><img src="../assets/img/folderpack-compress-en.png" alt="FolderPack Compression tab with the Fast, Standard and Maximum capsules, Standard selected, and three lines explaining solid stream, integrity and size estimate" width="986" height="715" loading="lazy"></picture></a>
+            <figcaption><b>Compression</b>Three capsules, and one line that says what the current one costs you: Standard is 25–33% smaller than Fast on the sample folders used here. The three lines underneath explain the solid stream, the checksums and what compresses well.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot-link" href="../assets/img/folderpack-arch-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/folderpack-arch-en.webp"><img src="../assets/img/folderpack-arch-en.png" alt="FolderPack Architecture tab with 64-bit only, 32-bit only and Dual options, 64-bit only selected, plus stub and WOW64 notes" width="986" height="715" loading="lazy"></picture></a>
+            <figcaption><b>Architecture</b>64-bit only, 32-bit only, or dual. The note under the segment says what the choice means in practice, and the 64-bit program row stays greyed out until you pick dual.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="runtime" aria-labelledby="run-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">On the target machine</span><h2 id="run-title">What your user sees</h2><p>A 400×104 borderless card: icon, package name, percentage, one progress bar.</p></div>
+        <p class="detail-lead">The finished EXE is the extractor. Double-click it and a small card appears — no title bar, draggable anywhere, still with its own taskbar button — showing the package icon, the name, a percentage and a 5 px progress bar. When it finishes the bar turns green, and the card offers <em>Open folder</em> and <em>Done</em>. If you configured a program to run, the card closes by itself once that program has started.</p>
+        <div class="fgrid">
+          <div class="fcard"><h3><span class="ico">1</span> One copy at a time</h3><p>A mutex keyed on the package path means a second double-click does not unpack the same files twice into the same folder. Instead the running card comes to the front, or the taskbar button flashes if Windows refuses the focus. Two different packages still run side by side.</p></div>
+          <div class="fcard"><h3><span class="ico">2</span> Cancel really cancels</h3><p>Stopping asks once, in the same self-drawn dialog style as the builder, then deletes the files this run created and leaves everything that was already there untouched. No half-installed folder to clean up by hand.</p></div>
+          <div class="fcard"><h3><span class="ico">3</span> Failures come with a reason</h3><p>The failed card grows a <em>Details…</em> button: package name, program path, target folder, Windows version, UI language, start time, archive information, the error text and the whole run log. <em>Copy</em> puts it on the clipboard in one go. The log is written to <code>%TEMP%\FolderPack\sfx.log</code> only when something goes wrong.</p></div>
+          <div class="fcard"><h3><span class="ico">4</span> Names people recognise</h3><p>The <code>_Setup</code> / <code>_单文件</code> suffix is stripped from the card title, the window title and any shortcut, because it describes how the file was made rather than what it is. A package built on a Chinese system can carry an English name for English Windows.</p></div>
+        </div>
+        <p class="ec-note">Three switches are built in: <code>/lang=en</code> or <code>/lang=zh</code> forces the interface language, <code>/dir=&lt;path&gt;</code> overrides the target folder, and <code>/no-run</code> unpacks without starting the program. Housekeeping files such as <code>Thumbs.db</code>, <code>desktop.ini</code> and Office lock files are never packed.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div>
+        <div class="faq">
+          <details><summary>What is a single-file package?</summary><p>One EXE that carries your whole folder inside it. Your user double-clicks it, the files are unpacked where you configured them to go, and optionally your program starts. No installer framework and no separate archive to unzip first — the archive is appended behind the extractor and located from the end of the file.</p></details>
+          <details><summary>Do my users need to install anything first?</summary><p>No. The package is a plain Win32 program with nothing to install: no .NET, no VC++ redistributable, no browser engine. Windows 7 and later runs it, and a 32-bit package runs on both 32- and 64-bit Windows.</p></details>
+          <details><summary>How much smaller does it make my folder?</summary><p>Standard is 24–34% smaller than Fast on real folders, and Fast is already deflate. Content that is already compressed — photos, video, installers, random data — gains much less, and FolderPack stores incompressible files as-is so a package can never come out larger than its input.</p></details>
+          <details><summary>32-bit, 64-bit or dual?</summary><p>64-bit only is the default: smallest file, quickest start, but it will not open on 32-bit Windows. 32-bit only opens everywhere with a 4 GB per-process ceiling. Dual builds a 32-bit shell that starts your 32-bit program on 32-bit Windows and your 64-bit program on 64-bit Windows, so one file serves both.</p></details>
+          <details><summary>Will Windows warn about the package?</summary><p>Once, yes. FolderPack does not sign anything, so SmartScreen shows an unknown-publisher prompt the first time a package runs. Signing the finished EXE with your own certificate works: the runtime reads the PE certificate table to find the archive that now sits behind the signature.</p></details>
+          <details><summary>What if the target folder already contains the same files?</summary><p>They are overwritten by default, read-only ones included. Untick <em>Overwrite existing files</em> to skip them instead. Either way nothing is backed up, so a package is not a way to roll back an upgrade.</p></details>
+          <details><summary>Can the package install silently?</summary><p>Yes. Tick <em>Silent extraction</em> and the progress card never appears — only a failure brings it back. Add <code>/no-run</code> to unpack without starting the program, or <code>/dir=&lt;path&gt;</code> to override the target folder at run time.</p></details>
+          <details><summary>Can I put my own icon and version info on the EXE?</summary><p>Yes. The Appearance tab accepts an <code>.ico</code> or any Windows executable as an icon source, and any executable for the version resource. Leave both empty and the package inherits the icon and version info of the program it launches.</p></details>
+          <details><summary>Is it open source?</summary><p>Yes — MIT, with the full source at <a href="https://github.com/breezehill/FolderPack" target="_blank" rel="noopener noreferrer">github.com/breezehill/FolderPack</a>, and the release builds in the same repository. The name, logo and WeChat QR code are the publisher's and are not covered by that licence; replace those three things if you ship your own build.</p></details>
+          <details><summary>Where does the builder keep its settings?</summary><p>In <code>Documents\CeriSystemPlatform\FolderPack\</code>: <code>settings.ini</code> for the last state of the window and <code>presets.ini</code> for saved presets. Both are UTF-8 text with a BOM in <code>key=value</code> form, so you can back them up, copy them to another PC or edit them by hand.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" id="updates" aria-labelledby="upd-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">Updates</span><h2 id="upd-title">Release notes</h2><p>Newest first.</p></div>
+        <details class="upd-fold">
+          <summary>2 releases &middot; 2026-12-24 &rarr; 2026-12-21</summary>
+          <div class="updates">
+            <div class="upd-item"><div class="upd-date">2026-12-24</div><ol><li><b>New:</b> Reset. After a successful build, press Reset to go back to editing and build again — previously the footer kept only <em>Run package</em>, so changing one file in the folder meant restarting the builder.</li><li>Version number moved to 1.1.0 in all three places that show it.</li><li>First public release, source under the MIT licence.</li></ol></div>
+            <div class="upd-item"><div class="upd-date">2026-12-21</div><p>Dual-architecture packages: a 32-bit shell that starts the 32-bit program on 32-bit Windows and the 64-bit program on 64-bit Windows, with WOW64 redirection and <code>%ProgramFiles%</code> handled inside the runtime. Wrong-bitness stubs are rejected at build time.</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="detail-section" id="download" aria-labelledby="dl-title">
+      <div class="wrap">
+        <div class="dl-block">
+          <h2 id="dl-title">Download FolderPack — free</h2>
+          <p>One file, no installer. The repository is the release home: grab the EXE from Releases, or read the source and the build script.</p>
+          <div class="download-row">
+            <a class="btn btn-dark" href="https://github.com/breezehill/FolderPack/releases/download/v1.1.0/FolderPack.exe" target="_blank" rel="noopener noreferrer">Download FolderPack.exe<span class="sr-only"> — v1.1.0, 1.71 MB</span></a>
+            <a class="btn btn-outline" href="https://github.com/breezehill/FolderPack" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+          </div>
+          <p class="dl-note">Free software under the MIT licence. No registration, no bundled installers, no ads. The builder is 64-bit and needs Windows 7 or later; the packages it makes can be built as 32-bit and will open on 32-bit Windows.</p>
+          <p class="dl-next">v1.1.0 &middot; 1.71 MB &middot; built by GitHub Actions from the same source — <a href="https://github.com/breezehill/FolderPack/releases" target="_blank" rel="noopener noreferrer">all releases and notes</a>.</p>
+          <p class="dl-next">Verifying the download: <code>sha256 568738008457a813946b3af907d6bf953d10af6ccb9af27981580291fc5275eb</code> for version 1.1.0. Rebuilding the same source with <code>build.sh</code> produces a byte-identical file.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section alt" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-kicker">More tools</span><h2 id="rel-title">You may also like</h2></div>
+        <div class="related is-3">
+          <a class="rel-card" href="../robocopy-go/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>ReboCopy.Go+</h3><span>Robocopy GUI for Windows</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../service-inspector/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>Service Inspector</h3><span>Proactive monitoring &amp; alerts</span></div><span class="go">&rarr;</span></a>
+          <a class="rel-card" href="../onekey-deploy/"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="256" height="256"></picture><div><h3>OneKey Deploy &amp; Backup</h3><span>System imaging &amp; deployment</span></div><span class="go">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><picture><source type="image/webp" srcset="../assets/img/logo.webp"><img src="../assets/img/logo.png" alt="" width="30" height="30"></picture><strong>Spark SmartOps</strong></div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="../#tools">Tools</a><a href="../#community">WeChat</a><a href="../zh/folderpack/" lang="zh-CN">中文版</a></nav>
+      <div class="footer-copy">&copy; 2026 Spark SmartOps · All rights reserved</div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+  <!-- Baidu Tongji (百度统计) -->
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.async = true;
+      hm.src = "https://hm.baidu.com/hm.js?da6f168f1602bf1939555a510f868333";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+</body>
+</html>

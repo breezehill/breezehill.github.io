@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- 默认英文首页；语言由 hreflang 标注给搜索引擎，界面语言仅由访客点击导航链接切换。 -->
   <title>Spark SmartOps — Free Windows tools for everyday work</title>
-  <meta name="description" content="Three free portable Windows tools: ReboCopy.Go+ for file copying, Service Inspector for monitoring and alerts, OneKey Deploy &amp; Backup for system imaging.">
+  <meta name="description" content="Four free portable Windows tools: ReboCopy.Go+ for file copying, Service Inspector for monitoring and alerts, OneKey Deploy &amp; Backup for system imaging, FolderPack for single-file packaging.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Spark SmartOps / 星火智运维">
   <meta name="google-site-verification" content="7R8gDgxk2TF8Nqr3JhpfxPWwWF3JO9OGJl70JsSNnPQ" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Spark SmartOps — Free Windows tools for everyday work">
-  <meta property="og:description" content="Three free, portable Windows utilities for file replication, service monitoring and system deployment. No subscriptions, no ads.">
+  <meta property="og:description" content="Four free, portable Windows utilities for file replication, service monitoring, system deployment and single-file packaging. No subscriptions, no ads.">
   <meta property="og:url" content="https://breezehill.github.io/">
   <meta property="og:image" content="https://breezehill.github.io/assets/img/og-cover.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -32,12 +32,12 @@
   <meta property="og:image:alt" content="Spark SmartOps — free, portable Windows utilities for everyday work">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Spark SmartOps — Free Windows tools for everyday work">
-  <meta name="twitter:description" content="Three free, portable Windows utilities for file replication, service monitoring and system deployment.">
+  <meta name="twitter:description" content="Four free, portable Windows utilities for file replication, service monitoring, system deployment and single-file packaging.">
   <meta name="twitter:image" content="https://breezehill.github.io/assets/img/og-cover.jpg">
 
   <link rel="stylesheet" href="assets/css/style.css">
 
-  <!-- 结构化数据：站点、组织与三款软件 -->
+  <!-- 结构化数据：站点、组织与四款软件 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,6 +100,24 @@
         "description": "One-click Windows deployment, system image backup and restore, emergency PE USB creation and user data backup.",
         "featureList": ["One-click install / restore of WIM, ESD, GHO, ISO", "System image backup", "Boot repair for UEFI+GPT and BIOS+MBR", "Emergency PE USB and ISO creation", "User data and driver backup"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "FolderPack",
+        "alternateName": "文件夹单文件打包器",
+        "url": "https://breezehill.github.io/folderpack/",
+        "image": "https://breezehill.github.io/assets/img/folderpack-builder-en.png",
+        "operatingSystem": "Windows",
+        "applicationCategory": "DeveloperApplication",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en",
+        "license": "https://github.com/breezehill/FolderPack/blob/main/LICENSE",
+        "softwareVersion": "1.1.0",
+        "downloadUrl": "https://github.com/breezehill/FolderPack/releases/latest",
+        "codeRepository": "https://github.com/breezehill/FolderPack",
+        "description": "Turns a folder into one self-extracting EXE: double-click to unpack, no installer, no runtime, nothing left on the system. Three compression levels, three architecture modes including a dual 32/64-bit build, and eight extraction options.",
+        "featureList": ["Folder in, single self-extracting EXE out", "Fast, Standard and Maximum compression levels", "64-bit, 32-bit and dual architecture modes", "Eight extraction options stored inside the package", "Named presets for repeatable builds", "Open source under the MIT licence"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     ]
   }
@@ -143,7 +161,7 @@
         <div class="hero-copy">
           <span class="eyebrow">Portable Desktop Utilities</span>
           <h1 id="hero-title">Free Windows tools<br><span class="accent">that get work done.</span></h1>
-          <p class="hero-lead">Copy and back up files, watch the services you rely on, reinstall Windows without a command line.<span class="hero-lead-note">Three small tools — no ads, no account, always improving.</span></p>
+          <p class="hero-lead">Copy and back up files, watch the services you rely on, reinstall Windows without a command line, hand a whole folder over as one file.<span class="hero-lead-note">Four small tools — no ads, no account, always improving.</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tools">
               Explore the tools
@@ -175,7 +193,7 @@
       <div class="wrap">
         <div class="section-head">
           <span class="section-kicker">The Toolkit</span>
-          <h2 id="tools-title">Three tools. Fewer headaches.</h2>
+          <h2 id="tools-title">Four tools. Fewer headaches.</h2>
           <p>Each one does a single job well, and shows you exactly what it is doing while it runs.</p>
         </div>
 
@@ -263,6 +281,33 @@
             </div>
           </article>
 
+          <!-- 工具 4 -->
+          <article class="tool-card reverse">
+            <div class="tool-copy">
+              <span class="tool-index"><span class="num">04</span> Packaging</span>
+              <h3><a href="folderpack/">FolderPack</a></h3>
+              <p class="tool-cat">Turn a folder into one self-extracting EXE</p>
+              <p class="tool-desc">Handing a folder to someone else usually loses something on the way — a subfolder, a config file, the reason it needs a runtime. FolderPack packs the whole folder into a single EXE: your user double-clicks it, the files land where you said, the program starts, and nothing stays behind. No installer framework, no .NET, no redistributable. It is also <a href="https://github.com/breezehill/FolderPack" target="_blank" rel="noopener noreferrer">open source on GitHub</a>.</p>
+              <ul class="feature-list">
+                <li>One EXE per folder — no installation, no runtime dependencies, nothing written to the registry</li>
+                <li>Fast, Standard or Maximum compression; Standard is 24–34% smaller than Fast on real folders</li>
+                <li>64-bit only, 32-bit only, or dual — one 32-bit shell that starts the right program on either Windows</li>
+                <li>Eight extraction options: target path, run after unpacking, silent mode, shortcuts, clean up after exit</li>
+                <li>Save the whole setup as a named preset, so the next build is one click</li>
+              </ul>
+              <div class="download-row">
+                <a class="btn btn-dark btn-sm" href="https://github.com/breezehill/FolderPack/releases/download/v1.1.0/FolderPack.exe" target="_blank" rel="noopener noreferrer">Download · FolderPack.exe<span class="sr-only"> — v1.1.0, 1.71 MB</span></a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/breezehill/FolderPack" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> — FolderPack on GitHub</span></a>
+              </div>
+              <p class="tool-more"><a href="folderpack/">View full details &rarr;</a></p>
+            </div>
+            <div class="tool-media">
+              <div class="shots is-single">
+                <a class="shot-link" href="assets/img/folderpack-builder-en.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/img/folderpack-builder-en.webp"><img src="assets/img/folderpack-builder-en.png" alt="FolderPack builder window with a source folder dropped in, the output path, the extract-to field and five setting tabs" width="986" height="715" loading="lazy"></picture></a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -287,7 +332,7 @@
     <section class="section section-tight" id="about">
       <div class="wrap">
         <div class="note">
-          <strong>About downloads.</strong> All three tools are free. Files are hosted on Baidu Netdisk; ReboCopy.Go+ is also mirrored on Lanzou Cloud. Spark SmartOps does not bundle extra installers, change your homepage, or ask for registration. Please download only from the links on this page.
+          <strong>About downloads.</strong> All four tools are free. Three of them are hosted on Baidu Netdisk, and ReboCopy.Go+ is also mirrored on Lanzou Cloud; FolderPack is published on GitHub — the EXE in <a href="https://github.com/breezehill/FolderPack/releases" target="_blank" rel="noopener noreferrer">Releases</a>, the source in the <a href="https://github.com/breezehill/FolderPack" target="_blank" rel="noopener noreferrer">repository</a>. Spark SmartOps does not bundle extra installers, change your homepage, or ask for registration. Please download only from the links on this page.
         </div>
       </div>
     </section>

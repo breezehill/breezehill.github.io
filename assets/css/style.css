@@ -289,6 +289,8 @@ button { font: inherit; }
 }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .shots img { width: 100%; }
+/* 只有一张横向截图时铺满整格，否则会缩在左半边 */
+.shots.is-single { grid-template-columns: 1fr; }
 
 /* ---------- 8. 公众号区 ---------- */
 .community { background: linear-gradient(180deg, #eef3f9, var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -314,6 +316,14 @@ button { font: inherit; }
   color: var(--muted); font-size: 14px;
 }
 .note strong { color: var(--navy-800); }
+/* 正文里的行内链接：全局 a 既无颜色也无下划线，段落里要补回可点击感 */
+.tool-desc a, .note a, .feature-list a {
+  color: var(--navy-600); text-decoration: underline;
+  text-decoration-color: rgba(11, 35, 64, .3); text-underline-offset: 3px;
+}
+.tool-desc a:hover, .note a:hover, .feature-list a:hover {
+  color: var(--navy-800); text-decoration-color: currentColor;
+}
 
 /* ---------- 10. 页脚 ---------- */
 .site-footer { background: var(--navy-900); color: rgba(255, 255, 255, .62); padding: 38px 0; }
