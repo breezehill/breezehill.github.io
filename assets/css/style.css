@@ -495,3 +495,6 @@ body.lb-lock { overflow: hidden; }
 /* 中文方块字不需要西文的负字距：归零，避免标题字挤在一起。
    放在文件末尾 + 高特异性，确保覆盖 @media 里的 -.5px。 */
 html[lang="zh-CN"] .hero h1 { letter-spacing: 0; }
+
+/* 长校验值等无空格代码串在窄屏下撑破容器：只在放不下时断行 */
+code { overflow-wrap: anywhere; }
